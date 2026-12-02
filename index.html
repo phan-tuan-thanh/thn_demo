@@ -2378,9 +2378,32 @@
       margin-left: 12px
     }
 
+    /* Quy tắc căn giá trị: pill một hàng căn phải; pill xếp chồng (nhãn trên, giá trị dưới) căn trái */
     label.f.stk>input,
-    label.f.stk .cb:not(.multi) .cb-in {
+    label.f.stk>select,
+    label.f.stk .cb:not(.multi) .cb-in,
+    label.f.stk .dwrap>input[data-date] {
       text-align: left
+    }
+
+    @container (max-width:399px) {
+
+      label.f.lng>input,
+      label.f.lng>select,
+      label.f.lng .cb:not(.multi) .cb-in,
+      label.f.lng .dwrap>input[data-date] {
+        text-align: left
+      }
+    }
+
+    @container (max-width:259px) {
+
+      label.f>input,
+      label.f>select,
+      label.f .cb:not(.multi) .cb-in,
+      label.f.f .dwrap>input[data-date] {
+        text-align: left
+      }
     }
 
     label.f.stk:has(.chip) .cb-tg {
@@ -2395,6 +2418,7 @@
     }
 
     label.f>.dwrap {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 2px;
@@ -2435,27 +2459,36 @@
       background: var(--chip)
     }
 
+    /* Ô ngày/tháng gốc phủ lên đúng nút lịch (trong suốt): người dùng chạm thẳng vào input gốc nên
+       iOS (Safari/Chrome) mở được bộ chọn; showPicker() từ nút bị iOS chặn khi input 1px, ẩn. */
     .dp-native {
       position: absolute;
-      right: 14px;
-      bottom: 2px;
-      width: 1px !important;
-      height: 1px;
+      right: 0;
+      top: 0;
+      width: 28px !important;
+      height: 100% !important;
       min-height: 0 !important;
       opacity: 0;
-      pointer-events: none;
       padding: 0 !important;
-      border: 0 !important
+      border: 0 !important;
+      margin: 0;
+      font-size: 16px;
+      z-index: 2;
+      cursor: pointer
+    }
+
+    .dp-native::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer
     }
 
     label.f.stk>.dwrap,
     label.f.lng>.dwrap {
       grid-column: 1 / -1;
       margin-left: 12px
-    }
-
-    label.f.stk .dwrap>input[data-date] {
-      text-align: left
     }
 
     label.f input[data-num] {
@@ -5271,6 +5304,15 @@
       try { doRender(); } finally { rendering = false; }
       if (renderAgain) { renderAgain = false; setTimeout(render, 0); }
     }
+    // Sau khi bấm "+ Thêm …": cuộn tới mục mới và đặt con trỏ vào ô nhập đầu tiên để nhập ngay
+    function focusLastItem(secId) {
+      const sec = secId && document.getElementById(secId); if (!sec) return;
+      const items = sec.querySelectorAll('.item'), it = items[items.length - 1]; if (!it) return;
+      it.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash');
+      const inp = it.querySelector('input:not([disabled]):not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea:not([disabled]), select:not([disabled])');
+      if (inp) inp.focus({ preventScroll: true });
+    }
     function doRender() {
       CB.el = null;
       renderNav();
@@ -5405,7 +5447,7 @@
       if (t.dataset.errj !== undefined) { e.preventDefault(); jumpErr(+t.dataset.errj); return; }
       if (t.dataset.n1s && VIEW.showErr && t.closest('.n1tabs')) { const c = getC(VIEW.cif), j = errItems(c).findIndex(x => x.sc === t.dataset.n1s); if (j >= 0) { jumpErr(j); return; } }
       if (t.dataset.n1s) { VIEW.dt = t.dataset.n1s; render(); const tb = document.querySelector('.card.n1'); if (tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView({ block: 'start' }); return; }
-      if (t.dataset.n1add) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; c.data.n1[t.dataset.n1add].push(N1_ITEM[t.dataset.n1add]()); c.lastEditor = ME.id; render(); return; }
+      if (t.dataset.n1add) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; c.data.n1[t.dataset.n1add].push(N1_ITEM[t.dataset.n1add]()); c.lastEditor = ME.id; const sid = t.closest('.sec')?.id; render(); focusLastItem(sid); return; }
       if (t.dataset.n1del) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; const [k, i] = t.dataset.n1del.split(':'); c.data.n1[k].splice(+i, 1); c.lastEditor = ME.id; render(); return; }
       if (t.dataset.peek) { openPanel('kh:' + t.dataset.peek); return; }
       if (t.dataset.asuser) { ME = USERS.find(u => u.id === t.dataset.asuser); document.getElementById('userSel').value = ME.id; VIEW = { page: 'list', tab: 'normal', cif: null, filters: {}, sel: new Set() }; render(); return; }
@@ -5420,7 +5462,7 @@
       if (t.dataset.tab) { VIEW.page = 'list'; VIEW.tab = t.dataset.tab; VIEW.sel.clear(); render(); window.scrollTo(0, 0); return; }
       if (t.dataset.open) { VIEW.dt = 'chung'; VIEW.errIx = 0; if (t.closest('#dock') && window.matchMedia('(max-width:899px)').matches) DOCK.open = false; VIEW.page = 'detail'; VIEW.cif = t.dataset.open; VIEW.showErr = false; VIEW.onlyTodo = false; render(); window.scrollTo(0, 0); return; }
       if (t.dataset.viewver) { const [cif, no] = t.dataset.viewver.split(':'); viewVersion(cif, no); return; }
-      if (t.dataset.addts !== undefined) { const c = getC(VIEW.cif); c.data.tsbd.push({ code: '', desc: '', value: '', src: false, hop_tac_chu: '', phap_ly_ts: '', rui_ro_ts: [], du_dk_ban: '', gt_du_kien: '', ly_do_kb: '' }); render(); return; }
+      if (t.dataset.addts !== undefined) { const c = getC(VIEW.cif); c.data.tsbd.push({ code: '', desc: '', value: '', src: false, hop_tac_chu: '', phap_ly_ts: '', rui_ro_ts: [], du_dk_ban: '', gt_du_kien: '', ly_do_kb: '' }); const sid = t.closest('.sec')?.id; render(); focusLastItem(sid); return; }
       if (t.dataset.delts) { const c = getC(VIEW.cif); c.data.tsbd.splice(+t.dataset.delts, 1); render(); return; }
       if (t.dataset.act) {
         const c = getC(VIEW.cif), a = t.dataset.act;
