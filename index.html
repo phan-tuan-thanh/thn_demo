@@ -1682,6 +1682,127 @@
       }
     }
 
+    /* ===== Bottom sheet cho combobox trên điện thoại (≤639px) ===== */
+    #cbSheet {
+      position: fixed;
+      inset: 0;
+      z-index: 300
+    }
+
+    #cbSheet[hidden] {
+      display: none
+    }
+
+    .cbs-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 20, 40, .45)
+    }
+
+    .cbs-pn {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      max-height: 74vh;
+      background: #fff;
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 -8px 30px rgba(10, 20, 40, .25);
+      padding-bottom: env(safe-area-inset-bottom);
+      animation: cbsUp .2s ease-out
+    }
+
+    #cbSheet.noanim .cbs-pn {
+      animation: none
+    }
+
+    @keyframes cbsUp {
+      from {
+        transform: translateY(100%)
+      }
+    }
+
+    .cbs-grab {
+      width: 40px;
+      height: 4px;
+      border-radius: 2px;
+      background: #cbd5e1;
+      margin: 8px auto 0;
+      flex: 0 0 auto
+    }
+
+    .cbs-hd {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px 6px 16px;
+      flex: 0 0 auto;
+      touch-action: none
+    }
+
+    .cbs-hd b {
+      flex: 1;
+      min-width: 0;
+      font-size: 15px;
+      color: var(--pri);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .cbs-hd button {
+      border: 0;
+      background: none;
+      color: var(--pri2);
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 8px
+    }
+
+    .cbs-hd button.cbs-clear {
+      color: var(--err);
+      font-weight: 500
+    }
+
+    .cbs-q {
+      flex: 0 0 auto;
+      margin: 0 12px 8px;
+      padding: 10px 16px;
+      font-size: 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f6f9fc;
+      min-height: 44px
+    }
+
+    .cbs-pn .cb-list {
+      position: static;
+      width: auto !important;
+      max-height: none !important;
+      flex: 1 1 auto;
+      min-height: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0 8px 10px;
+      -webkit-overflow-scrolling: touch
+    }
+
+    .cbs-pn .cb-list li {
+      font-size: 15px;
+      min-height: 46px;
+      padding: 10px 12px
+    }
+
+    html.cbs-open,
+    html.cbs-open body {
+      overflow: hidden
+    }
+
     @media (pointer:coarse) {
       .cb-list li {
         min-height: 44px;
@@ -4680,7 +4801,7 @@
       }).join('') : '';
       return `<div class="cb ${multi ? 'multi' : ''} ${disabled ? 'dis' : ''}" data-cb ${ctx} data-multi="${multi ? 1 : 0}" data-allow-empty="${allowEmpty ? 1 : 0}"
       data-value="${esc(multi ? JSON.stringify(vals) : (value ?? ''))}" data-opts="${esc(JSON.stringify(O))}" data-empty="${esc(emptyLabel)}">
-    <div class="cb-box">${chips}<input class="cb-in" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${id}-l" autocomplete="off"
+    <div class="cb-box">${chips}<input class="cb-in" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${id}-l" autocomplete="off" ${cbSheetMode() ? 'inputmode="none"' : ''}
       value="${esc(shown)}" placeholder="${esc(multi && vals.length ? 'Gõ để thêm…' : placeholder)}" ${disabled ? 'disabled' : ''}>
     ${!disabled && !multi && allowEmpty && value ? `<button type="button" class="cb-clear" data-cb-clear aria-label="Xoá lựa chọn">×</button>` : ''}
     <button type="button" class="cb-tg" data-cb-tg tabindex="-1" aria-label="Mở danh sách" ${disabled ? 'disabled' : ''}>▾</button></div>
@@ -4690,11 +4811,61 @@
     function cbData(el) { return { opts: JSON.parse(el.dataset.opts), multi: el.dataset.multi === '1', value: el.dataset.multi === '1' ? JSON.parse(el.dataset.value || '[]') : el.dataset.value }; }
     function cbOpen(el, q) {
       if (el.classList.contains('dis')) return;
+      if (cbSheetMode() && CB.el === el && CBS.root && !CBS.root.hidden) return;
       if (CB.el && CB.el !== el) cbClose(true);
       CB.el = el; el.classList.add('open');
       const inp = el.querySelector('.cb-in'); inp.setAttribute('aria-expanded', 'true');
       cbFilter(q ?? '');
-      cbPlace();
+      if (cbSheetMode()) { inp.blur(); cbSheetShow(el); } else cbPlace();
+    }
+    /* ---- Bottom sheet (điện thoại): dùng lại chính <ul.cb-list>, chuyển vào khung trượt từ đáy ---- */
+    const CBS = { root: null, lastClose: 0, drag: null };
+    function cbSheetMode() { return window.matchMedia && window.matchMedia('(max-width:639px)').matches; }
+    function cbSheetGhost() { return Date.now() - (CBS.shownAt || 0) < 450; }   // chuột/click "ma" sau khi chạm mở khung rơi trúng nền mờ
+    function cbSheetEnsure() {
+      if (CBS.root) return CBS.root;
+      const r = document.createElement('div'); r.id = 'cbSheet'; r.hidden = true;
+      r.innerHTML = `<div class="cbs-bg" data-cbs-close></div><div class="cbs-pn" role="dialog" aria-modal="true" aria-label="Chọn giá trị"><div class="cbs-grab"></div>
+        <div class="cbs-hd"><b></b><button type="button" class="cbs-clear" data-cbs-clear hidden>Bỏ chọn</button><button type="button" data-cbs-close>Xong</button></div>
+        <input class="cbs-q" type="search" placeholder="Tìm…" autocomplete="off" enterkeyhint="search" hidden></div>`;
+      document.body.appendChild(r); CBS.root = r;
+      r.addEventListener('click', e => {
+        if (e.target.closest('[data-cbs-clear]')) { const el = CB.el; if (el) cbCommit(el, el.dataset.multi === '1' ? [] : '', false); return; }
+        if (e.target.closest('[data-cbs-close]') && !cbSheetGhost()) cbClose(true);
+      });
+      r.querySelector('.cbs-q').addEventListener('input', e => cbFilter(e.target.value));
+      const hd = r.querySelector('.cbs-pn');
+      hd.addEventListener('touchstart', e => { if (e.target.closest('.cbs-hd,.cbs-grab')) CBS.drag = { y: e.touches[0].clientY, dy: 0 }; }, { passive: true });
+      hd.addEventListener('touchmove', e => { const d = CBS.drag; if (!d) return; d.dy = Math.max(0, e.touches[0].clientY - d.y); hd.style.transform = `translateY(${d.dy}px)`; hd.style.animation = 'none'; }, { passive: true });
+      hd.addEventListener('touchend', () => { const d = CBS.drag; CBS.drag = null; if (!d) return; hd.style.transform = ''; if (d.dy > 80) cbClose(true); });
+      const vv = window.visualViewport;
+      if (vv) { vv.addEventListener('resize', cbSheetFit); vv.addEventListener('scroll', cbSheetFit); }
+      return r;
+    }
+    function cbSheetFit() {   // bàn phím ảo che đáy: nâng khung lên đúng bằng phần bị che, giới hạn chiều cao theo vùng nhìn thấy
+      const r = CBS.root, vv = window.visualViewport; if (!r || r.hidden) return;
+      const pn = r.querySelector('.cbs-pn');
+      const hid = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+      pn.style.bottom = hid + 'px';
+      pn.style.maxHeight = Math.round((vv ? vv.height : window.innerHeight) * .74) + 'px';
+    }
+    function cbSheetShow(el) {
+      const r = cbSheetEnsure(), pn = r.querySelector('.cbs-pn'), ul = el.querySelector('.cb-list');
+      const { opts, multi, value } = cbData(el);
+      const lab = el.closest('label.f') && el.closest('label.f').querySelector(':scope>span');
+      r.querySelector('.cbs-hd b').textContent = (lab ? lab.textContent : '').replace(/\*\s*$/, '').trim() || el.querySelector('.cb-in').placeholder || 'Chọn giá trị';
+      const q = r.querySelector('.cbs-q'); q.value = ''; q.hidden = opts.length < 8;
+      r.querySelector('[data-cbs-clear]').hidden = !(el.dataset.allowEmpty === '1' && (multi ? value.length : value));
+      ul.removeAttribute('style'); ul.classList.remove('up'); pn.appendChild(ul);
+      r.classList.toggle('noanim', Date.now() - CBS.lastClose < 500);   // mở lại ngay sau khi chọn (đa chọn): không chạy lại hiệu ứng trượt
+      r.hidden = false; CBS.shownAt = Date.now(); document.documentElement.classList.add('cbs-open'); cbSheetFit();
+      cbMark();
+    }
+    function cbSheetHide(el) {
+      const r = CBS.root; if (!r || r.hidden) return;
+      const ul = r.querySelector('.cb-list'); if (ul && el) el.appendChild(ul);
+      r.hidden = true; r.querySelector('.cbs-pn').style.transform = ''; r.querySelector('.cbs-pn').style.animation = '';
+      document.documentElement.classList.remove('cbs-open'); CBS.lastClose = Date.now();
     }
     function cbFilter(q) {
       const el = CB.el; if (!el) return;
@@ -4733,6 +4904,7 @@
     }
     function cbClose(revert) {
       const el = CB.el; if (!el) return;
+      cbSheetHide(el);
       el.classList.remove('open'); const ul = el.querySelector('.cb-list'); if (ul) ul.hidden = true;
       const inp = el.querySelector('.cb-in'); if (inp) {
         inp.setAttribute('aria-expanded', 'false');
@@ -4784,7 +4956,8 @@
     // mousedown trên danh sách: chặn blur để chọn được
     document.addEventListener('mousedown', e => {
       const li = e.target.closest && e.target.closest('.cb-list li[data-i]');
-      if (li) { e.preventDefault(); const el = li.closest('[data-cb]'); if (CB.el !== el) return; cbPick(+li.dataset.i); return; }
+      if (li) { e.preventDefault(); const el = li.closest('[data-cb]') || CB.el; if (CB.el !== el) return; cbPick(+li.dataset.i); return; }
+      if (e.target.closest && e.target.closest('#cbSheet .cbs-pn') && !e.target.closest('.cb-list')) return;   // đầu khung / ô tìm trong bottom sheet
       if (e.target.closest && e.target.closest('.cb-list')) { e.preventDefault(); return; }
       const tg = e.target.closest && e.target.closest('[data-cb-tg]');
       if (tg) { e.preventDefault(); const el = tg.closest('[data-cb]'); if (CB.el === el) cbClose(true); else { el.querySelector('.cb-in').focus(); cbOpen(el, ''); } return; }
@@ -4792,7 +4965,7 @@
       if (clr) { e.preventDefault(); const el = clr.closest('[data-cb]'); CB.el = el; cbCommit(el, '', false); return; }
       const rm = e.target.closest && e.target.closest('[data-cb-rm]');
       if (rm) { e.preventDefault(); const el = rm.closest('[data-cb]'); CB.el = el; cbCommit(el, cbData(el).value.filter(v => v !== rm.dataset.cbRm), false); return; }
-      if (CB.el && !CB.el.contains(e.target)) cbClose(true);
+      if (CB.el && !CB.el.contains(e.target)) { if (cbSheetGhost()) return; cbClose(true); }
     }, true);
     document.addEventListener('touchstart', e => {
       const li = e.target.closest && e.target.closest('.cb-list li[data-i]'); if (!li) return;
@@ -4800,7 +4973,7 @@
     }, { passive: true });
     document.addEventListener('focusout', e => {
       const inp = e.target.closest && e.target.closest('.cb-in'); if (!inp) return;
-      setTimeout(() => { if (CB.el && CB.el === inp.closest('[data-cb]') && !CB.el.contains(document.activeElement)) cbClose(true); }, 120);
+      setTimeout(() => { if (CBS.root && !CBS.root.hidden) return; if (CB.el && CB.el === inp.closest('[data-cb]') && !CB.el.contains(document.activeElement)) cbClose(true); }, 120);
     });
     window.addEventListener('resize', () => cbPlace());
     if (window.visualViewport) window.visualViewport.addEventListener('resize', () => cbPlace());
