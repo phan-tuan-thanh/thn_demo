@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.13.4</title>
+  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.14.3</title>
   <link rel="icon" type="image/png" href="images/logo/logo1.png">
-  <meta name="version" content="1.13.4">
+  <meta name="version" content="1.14.3">
   <meta name="build" content="2026-12-03">
   <style>
     :root {
@@ -2245,15 +2245,17 @@
       display: flex;
       gap: 4px;
       position: sticky;
-      top: 0;
+      top: 8px;
       z-index: 13;
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 4px;
-      margin: -4px 0 10px;
+      margin: 0 0 12px;
       overflow-x: auto;
-      scrollbar-width: none
+      scrollbar-width: none;
+      /* khi dính đỉnh: chừa khoảng trống phía trên (nền trắng che nội dung cuộn phía sau) */
+      box-shadow: 0 -8px 0 0 #fff
     }
 
     .n1tabs::-webkit-scrollbar {
@@ -2337,7 +2339,7 @@
 
     @media (max-width:899px) {
       .n1tabs {
-        top: 53px
+        top: 61px
       }
 
       .detail[data-n1]:not([data-dt="kh"]) [data-g="kh"] {
@@ -4389,13 +4391,277 @@
     input.sw:disabled {
       opacity: .75 !important
     }
+
+    /* ===== Thông báo kiểu native trên điện thoại (<640px) =====
+       - Phản hồi thao tác: snackbar rộng hết màn hình, gắn sát mép trên thanh thao tác dưới (hoặc đáy màn hình), mỗi lần 1 cái
+       - Thông báo nghiệp vụ khi đang mở app: banner trượt xuống từ mép trên (kiểu iOS), chạm để mở hồ sơ, vuốt lên để tắt */
+    @media (max-width:639px) {
+      .toast {
+        left: 0 !important;
+        right: 0 !important;
+        bottom: var(--snb-b, 0px) !important;
+        gap: 0
+      }
+
+      .toast div {
+        max-width: none;
+        border-radius: 14px 14px 0 0;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        line-height: 1.4;
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, .18);
+        animation: snbIn .22s ease-out;
+        touch-action: pan-x
+      }
+
+      .toast.flush div {
+        border-radius: 0;
+        padding-bottom: max(12px, env(safe-area-inset-bottom))
+      }
+
+      .toast div .snb-t {
+        flex: 1;
+        min-width: 0
+      }
+
+      .toast div .snb-x {
+        flex: 0 0 auto;
+        border: 0;
+        background: rgba(255, 255, 255, .16);
+        color: #fff;
+        min-width: 32px;
+        height: 32px;
+        border-radius: 16px;
+        font-size: 14px
+      }
+
+      .toast div.out {
+        transform: translateY(110%);
+        opacity: 0;
+        transition: transform .18s ease-in, opacity .18s ease-in
+      }
+    }
+
+    @keyframes snbIn {
+      from { transform: translateY(100%) }
+      to { transform: none }
+    }
+
+    #nbanner {
+      position: fixed;
+      left: 8px;
+      right: 8px;
+      top: calc(8px + env(safe-area-inset-top));
+      z-index: 45;   /* luôn nằm dưới hộp thoại (50), menu nổi và bottom sheet (95) */
+      display: none
+    }
+
+    #nbanner.on {
+      display: block
+    }
+
+    #nbanner .nb {
+      width: 100%;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      text-align: left;
+      border: 0;
+      cursor: pointer;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .94);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      backdrop-filter: saturate(180%) blur(18px);
+      box-shadow: 0 10px 30px rgba(15, 25, 40, .22), 0 0 0 1px rgba(15, 25, 40, .06);
+      color: var(--txt);
+      font: inherit;
+      transform: translateY(calc(-100% - 24px));
+      transition: transform .28s cubic-bezier(.2, .9, .3, 1.1)
+    }
+
+    #nbanner.in .nb {
+      transform: none
+    }
+
+    #nbanner .nb .ni {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--pri)
+    }
+
+    #nbanner .nb .ni.ok { background: #1e8e3e }
+    #nbanner .nb .ni.err { background: var(--err) }
+    #nbanner .nb .ni.warn { background: #c27c00 }
+
+    #nbanner .nb .nbt {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px
+    }
+
+    #nbanner .nb .nbh {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--mut);
+      align-items: baseline
+    }
+
+    #nbanner .nb .nbh b {
+      color: var(--txt);
+      font-size: 13px;
+      flex: 1
+    }
+
+    #nbanner .nb .nbm {
+      font-size: 14px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    #nbanner .nb .nbx {
+      font-size: 12px;
+      color: var(--pri2);
+      font-weight: 600
+    }
+
+    #nbanner .grab {
+      width: 36px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(15, 25, 40, .2);
+      margin: 6px auto 0
+    }
+
+    /* ===== Giá trị chỉ đọc hiển thị dạng chữ (không dùng input disabled): xuống dòng được, bôi chọn / sao chép được ===== */
+    label.f>.ro-src,
+    label.f>.dwrap.ro-src,
+    label.f>.cb.ro-src {
+      display: none !important
+    }
+
+    label.f>.ro-v {
+      min-width: 0;
+      color: var(--txt);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.4;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 6px 0;
+      -webkit-user-select: text;
+      user-select: text;
+      cursor: text
+    }
+
+    label.f>.ro-v.num {
+      font-variant-numeric: tabular-nums
+    }
+
+    label.f>.ro-v.empty {
+      color: #8a96a6;
+      font-weight: 400
+    }
+
+    /* Giá trị (chỉ đọc hoặc đang nhập) không vừa một hàng cạnh nhãn: nhãn ở trên, giá trị chiếm hết chiều rộng bên dưới */
+    label.f.stk>.ro-v {
+      grid-column: 1 / -1;
+      margin-left: 12px;
+      text-align: left;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      padding: 0 0 2px
+    }
+
+    label.f>textarea.wrap1 {
+      min-height: 0;
+      padding: 2px 0 2px 12px;
+      line-height: 1.4
+    }
+
+    label.f.stk>.ro-v.num,
+    label.f.stk>input[data-num] {
+      text-align: right
+    }
+
+    /* Khung chứa thanh tab: đệm trên bằng đệm hai bên, kể cả trên điện thoại */
+    #main .card.n1 {
+      padding-top: 14px
+    }
+
+    /* ===== Banner gọn (~64px): 1 dòng tiêu đề + 1 dòng nội dung ===== */
+    #nbanner .nb {
+      padding: 9px 12px;
+      gap: 10px;
+      align-items: center;
+      border-radius: 16px
+    }
+
+    #nbanner .nb .ni {
+      width: 32px;
+      height: 32px;
+      font-size: 15px
+    }
+
+    #nbanner .nb .nbt {
+      gap: 1px
+    }
+
+    #nbanner .nb .nbh b,
+    #nbanner .nb .nbm {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      -webkit-line-clamp: unset
+    }
+
+    #nbanner .nb .nbm {
+      font-size: 13px
+    }
+
+    #nbanner .grab {
+      display: none
+    }
+
+    /* Chuông rung nhẹ khi có thông báo đang chờ (user đang bận nên chưa hiện banner) */
+    .bell-btn.ring svg {
+      animation: bellRing .9s ease 2;
+      transform-origin: 50% 10%
+    }
+
+    @keyframes bellRing {
+      0%, 100% { transform: rotate(0) }
+      15% { transform: rotate(14deg) }
+      30% { transform: rotate(-12deg) }
+      45% { transform: rotate(8deg) }
+      60% { transform: rotate(-5deg) }
+      75% { transform: rotate(2deg) }
+    }
   </style>
 </head>
 
 <body>
   <header>
     <h1><button type="button" class="logo-btn" data-nav="home" title="Về Trang chủ" aria-label="Về Trang chủ"><img src="images/logo/logo1.png" alt="Logo THN" class="logo"></button><span>THN Phase 1 · Mô phỏng module M3</span> <button class="ver" data-panel="about"
-        title="Xem lịch sử phiên bản">v1.13.4</button></h1>
+        title="Xem lịch sử phiên bản">v1.14.3</button></h1>
     <span class="sp"></span>
     <div class="usr"><span class="who">Đăng nhập với vai trò:</span>
       <select id="userSel" class="sr" aria-hidden="true" tabindex="-1"></select><span id="userCb" class="usercb"></span>
@@ -4410,15 +4676,20 @@
     <div id="rail" aria-label="Thanh bảng phụ"></div>
   </div>
   <footer id="foot"></footer>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="nbanner" role="alert" aria-live="assertive"></div>
   <div id="modalRoot"></div>
   <div id="sheetRoot"></div>
 
   <script>
     'use strict';
     /* Phiên bản file mô phỏng – tăng khi phát hành bản mới, cập nhật cả <title>, <meta name="version"> và CHANGELOG */
-    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.13.4', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
+    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.14.3', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
     const CHANGELOG = [
+      { v: '1.14.3', d: '03/12/2026', items: ['Banner thông báo gọn (~64px): 1 dòng tiêu đề + 1 dòng nội dung, tự ẩn sau 5 giây; luôn nằm dưới hộp thoại, menu và bottom sheet', 'Không làm phiền: đang nhập liệu, bàn phím bật, sheet / hộp thoại / menu đang mở thì chưa hiện banner, chỉ rung nhẹ chuông; rảnh tay 1,5 giây mới hiện; chờ quá 60 giây thì bỏ banner, chỉ giữ số trên chuông; đang hiện mà user bắt đầu nhập thì banner tự ẩn', 'Từ 2 thông báo trở lên thì gộp 1 banner “n thông báo mới”, chạm để mở chuông'] },
+      { v: '1.14.2', d: '03/12/2026', items: ['Bấm tab KH vay (hoặc vuốt / nút chuyển màn hình về KH vay) không còn bị đẩy như cuộn về đầu trang: khung tab giữ nguyên vị trí, nội dung tab mới hiện ngay dưới thanh tab', 'Thanh tab có khoảng đệm phía trên trong khung và khi dính đỉnh lúc cuộn'] },
+      { v: '1.14.1', d: '03/12/2026', items: ['Trường chỉ đọc hiển thị dạng chữ thay cho ô nhập bị khoá: giá trị dài (tên KH, tên doanh nghiệp…) tự xuống dòng, bôi chọn và sao chép được', 'Giá trị không vừa một hàng cạnh nhãn (chỉ đọc hoặc đang nhập) thì tự chuyển hai tầng: nhãn ở trên, giá trị chiếm hết chiều rộng bên dưới, căn trái; giá trị số luôn căn phải'] },
+      { v: '1.14.0', d: '03/12/2026', items: ['Điện thoại: phản hồi thao tác hiển thị dạng snackbar rộng hết màn hình, gắn sát mép trên thanh thao tác dưới (hoặc đáy màn hình), mỗi lần 1 thông báo; lỗi có nút đóng; vuốt xuống để tắt', 'Điện thoại: thông báo nghiệp vụ hiển thị dạng banner trượt xuống từ mép trên (kiểu iOS) khi người nhận mở app; chạm để mở hồ sơ và đánh dấu đã đọc, vuốt lên để tắt, tự ẩn sau 6 giây; còn nhiều thông báo thì ghi “+n thông báo khác”', 'Máy tính giữ toast góc phải dưới như cũ', 'Thông báo ngoài app (đẩy về điện thoại) sẽ đi qua Teams 1:1 ở phase sau; Web Push chưa áp dụng'] },
       { v: '1.13.4', d: '03/12/2026', items: ['Chọn ngày trên lịch (và đổi giá trị ô nhập) không còn cuộn về đầu trang: ô giữ nguyên vị trí, nếu bị che thì tự cuộn ra giữa màn hình, ô ngày nháy nhẹ để thấy giá trị vừa chọn', 'Mục lặp (TSBĐ, người liên quan, doanh nghiệp liên quan, tài sản) phân tách bằng đường kẻ ngang thay cho khung lồng trong khung', 'Bấm + Thêm: trường đầu là ô nhập chữ thì đặt con trỏ; là ô chọn thì chỉ cuộn tới và làm nổi mục mới, không tự mở danh sách'] },
       { v: '1.13.3', d: '03/12/2026', items: ['Trường chỉ đọc hiển thị dữ liệu rõ như trường nhập (chữ đậm vừa, màu chữ chính; ghi đè hiệu ứng làm mờ mặc định của Safari iOS); phân biệt bằng nền xám, không viền, ẩn mũi tên danh sách và nút lịch; trường chỉ đọc chưa có dữ liệu hiện dấu “—” thay vì gợi ý nhập'] },
       { v: '1.13.2', d: '03/12/2026', items: ['Chọn xong trong bottom sheet thì form giữ nguyên vị trí, không cuộn về đầu trang: khoá cuộn nền bằng position:fixed và trả lại đúng scrollY khi đóng; ô vừa chọn đứng yên kể cả khi trường có điều kiện phía trên hiện/ẩn'] },
@@ -4805,10 +5076,103 @@
        Thao tác nghiệp vụ
        ========================================================= */
     function log(act, cif = '') { DB.log.unshift({ at: now(), user: ME.id, act, cif }); }
+    const isPhone = () => window.matchMedia('(max-width:639px)').matches;
     function toast(m, e = false) {
-      const t = document.createElement('div'); if (e) t.className = 'e'; t.textContent = m;
-      const box = document.getElementById('toast'); box.appendChild(t); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => t.remove(), e ? 6000 : 3500);
+      const box = document.getElementById('toast'), t = document.createElement('div'); if (e) t.className = 'e';
+      if (!isPhone()) { t.textContent = m; box.appendChild(t); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => t.remove(), e ? 6000 : 3500); return; }
+      /* Điện thoại: snackbar – mỗi lần 1 cái, cái mới thay cái cũ; lỗi có nút đóng và giữ lâu hơn */
+      box.innerHTML = ''; t.innerHTML = `<span class="snb-t">${esc(m)}</span>${e ? '<button type="button" class="snb-x" data-snb-x aria-label="Đóng">✕</button>' : ''}`;
+      box.appendChild(t); placeSnack();
+      const hide = () => { if (!t.isConnected) return; t.classList.add('out'); setTimeout(() => t.remove(), 200); };
+      t._hide = hide; setTimeout(hide, e ? 6000 : 3500);
     }
+    /* Đặt snackbar sát mép trên thanh thao tác đang dính đáy (form chi tiết); không có thanh thì nằm sát đáy màn hình */
+    function placeSnack() {
+      const box = document.getElementById('toast'); if (!box || !box.children.length || !isPhone()) return;
+      const vh = window.innerHeight; let b = 0;
+      document.querySelectorAll('#main .sticky-act, .bnav, .m-bottom').forEach(el => { const r = el.getBoundingClientRect(); if (r.height && r.bottom >= vh - 2 && r.top < vh) b = Math.max(b, vh - r.top); });
+      box.style.setProperty('--snb-b', b + 'px'); box.classList.toggle('flush', b === 0);
+    }
+    window.addEventListener('scroll', () => requestAnimationFrame(placeSnack), { passive: true });
+    window.addEventListener('resize', placeSnack);
+    document.addEventListener('click', e => { const x = e.target.closest && e.target.closest('[data-snb-x]'); if (x) { const d = x.closest('div'); d && d._hide && d._hide(); } });
+    /* vuốt xuống để tắt snackbar */
+    { let sy = null; const box = () => document.getElementById('toast');
+      document.addEventListener('touchstart', e => { sy = e.target.closest && e.target.closest('#toast div') ? e.touches[0].clientY : null; }, { passive: true });
+      document.addEventListener('touchend', e => { if (sy === null) return; const dy = e.changedTouches[0].clientY - sy; sy = null; if (dy > 30) { const d = box().firstElementChild; d && d._hide && d._hide(); } }, { passive: true }); }
+
+    /* ===== Banner thông báo nghiệp vụ (điện thoại): trượt xuống từ mép trên, chạm để mở hồ sơ, vuốt lên để tắt ===== */
+    const NOTIF_TITLE = { approved: 'Hồ sơ được phê duyệt', rejected: 'Hồ sơ bị từ chối', pending: 'Hồ sơ chờ phê duyệt', assigned: 'Được phân giao hồ sơ', intake: 'Hồ sơ mới tiếp nhận' };
+    let NB_T = null, NB_SEQ = 0;
+    function showBanner(n, more) {
+      const root = document.getElementById('nbanner'); if (!root || !n) return;
+      const [ico, cls] = more ? ['🔔', 'pri'] : (NOTIF_META[n.type] || ['•', 'pri']);
+      const ttl = more ? `${more + 1} thông báo mới` : (NOTIF_TITLE[n.type] || 'Thông báo');
+      const msg = more ? `Mới nhất: ${n.text}` : n.text;
+      /* 1 thông báo: chạm mở hồ sơ; nhiều thông báo (đã gộp): chạm mở chuông */
+      root.innerHTML = `<button type="button" class="nb" ${more ? 'data-open-bell' : `data-notif="${n.id}"`} aria-label="${esc(ttl)}: ${esc(msg)}">
+        <span class="ni ${cls}">${ico}</span>
+        <span class="nbt"><span class="nbh"><b>${esc(ttl)}</b><span>THN · bây giờ</span></span>
+        <span class="nbm">${esc(msg)}</span></span></button>`;
+      root.classList.add('on'); root.querySelector('.nb').style.transform = '';
+      const seq = ++NB_SEQ;   /* banner bị ẩn/thay trước khi kịp trượt xuống thì bỏ qua */
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (seq === NB_SEQ) root.classList.add('in'); }));
+      clearTimeout(NB_T); NB_T = setTimeout(hideBanner, 5000);
+    }
+    /* ===== Không làm phiền: thông báo vào hàng chờ; chỉ hiện banner khi user rảnh tay =====
+       Bận = đang focus ô nhập / bàn phím đang bật / bottom sheet, hộp thoại hoặc menu nổi đang mở.
+       Rảnh liên tục 1,5 giây mới hiện; chờ quá 60 giây thì bỏ banner (chỉ còn số trên chuông); ≥2 thông báo thì gộp 1 banner. */
+    const NBQ = { items: [], since: 0, idleAt: 0, timer: 0 };
+    function userBusy() {
+      const a = document.activeElement;
+      if (a && a !== document.body && a.matches && a.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]), textarea, select, [contenteditable="true"]')) return true;
+      if (SHEET || document.querySelector('#modalRoot .modal') || document.querySelector('details.more[open]')) return true;
+      const vv = window.visualViewport; if (vv && window.innerHeight - vv.height > 150) return true;
+      return false;
+    }
+    function bellRing() {
+      const b = document.querySelector('#bellBox .bell-btn'); if (!b) return;
+      b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring');
+      if (navigator.vibrate) try { navigator.vibrate(30); } catch (_) { }
+    }
+    function queueBanner(list) {
+      if (!list || !list.length) return;
+      const now = Date.now();
+      list.forEach(n => { if (!NBQ.items.some(x => x.id === n.id)) NBQ.items.push(n); });
+      if (!NBQ.since) NBQ.since = now;
+      NBQ.idleAt = 0; renderBell(); bellRing();
+      if (!NBQ.timer) NBQ.timer = setInterval(flushBanner, 250);
+    }
+    function flushBanner() {
+      const now = Date.now();
+      const stop = () => { clearInterval(NBQ.timer); NBQ.timer = 0; NBQ.items = []; NBQ.since = 0; NBQ.idleAt = 0; };
+      NBQ.items = NBQ.items.filter(n => !n.read && n.to === ME.id);
+      if (!NBQ.items.length || !isPhone()) return stop();
+      if (now - NBQ.since > 60000) return stop();          /* đã cũ: chỉ còn số trên chuông */
+      if (userBusy()) { NBQ.idleAt = 0; return; }
+      if (!NBQ.idleAt) { NBQ.idleAt = now; return; }
+      if (now - NBQ.idleAt < 1500) return;
+      const L = [...NBQ.items].sort((a, b) => b.id - a.id); stop();
+      showBanner(L[0], L.length - 1);
+    }
+    /* đang có banner mà user bắt đầu thao tác (focus ô nhập, mở sheet) thì ẩn ngay */
+    document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('#nbanner')) return; if (document.getElementById('nbanner')?.classList.contains('in') && userBusy()) hideBanner(); });
+    document.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('[data-open-bell]'); if (!b) return;
+      setTimeout(() => { renderBell(); const d = document.querySelector('#bellBox details.bell'); if (d) { d.open = true; placeMore(d); } }, 0);   /* sau khi xử lý 'bấm ra ngoài thì đóng menu' */
+    });
+    function hideBanner() {
+      const root = document.getElementById('nbanner'); if (!root || !root.classList.contains('on')) return;
+      clearTimeout(NB_T); NB_SEQ++; root.classList.remove('in'); const nb = root.querySelector('.nb'); if (nb) nb.style.transform = '';
+      const seq = NB_SEQ; setTimeout(() => { if (seq === NB_SEQ) { root.classList.remove('on'); root.innerHTML = ''; } }, 300);
+    }
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#nbanner')) setTimeout(hideBanner, 0); }, true);
+    { let s = null;
+      document.addEventListener('touchstart', e => { const nb = e.target.closest && e.target.closest('#nbanner .nb'); s = nb ? { y: e.touches[0].clientY, nb, dy: 0 } : null; if (s) clearTimeout(NB_T); }, { passive: true });
+      document.addEventListener('touchmove', e => { if (!s) return; s.dy = Math.min(0, e.touches[0].clientY - s.y); s.nb.style.transition = 'none'; s.nb.style.transform = `translateY(${s.dy}px)`; }, { passive: true });
+      document.addEventListener('touchend', e => { if (!s) return; s.nb.style.transition = ''; if (s.dy < -30) { s.nb.dataset.swiped = '1'; hideBanner(); } else { s.nb.style.transform = ''; NB_T = setTimeout(hideBanner, 4000); } s = null; }, { passive: true });
+      /* vuốt lên thì không tính là chạm mở hồ sơ */
+      document.addEventListener('click', e => { const nb = e.target.closest && e.target.closest('#nbanner .nb'); if (nb && nb.dataset.swiped) { e.stopPropagation(); e.preventDefault(); } }, true); }
     function getC(cif) { return DB.customers.find(c => c.cif === cif); }
 
     function doSave(c, silent) {
@@ -4829,7 +5193,12 @@
       const sel = document.getElementById('userSel'); if (sel) sel.value = u.id;
       document.querySelectorAll('details.more[open]').forEach(d => d.open = false);
       if (!keepView) VIEW = { page: 'home', tab: 'normal', cif: null, filters: {}, sel: new Set() };
-      if (changed) { const un = myNotif().filter(n => !n.read).length; toast(`Đang dùng ${u.id} · ${ROLE_LABEL[u.role]}${un ? ` · ${un} thông báo chưa đọc` : ''}`); }
+      if (changed) {
+        const U = myNotif().filter(n => !n.read), un = U.length; hideBanner();
+        /* Điện thoại: mô phỏng thông báo đẩy đến khi người nhận mở app – banner thông báo mới nhất; máy tính giữ toast */
+        if (isPhone() && un) queueBanner(U);
+        else toast(`Đang dùng ${u.id} · ${ROLE_LABEL[u.role]}${un ? ` · ${un} thông báo chưa đọc` : ''}`);
+      }
     }
     function doSubmit(c) {
       const { errs } = validate(c);
@@ -6569,11 +6938,45 @@
     document.addEventListener('dblclick', e => { if (e.target.classList.contains('dock-resize')) { DOCK.width = 420; renderDock(); } });
 
     /* Nhãn bị cắt → thêm class stk để xếp chồng. Hai lượt (bỏ hết rồi đo) để mỗi trường được đo ở dạng một hàng */
+    /* Trường chỉ đọc: thay input disabled / ô chọn disabled bằng khối chữ (giữ phần tử gốc ẩn để tra data-path) */
+    function roText(root) {
+      if (!root) return;
+      root.querySelectorAll('label.f').forEach(l => {
+        if (l.querySelector(':scope>.ro-v')) return;
+        let src = null, txt = '', num = false;
+        const inp = l.querySelector(':scope>input:disabled:not([type=checkbox]):not([type=radio])');
+        const dw = l.querySelector(':scope>.dwrap'); const dwi = dw && dw.querySelector('input:disabled[data-date]');
+        const cb = l.querySelector(':scope>.cb.dis:not(.multi)');
+        if (inp) { src = inp; txt = inp.value; num = inp.hasAttribute('data-num'); }
+        else if (dwi) { src = dw; txt = dwi.value; }
+        else if (cb) { src = cb; txt = cb.querySelector('.cb-in').value; }
+        if (!src) return;
+        const v = document.createElement('div');
+        v.className = 'ro-v' + (num ? ' num' : '') + (txt ? '' : ' empty'); v.textContent = txt || '—';
+        src.classList.add('ro-src'); src.after(v);
+      });
+    }
+    /* Giá trị có bị khuất không (chỉ đọc: khối chữ một hàng; đang nhập: ô chữ / ô chọn một giá trị) */
+    function valCut(l) {
+      const ro = l.querySelector(':scope>.ro-v'); if (ro) return ro.scrollWidth > ro.clientWidth + 1;
+      const i = l.querySelector(':scope>input:not([type=checkbox]):not([type=radio]):not([data-num]):not(.ro-src), :scope>.dwrap>input[data-date]:not(.ro-src), :scope>.cb:not(.multi):not(.ro-src) .cb-in');
+      return !!i && !!i.value && i.scrollWidth > i.clientWidth + 1;
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('wrap1')) e.preventDefault(); });
+    document.addEventListener('input', e => { const t = e.target; if (t.classList && t.classList.contains('wrap1') && /[\r\n]/.test(t.value)) { const p = t.selectionStart; t.value = t.value.replace(/[\r\n]+/g, ' '); t.selectionStart = t.selectionEnd = p; } }, true);
     function fitLabels() {
       const ls = [...document.querySelectorAll('#main label.f, #dock label.f, #modalRoot label.f')];
       ls.forEach(l => l.classList.remove('stk'));
-      const cut = ls.filter(l => { const sp = l.querySelector(':scope>span'); if (!sp) return false; const r = document.createRange(); r.selectNodeContents(sp); const cs = getComputedStyle(sp); if (sp.scrollWidth > sp.clientWidth) return true; const extra = l.classList.contains('req') ? 9 : 0; /* dấu * bắt buộc là ::after, không nằm trong range */ return r.getBoundingClientRect().width + extra + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) > sp.getBoundingClientRect().width + 0.5; });
+      const cut = ls.filter(l => {
+        if (valCut(l)) return true; const sp = l.querySelector(':scope>span'); if (!sp) return false; const r = document.createRange(); r.selectNodeContents(sp); const cs = getComputedStyle(sp); if (sp.scrollWidth > sp.clientWidth) return true; const extra = l.classList.contains('req') ? 9 : 0; /* dấu * bắt buộc là ::after, không nằm trong range */ return r.getBoundingClientRect().width + extra + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) > sp.getBoundingClientRect().width + 0.5; });
       cut.forEach(l => l.classList.add('stk'));
+      /* Ô nhập chữ đã hai tầng mà giá trị vẫn dài hơn một dòng: đổi sang ô nhiều dòng tự giãn (vẫn là trường một dòng: chặn Enter, bỏ ký tự xuống dòng) */
+      cut.forEach(l => {
+        const i = l.querySelector(':scope>input:not([type=checkbox]):not([type=radio]):not([data-num]):not([data-date]):not(.ro-src):not(:disabled)');
+        if (!i || i === document.activeElement || !(i.scrollWidth > i.clientWidth + 1)) return;
+        const t = document.createElement('textarea'); for (const a of i.attributes) if (!['type', 'value', 'inputmode'].includes(a.name)) t.setAttribute(a.name, a.value);
+        t.rows = 1; t.value = i.value; t.classList.add('wrap1'); i.replaceWith(t);
+      });
       document.querySelectorAll('#main textarea, #dock textarea, #modalRoot textarea').forEach(autosize);
     }
     let fitRaf = 0;
@@ -6639,9 +7042,21 @@
       const step = fromLeft ? (natural ? -1 : 1) : (natural ? 1 : -1);
       const cur = Math.max(0, pages.indexOf(VIEW.dt)), nx = cur + step;
       if (nx < 0 || nx >= pages.length) { toast(nx < 0 ? 'Đang ở màn hình đầu tiên.' : 'Đang ở màn hình cuối cùng.'); return; }
-      VIEW.dt = pages[nx]; render();
-      const card = document.querySelector('#main .card.n1, #main .mtabs'); if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
+      switchTab(pages[nx]);
     });
+    /* Chuyển màn hình (tab) trong hồ sơ: giữ khung tab đứng yên.
+       Tab "KH vay" trên điện thoại hiện thêm khối Thông tin chung phía trên khung tab nên trang bị đẩy, trông như cuộn về đầu:
+       đo vị trí khung trước khi render rồi bù lệch; khung đang dính đỉnh (đã cuộn qua) thì đưa nội dung tab mới về ngay dưới thanh tab */
+    function switchTab(dt) {
+      const sel = '#main .card.n1, #main .mtabs', c0 = document.querySelector(sel), top0 = c0 ? c0.getBoundingClientRect().top : null;
+      VIEW.dt = dt; render();
+      if (top0 === null) return;
+      /* đang dính: đặt khung sao cho thanh tab nằm đúng vị trí dính (nội dung tab mới bắt đầu ngay dưới thanh tab) */
+      const stuckTarget = () => { const c = document.querySelector(sel); if (!c) return 0; const tb = c.matches('.mtabs') ? c : c.querySelector('.n1tabs'); if (!tb) return 0; const st = parseFloat(getComputedStyle(tb).top) || 0; return st - (tb === c ? 0 : parseFloat(getComputedStyle(c).paddingTop) + parseFloat(getComputedStyle(c).borderTopWidth)); };   /* thanh tab là phần tử đầu tiên của khung */
+      const target = top0 >= 0 ? top0 : null;
+      const fix = () => { const c = document.querySelector(sel); if (!c) return; const d = c.getBoundingClientRect().top - (target ?? stuckTarget()); if (Math.abs(d) > 1) window.scrollBy({ top: d, left: 0, behavior: 'instant' }); };
+      fix(); requestAnimationFrame(() => requestAnimationFrame(fix));
+    }
     function swipeHint(s) {
       let el = document.getElementById('swHint');
       if (!s) { if (el) el.remove(); return; }
@@ -6684,6 +7099,7 @@
       m.innerHTML = (P[VIEW.page] || renderList)();
       renderDock();
       document.querySelectorAll('#main input:disabled[placeholder]:not(.cb-in), #main textarea:disabled[placeholder]').forEach(e => e.placeholder = '—');
+      roText(document.getElementById('main'));
       fitLabels();
       if (VIEW.reopenPop) { const d = document.querySelector(VIEW.reopenPop === 'side' ? '#side details[data-pop="pref"]' : '#main details[data-pop="pref"]'); VIEW.reopenPop = null; if (d) { d.open = true; placeMore(d); } }
       syncHistory();
@@ -6847,7 +7263,7 @@
       if (t.dataset.err) { jumpErr((VIEW.errIx || 0) + +t.dataset.err); return; }
       if (t.dataset.errj !== undefined) { e.preventDefault(); jumpErr(+t.dataset.errj); return; }
       if (t.dataset.n1s && VIEW.showErr && t.closest('.n1tabs')) { const c = getC(VIEW.cif), j = errItems(c).findIndex(x => x.sc === t.dataset.n1s); if (j >= 0) { jumpErr(j); return; } }
-      if (t.dataset.n1s) { VIEW.dt = t.dataset.n1s; render(); const tb = document.querySelector('.card.n1'); if (tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView({ block: 'start' }); return; }
+      if (t.dataset.n1s) { switchTab(t.dataset.n1s); return; }
       if (t.dataset.n1add) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; c.data.n1[t.dataset.n1add].push(N1_ITEM[t.dataset.n1add]()); c.lastEditor = ME.id; render(); focusNewItem('#sec-' + t.dataset.n1add); return; }
       if (t.dataset.n1del) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; const [k, i] = t.dataset.n1del.split(':'); c.data.n1[k].splice(+i, 1); c.lastEditor = ME.id; render(); return; }
       if (t.dataset.peek) { openPanel('kh:' + t.dataset.peek); return; }
