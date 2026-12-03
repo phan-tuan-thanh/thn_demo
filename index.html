@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.11.0</title>
+  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.12.1</title>
   <link rel="icon" type="image/png" href="images/logo/logo1.png">
-  <meta name="version" content="1.11.0">
+  <meta name="version" content="1.12.1">
   <meta name="build" content="2026-12-03">
   <style>
     :root {
@@ -3266,6 +3266,277 @@
       }
     }
 
+    /* ===== v1.12.0: đầu trang chủ gọn, thanh xếp chồng ===== */
+    .dash-hd .dh-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px
+    }
+
+    .dash-hd .dh-who {
+      flex: 1;
+      min-width: 0
+    }
+
+    .dash-hd h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 2px
+    }
+
+    .dash-hd .gsearch {
+      margin-top: 10px
+    }
+
+    .heros {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-bottom: 14px
+    }
+
+    @container main (min-width:760px) {
+      .heros {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr)
+      }
+    }
+
+    .card.hero {
+      margin: 0;
+      padding: 12px 14px
+    }
+
+    .hero-l {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mut);
+      text-transform: uppercase;
+      letter-spacing: .03em
+    }
+
+    .hero-n {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--pri);
+      line-height: 1.2;
+      margin: 2px 0 8px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .hero-n.ok {
+      color: var(--ok)
+    }
+
+    .hero-n small {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mut)
+    }
+
+    .hero-ok {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ok);
+      margin: 6px 0 2px
+    }
+
+    .tgrp {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .tg {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 12.5px;
+      color: var(--txt);
+      cursor: pointer;
+      min-height: 32px
+    }
+
+    .tg:hover {
+      background: var(--chip)
+    }
+
+    .tg i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mut)
+    }
+
+    .tg.err i {
+      background: var(--err)
+    }
+
+    .tg.warn i {
+      background: var(--warn)
+    }
+
+    .tg.pri i {
+      background: var(--pri2)
+    }
+
+    .tg b {
+      font-weight: 700
+    }
+
+    .sbar {
+      display: flex;
+      gap: 2px;
+      height: 14px;
+      border-radius: 4px;
+      overflow: hidden;
+      width: 100%;
+      background: #fff
+    }
+
+    .sbar.empty {
+      background: #e6ecf3
+    }
+
+    .sbar button {
+      border: 0;
+      padding: 0;
+      min-width: 6px;
+      cursor: pointer;
+      height: 100%
+    }
+
+    .sbar button:hover {
+      filter: brightness(1.12)
+    }
+
+    .slg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-top: 8px
+    }
+
+    .slg button {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 0;
+      background: none;
+      padding: 2px 0;
+      font: inherit;
+      font-size: 12px;
+      color: var(--mut);
+      cursor: pointer
+    }
+
+    .slg button b {
+      color: var(--txt)
+    }
+
+    .slg button.z {
+      opacity: .55
+    }
+
+    .slg em {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block
+    }
+
+    .pcell {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .pcell .sbar {
+      flex: 1
+    }
+
+    .pcell b {
+      font-size: 12px;
+      min-width: 36px;
+      text-align: right;
+      font-variant-numeric: tabular-nums
+    }
+
+    .pcards {
+      display: none
+    }
+
+    table.prog td.pn b {
+      display: block;
+      white-space: nowrap
+    }
+
+    table.prog td.pn small {
+      display: block;
+      color: var(--mut);
+      font-size: 11.5px;
+      white-space: nowrap
+    }
+
+    table.prog td {
+      vertical-align: middle
+    }
+
+    .pc2 {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px
+    }
+
+    .pc2-t {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px
+    }
+
+    .pc2-t small {
+      font-weight: 500;
+      color: var(--mut);
+      white-space: nowrap
+    }
+
+    .pc2-n {
+      font-size: 12px;
+      color: var(--mut);
+      margin-top: 6px
+    }
+
+    @container main (max-width:719px) {
+      .ptable {
+        display: none
+      }
+
+      .pcards {
+        display: block
+      }
+    }
+
+    @media (max-width:639px) {
+      .dash-hd h2 {
+        font-size: 15px
+      }
+
+      .hero-n {
+        font-size: 24px;
+        margin-bottom: 6px
+      }
+    }
+
     @media print {
 
       header,
@@ -3795,7 +4066,7 @@
 <body>
   <header>
     <h1><button type="button" class="logo-btn" data-nav="home" title="Về Trang chủ" aria-label="Về Trang chủ"><img src="images/logo/logo1.png" alt="Logo THN" class="logo"></button><span>THN Phase 1 · Mô phỏng module M3</span> <button class="ver" data-panel="about"
-        title="Xem lịch sử phiên bản">v1.11.0</button></h1>
+        title="Xem lịch sử phiên bản">v1.12.1</button></h1>
     <span class="sp"></span>
     <div class="usr"><span class="who">Đăng nhập với vai trò:</span>
       <select id="userSel" class="sr" aria-hidden="true" tabindex="-1"></select><span id="userCb" class="usercb"></span>
@@ -3816,8 +4087,11 @@
   <script>
     'use strict';
     /* Phiên bản file mô phỏng – tăng khi phát hành bản mới, cập nhật cả <title>, <meta name="version"> và CHANGELOG */
-    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.11.0', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
+    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.12.1', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
     const CHANGELOG = [
+      { v: '1.12.1', d: '03/12/2026', items: ['Mặc định hiển thị: chỉ có icon ở nhóm trường; tắt icon từng trường và icon mục con thanh bên (bật lại trong Tuỳ chỉnh hiển thị)'] },
+      { v: '1.12.0', d: '03/12/2026', items: ['Đầu trang chủ gọn lại: thay 4–7 thẻ số liệu bằng hai khối – "Việc cần xử lý" (tổng số và nhóm việc, chỉ hiện nhóm có việc) và "Tiến độ" (% đã phê duyệt, thanh cơ cấu hồ sơ theo 5 trạng thái)', 'Tiến độ theo nhân viên / ĐVKD: máy tính là bảng có thanh xếp chồng; điện thoại là thẻ, mỗi thẻ một thanh xếp chồng', 'Bấm một đoạn màu hoặc một nhóm việc để mở danh sách đã lọc theo trạng thái và nhân viên / ĐVKD; thêm danh sách lọc "Đang cập nhật" gom danh sách 1 và 2'] },
+      { v: '1.11.1', d: '03/12/2026', items: ['Chuông thông báo nạp lại theo người dùng khi đổi người dùng (ô chọn, panel Người dùng, kịch bản thử, Đặt lại): tiêu đề ghi rõ người nhận, thông báo nhắc số chưa đọc ngay khi đổi; dữ liệu mẫu mỗi người một thông báo khác nhau', 'Thông báo hồ sơ mới chờ tiếp nhận khi áp dụng lô import có KH mới'] },
       { v: '1.11.0', d: '03/12/2026', items: ['Trang chủ (dashboard) mặc định sau đăng nhập: tìm KH trên mọi danh sách, số liệu tổng hợp, việc cần xử lý của cá nhân theo thứ tự ưu tiên, tiến độ theo nhân viên (Checker1, Checker2) hoặc theo ĐVKD (Hội sở)', 'Chuông thông báo trong ứng dụng: hồ sơ được phê duyệt, bị từ chối (kèm lý do, bấm để mở hồ sơ), được phân giao, hồ sơ chờ phê duyệt', 'Mỗi KH chỉ nằm ở một danh sách: 1, 2 chỉ còn hồ sơ chờ tiếp nhận / đang cập nhật; gửi duyệt chuyển sang 3, từ chối sang 4, phê duyệt sang 5', 'Bỏ 1.1 KHCN, 1.2 KHDN ở thanh bên; thay bằng nút lọc nhanh Tất cả / KHCN / KHDN và Chờ tiếp nhận / Đang cập nhật đầu danh sách', 'Thanh bên: mục Trang chủ hình ngôi nhà; nhóm lớn có icon, mục con chỉ chữ; tuỳ chỉnh hiển thị theo người dùng: bật / tắt icon mục con, icon trường, icon nhóm trường', 'Phân quyền xuất Excel: quyền EXPORT (thông tin cá nhân được che) và EXPORT_PII (xuất đầy đủ); không có quyền thì không có nút; mọi lần xuất ghi nhật ký', 'Vuốt từ mép màn hình để chuyển màn hình trong hồ sơ, chiều vuốt cấu hình được; vuốt trong nội dung giữ hành vi của nội dung; nút Back của trình duyệt / điện thoại quay lại màn hình trước', 'Logo ứng dụng lớn hơn, bấm về Trang chủ'] },
       { v: '1.10.0', d: '03/12/2026', items: ['Người dùng chi nhánh không còn thấy mã ĐVKD: ẩn bộ lọc Khu vực, Mã ĐVKD, cột ĐVKD trong danh sách, ĐVKD trên thẻ, trường SOL trong hồ sơ; nơi cần biết đơn vị (KH đã chuyển đi, lịch sử version) hiện tên đơn vị thay cho mã. Hội sở giữ nguyên', 'Vẽ lại sơ đồ quy trình cập nhật thông tin chi nhánh: các khối nằm trên lưới, đường nối không cắt qua khối, nhãn Có / Không / Từ chối / Đồng ý không đè lên đường; thêm bước "Tiếp tục chỉnh sửa" như sơ đồ gốc'] },
       { v: '1.9.0', d: '03/12/2026', items: ['Giao diện theo segment của người dùng: chỉ xử lý KHCN thì ẩn mọi chức năng KHDN (danh sách 1.2 KHDN, bộ lọc và cột Loại KH, nhãn KHCN / KHDN trên thẻ) và ngược lại; người dùng xử lý cả hai (segment ALL, Hội sở) giữ đầy đủ', 'Hộp thoại phân giao chỉ liệt kê người nhận xử lý được loại KH của các hồ sơ đã chọn (hệ thống vẫn kiểm tra lại từng hồ sơ)', 'Mở đường dẫn danh sách không thuộc segment → tự về danh sách KH nợ thông thường'] },
@@ -3942,9 +4216,12 @@
         settings: { fourEyesLastEditor: true, historyVisibleDefault: true, iconSet: 'v5' },
         prefs: {},
         notif: [
-          { id: 1, to: 'nghia.dt02', at: '28/11/2026 16:21', type: 'approved', cif: '121369330', text: 'Hồ sơ 121369330 – NGUYEN VAN B đã được phê duyệt (version 1) bởi minh.nv', read: false },
-          { id: 2, to: 'hung.cm', at: now(), type: 'pending', cif: '121376604', text: 'Hồ sơ 121376604 – NGUYEN VAN A chờ phê duyệt (nghia.dt02 gửi)', read: false },
-          { id: 3, to: 'minh.nv', at: now(), type: 'pending', cif: '121376604', text: 'Hồ sơ 121376604 – NGUYEN VAN A chờ phê duyệt (nghia.dt02 gửi)', read: false }
+          { id: 8, to: 'nghia.dt02', at: '28/11/2026 16:21', type: 'approved', cif: '121369330', text: 'Hồ sơ 121369330 – NGUYEN VAN B đã được phê duyệt (version 1) bởi minh.nv', read: false },
+          { id: 7, to: 'hung.cm', at: now(), type: 'pending', cif: '121376604', text: 'Hồ sơ 121376604 – NGUYEN VAN A chờ phê duyệt (nghia.dt02 gửi)', read: false },
+          { id: 3, to: 'minh.nv', at: now(), type: 'intake', cif: '121400871', text: 'Hồ sơ mới 121400871 – TRAN THI C chờ tiếp nhận', read: false },
+          { id: 4, to: 'minh.nv', at: now(), type: 'intake', cif: '121377001', text: 'Hồ sơ mới 121377001 – VO THI G chờ tiếp nhận', read: false },
+          { id: 5, to: 'thao.nt', at: now(), type: 'intake', cif: '121400871', text: 'Hồ sơ mới 121400871 – TRAN THI C chờ tiếp nhận', read: false },
+          { id: 6, to: 'khoa.vd', at: now(), type: 'assigned', cif: '121377001', text: 'Hồ sơ 121377001 – VO THI G được giao cho bạn, chờ Checker tiếp nhận', read: false }
         ],
         batches: [{ id: 'L-2026-11', asOf: '31/10/2026', status: 'APPLIED', maker: 'ho.maker', checker: 'ho.checker', stats: 'Lô khởi tạo: 8 KH' }],
         log: [{ at: now(), user: 'system', act: 'Khởi tạo dữ liệu mô phỏng', cif: '' }]
@@ -4209,6 +4486,15 @@
     }
     const checkersOf = c => USERS.filter(u => ['CHECKER1', 'CHECKER2'].includes(u.role) && inScope(u, c)).map(u => u.id);
     const myNotif = () => DB.notif.filter(n => n.to === ME.id);
+    /* Đổi người dùng mô phỏng: một chỗ duy nhất – đặt lại màn hình, nạp lại thông báo của người mới */
+    function switchUser(id, keepView) {
+      const u = USERS.find(x => x.id === id); if (!u) return;
+      const changed = !ME || ME.id !== u.id; ME = u;
+      const sel = document.getElementById('userSel'); if (sel) sel.value = u.id;
+      document.querySelectorAll('details.more[open]').forEach(d => d.open = false);
+      if (!keepView) VIEW = { page: 'home', tab: 'normal', cif: null, filters: {}, sel: new Set() };
+      if (changed) { const un = myNotif().filter(n => !n.read).length; toast(`Đang dùng ${u.id} · ${ROLE_LABEL[u.role]}${un ? ` · ${un} thông báo chưa đọc` : ''}`); }
+    }
     function doSubmit(c) {
       const { errs } = validate(c);
       if (errs.length) {
@@ -4714,7 +5000,7 @@
             versions: [], returnReason: '', submittedBy: '', lastEditor: '', claimedBy: '', sourceChanged: false, batch: b.id,
             alloc: [{ unit: '1000', from: b.asOf, to: null, visible: true }], lastEval: '', reassign: true, reassignReason: 'Chuyên viên trong file sai segment'
           };
-          DB.customers.push(n); continue;
+          DB.customers.push(n); notify(checkersOf(n), 'intake', n, `Hồ sơ mới ${n.cif} – ${n.name} chờ phân giao (${n.reassignReason})`); continue;
         }
         if (!c) continue;
         const base = c.batch, before = snapSrc(c);
@@ -4760,13 +5046,21 @@
       });
       return T.sort((a, b) => a[0] - b[0]);
     }
+    /* 5 trạng thái theo thứ tự luồng; màu khớp nhãn trạng thái trong danh sách */
+    const SEG = [['intake', 'Chờ tiếp nhận', '#8a96a3'], ['work', 'Đang cập nhật', '#2e75b6'], ['pending', 'Chờ duyệt', '#d18a00'], ['rejected', 'Từ chối', '#c0392b'], ['approved', 'Đã duyệt', '#2f8a46']];
+    const statusAgg = arr => ({ total: arr.length, intake: arr.filter(c => WORK.includes(c.status) && isIntake(c)).length, work: arr.filter(c => WORK.includes(c.status) && !isIntake(c)).length, pending: arr.filter(c => c.status === 'PENDING').length, rejected: arr.filter(c => c.status === 'RETURNED').length, approved: arr.filter(c => c.status === 'APPROVED').length });
+    /* Thanh xếp chồng: mỗi đoạn bấm được, mở danh sách lọc theo trạng thái (+ nhân viên / ĐVKD) */
+    function stackBar(a, f = '') {
+      if (!a.total) return '<span class="sbar empty"></span>';
+      return `<span class="sbar" role="img" aria-label="${SEG.map(([k, l]) => `${l} ${a[k]}`).join(', ')}">${SEG.filter(([k]) => a[k]).map(([k, l, col]) => `<button type="button" class="sg-${k}" style="flex:${a[k]};background:${col}" data-seg="${k}" ${f ? `data-segf="${f}"` : ''} title="${l}: ${a[k]}" aria-label="${l}: ${a[k]}"></button>`).join('')}</span>`;
+    }
+    const segLegend = (a, f = '') => `<span class="slg">${SEG.map(([k, l, col]) => `<button type="button" class="${a[k] ? '' : 'z'}" data-seg="${k}" ${f ? `data-segf="${f}"` : ''}><em style="background:${col}"></em>${l} <b>${a[k]}</b></button>`).join('')}</span>`;
     function progRows() {
       const mine = DB.customers.filter(c => inScope(ME, c) && !c.archived);
-      const agg = arr => ({ total: arr.length, intake: arr.filter(c => WORK.includes(c.status) && isIntake(c)).length, work: arr.filter(c => WORK.includes(c.status) && !isIntake(c)).length, pending: arr.filter(c => c.status === 'PENDING').length, rejected: arr.filter(c => c.status === 'RETURNED').length, approved: arr.filter(c => c.status === 'APPROVED').length });
-      if (isHO(ME)) return { by: 'ĐVKD', rows: Object.entries(UNITS).map(([k, u]) => [isHO(ME) ? k + ' – ' + u.name : u.name, agg(mine.filter(c => c.unit === k))]).filter(r => r[1].total) };
-      if (ME.level === 'OWN') return { by: 'Nhóm KH', rows: [['KH nợ thông thường', agg(mine.filter(c => CAT(c) === 'normal'))], ['KH nợ quá hạn', agg(mine.filter(c => CAT(c) === 'overdue'))]] };
+      if (isHO(ME)) return { by: 'ĐVKD', rows: Object.entries(UNITS).map(([k, u]) => [k + ' – ' + u.name, statusAgg(mine.filter(c => c.unit === k)), 'unit:' + k]).filter(r => r[1].total) };
+      if (ME.level === 'OWN') return { by: 'Nhóm KH', rows: [['KH nợ thông thường', statusAgg(mine.filter(c => CAT(c) === 'normal' && c.officer === ME.id)), 'officer:' + ME.id], ['KH nợ quá hạn', statusAgg(mine.filter(c => CAT(c) === 'overdue' && c.officer === ME.id)), 'officer:' + ME.id]] };
       const offs = [...new Set(mine.map(c => c.officer || ''))].sort((a, b) => (a === '') - (b === '') || a.localeCompare(b));
-      return { by: 'Nhân viên', rows: offs.map(o => [o ? `${o} · ${(USERS.find(u => u.id === o) || {}).name || ''}` : 'Chưa phân giao', agg(mine.filter(c => (c.officer || '') === o))]) };
+      return { by: 'Nhân viên', rows: offs.map(o => [o ? `${o} · ${(USERS.find(u => u.id === o) || {}).name || ''}` : 'Chưa phân giao', statusAgg(mine.filter(c => (c.officer || '') === o)), o ? 'officer:' + o : 'none:'] ) };
     }
     function searchResults(q) {
       const nq = norm(q); if (nq.length < 2) return '';
@@ -4776,38 +5070,43 @@
       return `<ul class="sres">${hit.map(c => { const fm = !inScope(ME, c); const l = fm ? 'former' : listOf(c);
         return `<li><button type="button" class="sr-a" data-open="${c.cif}"><b>${esc(c.name)}</b> <span class="mut">CIF ${c.cif}</span></button><span class="sr-l">${fm ? 'KH đã chuyển đi' : esc((LISTS[l] || 'Lưu trữ').replace('Danh sách ', ''))}</span>${fm ? '' : stCell(c, false)}</li>`; }).join('')}</ul>`;
     }
+    /* Nhóm việc cho khối "Việc cần xử lý": thứ tự ưu tiên → danh sách mở khi bấm */
+    const TASK_GRP = { 1: ['Bị từ chối', 'err', 'rejected'], 2: ['Đang kiểm tra', 'warn', 'pending'], 3: ['Chờ duyệt', 'warn', 'pending'], 4: ['Chờ tiếp nhận / phân giao', 'pri', 'intake'], 5: ['Nguồn đổi', 'warn', 'work'], 6: ['Cần cập nhật', 'mut', 'work'] };
     function renderHome() {
-      const k = counts(), isCk = ['CHECKER1', 'CHECKER2'].includes(ME.role), isEd = ['MAKER', 'CHECKER1'].includes(ME.role);
-      const mine = DB.customers.filter(c => inScope(ME, c) && !c.archived), own = mine.filter(c => c.officer === ME.id);
-      const card = (n, l, tab, cls = '', sub = '') => `<button type="button" class="kc ${cls}" ${tab ? `data-tab="${tab}"` : ''}><b>${fmtNum(n)}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ''}</button>`;
-      const kp = [];
-      if (isEd) kp.push(card(own.filter(c => WORK.includes(c.status) && c.status !== 'NEW').length, 'Cần cập nhật', 'normal', '', 'hồ sơ của tôi'), card(own.filter(c => c.status === 'RETURNED').length, 'Bị từ chối – làm lại', 'rejected', 'err'), card(mine.filter(c => c.status === 'PENDING' && (c.submittedBy === ME.id || c.officer === ME.id)).length, 'Đã gửi, chờ duyệt', 'pending', 'warn'));
-      if (isCk) kp.push(card(k.intake, 'Chờ tiếp nhận / phân giao', 'intake', 'pri'), card(mine.filter(c => c.status === 'PENDING' && !c.claimedBy).length, 'Chờ phê duyệt – chưa ai nhận', 'pending', 'warn'), card(mine.filter(c => c.status === 'PENDING' && c.claimedBy === ME.id).length, 'Đang kiểm tra của tôi', 'pending'));
-      if (isHO(ME)) kp.push(card(mine.length, 'KH trong lô Hội sở giao', 'normal'), card(k.pending, 'Chờ phê duyệt toàn hàng', 'pending', 'warn'), card(k.rejected, 'Từ chối phê duyệt', 'rejected', 'err'));
-      const base = isEd && ME.level === 'OWN' ? own : mine, done = base.filter(c => c.status === 'APPROVED').length;
-      kp.push(card(PCT(done, base.length), '% đã phê duyệt', 'approved', 'ok', `${fmtNum(done)}/${fmtNum(base.length)} hồ sơ${ME.level === 'OWN' ? ' của tôi' : ''}`));
-      const T = myTasks();
+      const mine = DB.customers.filter(c => inScope(ME, c) && !c.archived), own = ME.level === 'OWN';
+      const scopeArr = own ? mine.filter(c => c.officer === ME.id) : mine, A = statusAgg(scopeArr), pct = PCT(A.approved, A.total);
+      const scopeF = own ? 'officer:' + ME.id : '';
+      const T = myTasks(), G = {}; T.forEach(([p]) => G[p] = (G[p] || 0) + 1);
+      const mineF = p => (p >= 5 ? 'officer:' + ME.id : '');
+      const todo = `<div class="card hero"><div class="hero-h"><span class="hero-l">Việc cần xử lý</span></div>
+        ${T.length ? `<div class="hero-n">${fmtNum(T.length)}<small> việc</small></div>
+          <div class="tgrp">${Object.keys(G).sort().map(p => `<button type="button" class="tg ${TASK_GRP[p][1]}" data-seg="${TASK_GRP[p][2]}" ${mineF(+p) ? `data-segf="${mineF(+p)}"` : ''}><i></i>${TASK_GRP[p][0]} <b>${G[p]}</b></button>`).join('')}</div>`
+          : `<div class="hero-ok">✓ Không có việc cần xử lý</div>`}</div>`;
+      const prog = `<div class="card hero"><div class="hero-h"><span class="hero-l">Tiến độ – ${own ? 'hồ sơ của tôi' : isHO(ME) ? 'toàn hàng' : ME.level === 'TEAM' ? 'nhóm tôi quản lý' : 'toàn đơn vị'}</span></div>
+        <div class="hero-n ok">${pct}%<small> đã phê duyệt · ${fmtNum(A.approved)}/${fmtNum(A.total)} hồ sơ</small></div>
+        ${stackBar(A, scopeF)}${segLegend(A, scopeF)}</div>`;
       const tasks = T.length ? `<ul class="tasks">${T.slice(0, 8).map(([p, c, l, cls, why]) => `<li><span class="dot ${cls}"></span><button type="button" class="tk" data-open="${c.cif}"><b>${esc(c.name)}</b> <span class="mut">CIF ${c.cif} · ${esc(CAT_LABEL[CAT(c)])}</span><span class="tl ${cls}">${esc(l)}</span>${why ? `<small>${esc(why)}</small>` : ''}</button></li>`).join('')}</ul>${T.length > 8 ? `<p class="mut">và ${T.length - 8} việc khác.</p>` : ''}`
-        : '<p class="okbox">Không có việc cần xử lý. Bạn đã hoàn thành các hồ sơ được giao.</p>';
+        : '<p class="mut">Bạn đã xử lý hết các hồ sơ được giao.</p>';
       const P = progRows();
-      const prog = `<div class="tablewrap"><table class="prog"><thead><tr><th>${P.by}</th><th class="n">Tổng</th><th class="n">Chờ tiếp nhận</th><th class="n">Đang cập nhật</th><th class="n">Chờ duyệt</th><th class="n">Từ chối</th><th class="n">Đã duyệt</th><th>Hoàn thành</th></tr></thead><tbody>
-        ${P.rows.map(([n, a]) => `<tr><td>${esc(n)}</td><td class="n">${a.total}</td><td class="n">${a.intake || '–'}</td><td class="n">${a.work || '–'}</td><td class="n">${a.pending || '–'}</td><td class="n ${a.rejected ? 'err' : ''}">${a.rejected || '–'}</td><td class="n">${a.approved || '–'}</td><td><span class="bar-p"><i style="width:${PCT(a.approved, a.total)}%"></i></span> ${PCT(a.approved, a.total)}%</td></tr>`).join('')}</tbody></table></div>`;
-      const lvl = isHO(ME) ? 'toàn hàng theo ĐVKD' : ME.level === 'OWN' ? 'hồ sơ của tôi' : ME.level === 'TEAM' ? 'nhóm nhân viên tôi quản lý' : 'toàn đơn vị';
+      const nm = n => { const [id, ...r] = String(n).split(' · '); return `<b>${esc(id)}</b>${r.length ? `<small>${esc(r.join(' · '))}</small>` : ''}`; };
+      const table = `<div class="tablewrap ptable"><table class="prog"><thead><tr><th>${P.by}</th><th class="n">Tổng</th><th class="n">Chờ duyệt</th><th class="n">Từ chối</th><th style="width:40%">Cơ cấu theo trạng thái</th><th class="n">Hoàn thành</th></tr></thead><tbody>
+        ${P.rows.map(([n, a, f]) => `<tr><td class="pn">${nm(n)}</td><td class="n">${a.total}</td><td class="n">${a.pending || '–'}</td><td class="n ${a.rejected ? 'err' : ''}">${a.rejected || '–'}</td><td>${stackBar(a, f)}</td><td class="n"><b>${PCT(a.approved, a.total)}%</b></td></tr>`).join('')}</tbody></table>
+        ${segLegend(statusAgg(DB.customers.filter(c => inScope(ME, c) && !c.archived)))}</div>`;
+      const cards = `<div class="pcards">${P.rows.map(([n, a, f]) => `<div class="pc2"><div class="pc2-t"><span>${esc(n)}</span><small>${PCT(a.approved, a.total)}% · ${a.total} KH</small></div>${stackBar(a, f)}<div class="pc2-n">${SEG.filter(([k]) => a[k]).map(([k, l]) => `${a[k]} ${l.toLowerCase()}`).join(' · ') || '—'}</div></div>`).join('')}</div>`;
       return `<div class="dash">
-    <div class="card dash-hd"><div class="bar"><h2 style="margin:0;flex:1;min-width:200px">${svg('home', 22)} Xin chào ${esc(ME.name)}</h2>${prefPop()}</div>
-      <p class="mut" style="margin:4px 0 10px">${ROLE_LABEL[ME.role]} · ${esc(scopeText(ME))}</p>
-      <label class="f gsearch"><span>${fico('cif')}Tìm khách hàng</span><input id="gsearch" type="search" placeholder="Nhập CIF hoặc tên KH (không cần dấu)" value="${esc(VIEW.gq || '')}" autocomplete="off"></label>
+    <div class="card dash-hd"><div class="dh-top"><div class="dh-who"><h2>${svg('home', 20)} Xin chào ${esc(ME.name)}</h2><span class="mut">${ROLE_LABEL[ME.role]} · ${esc(scopeText(ME))}</span></div>${prefPop()}</div>
+      <label class="f gsearch"><span>${fico('cif')}Tìm khách hàng</span><input id="gsearch" type="search" placeholder="CIF hoặc tên KH" value="${esc(VIEW.gq || '')}" autocomplete="off"></label>
       <div id="gres">${searchResults(VIEW.gq || '')}</div></div>
-    <div class="kcards">${kp.join('')}</div>
+    <div class="heros">${todo}${prog}</div>
     <div class="dash-2"><div class="card"><h2>Việc cần xử lý của tôi <span class="tag">${T.length}</span></h2>${tasks}</div>
-      <div class="card"><h2>Tiến độ – ${lvl}</h2>${prog}</div></div></div>`;
+      <div class="card"><h2>Tiến độ theo ${P.by.toLowerCase()}</h2>${table}${cards}</div></div></div>`;
     }
     /* Danh sách theo yêu cầu 02/12/2026: thanh bên trái, vào thẳng danh sách sau đăng nhập */
     const CAT = c => c.debtGroup <= 1 ? 'normal' : 'overdue';
     const CAT_LABEL = { normal: 'Nợ thông thường', overdue: 'Nợ quá hạn' };
     const LISTS = {
       normal: 'Danh sách KH nợ thông thường', overdue: 'Danh sách KH nợ quá hạn', pending: 'Danh sách KH chờ phê duyệt',
-      rejected: 'Danh sách KH từ chối phê duyệt', approved: 'Danh sách KH đã phê duyệt', intake: 'Chờ tiếp nhận / phân giao', former: 'KH đã chuyển đi'
+      rejected: 'Danh sách KH từ chối phê duyệt', approved: 'Danh sách KH đã phê duyệt', intake: 'Chờ tiếp nhận / phân giao', work: 'Đang cập nhật', former: 'KH đã chuyển đi'
     };
     /* Mỗi KH thuộc đúng một danh sách: 1, 2 = chưa gửi duyệt (chờ tiếp nhận, đang cập nhật); 3 = chờ duyệt; 4 = bị từ chối; 5 = đã duyệt */
     const WORK = ['NEW', 'DRAFT', 'CANCELLED'];
@@ -4821,6 +5120,7 @@
       if (t === 'rejected') return base.filter(c => c.status === 'RETURNED');
       if (t === 'approved') return base.filter(c => c.status === 'APPROVED');
       if (t === 'intake') return base.filter(c => WORK.includes(c.status) && isIntake(c));
+      if (t === 'work') return base.filter(c => WORK.includes(c.status) && !isIntake(c));
       return base.filter(c => !c.archived);
     }
     function listRows() {
@@ -4844,7 +5144,7 @@
       };
     }
     /* Tuỳ chỉnh hiển thị theo người dùng (lưu ở hồ sơ người dùng – user_preference.ui) */
-    const PREF_DEF = { subIcons: false, fieldIcons: true, secIcons: true, swipeDir: 'natural' };
+    const PREF_DEF = { subIcons: false, fieldIcons: false, secIcons: true, swipeDir: 'natural' };
     const pref = () => ({ ...PREF_DEF, ...(DB?.prefs?.[ME?.id] || {}) });
     function prefHtml() {
       const p = pref();
@@ -4878,8 +5178,9 @@
     const NOTIF_META = { approved: ['✓', 'ok'], rejected: ['✕', 'err'], pending: ['⏳', 'warn'], assigned: ['⇄', 'pri'], intake: ['＋', 'pri'] };
     function renderBell() {
       const L = myNotif(), un = L.filter(n => !n.read).length, box = document.getElementById('bellBox'); if (!box) return;
+      box.dataset.user = ME.id;
       box.innerHTML = `<details class="more down bell" data-pop="bell"><summary class="btn s ic bell-btn" aria-label="Thông báo${un ? ', ' + un + ' chưa đọc' : ''}" title="Thông báo">${BELL_ICO}${un ? `<i class="bdg">${un > 9 ? '9+' : un}</i>` : ''}</summary>
-        <div class="more-pop bell-pop"><div class="bp-h"><b>Thông báo</b>${un ? `<button type="button" class="btn ghost sm" data-notif-all>Đánh dấu đã đọc</button>` : ''}</div>
+        <div class="more-pop bell-pop"><div class="bp-h"><b>Thông báo · ${esc(ME.id)}</b>${un ? `<button type="button" class="btn ghost sm" data-notif-all>Đánh dấu đã đọc</button>` : ''}</div>
         ${L.length ? L.slice(0, 30).map(n => `<button type="button" class="np ${n.read ? '' : 'un'}" data-notif="${n.id}"><span class="ni ${NOTIF_META[n.type][1]}">${NOTIF_META[n.type][0]}</span><span class="nt">${esc(n.text)}<small>${n.at}</small></span></button>`).join('') : '<p class="mut" style="padding:8px 10px">Chưa có thông báo.</p>'}</div></details>`;
     }
     function renderNav() { renderSide(); }
@@ -4921,7 +5222,7 @@
       if (['normal', 'overdue'].includes(t)) g.push(`<div class="chips" role="group" aria-label="Trạng thái">${chip('st', '', 'Tất cả')}${chip('st', 'intake', 'Chờ tiếp nhận', base.filter(isIntake).length)}${chip('st', 'work', 'Đang cập nhật', base.filter(c => !isIntake(c)).length)}</div>`);
       return g.length ? `<div class="qfbar">${g.join('')}</div>` : '';
     })()}
-    ${t === 'intake' ? `<div class="note">Hồ sơ chờ Checker tiếp nhận hoặc phân giao, thuộc danh sách 1 và 2.</div>` : ''}
+    ${t === 'intake' ? `<div class="note">Hồ sơ chờ Checker tiếp nhận hoặc phân giao, thuộc danh sách 1 và 2.</div>` : t === 'work' ? `<div class="note">Hồ sơ đang cập nhật, thuộc danh sách 1 và 2.</div>` : ''}${f.officer || f.unit ? `<div class="note">Đang lọc theo ${f.officer ? 'nhân viên <b>' + esc(f.officer) + '</b>' : 'ĐVKD <b>' + esc(unitLabel(f.unit)) + '</b>'} · <button type="button" class="btn ghost sm" data-clrf>Bỏ lọc</button></div>` : ''}
     ${former ? `<div class="note">Danh sách chỉ đọc: KH đã chuyển khỏi đơn vị mà Hội sở cho phép xem lại. Chỉ thấy các version do đơn vị mình lập / duyệt. Không xuất Excel.</div>` : ''}
     <div class="bar listbar" role="toolbar" aria-label="Thao tác danh sách">
       ${!former && rows.length ? `<label class="selall"><input type="checkbox" class="sw sm" data-selall ${rows.every(c => VIEW.sel.has(c.cif)) ? 'checked' : ''} aria-label="Chọn tất cả ${rows.length} hồ sơ"><span>Chọn tất cả</span></label>` : ''}
@@ -5613,7 +5914,7 @@
     }
     function scnGo(id, keepDock) {
       const [i, j] = id.split('.').map(Number), st = SCN[i].steps[j];
-      if (st.user && st.user !== ME.id) { ME = USERS.find(u => u.id === st.user); document.getElementById('userSel').value = ME.id; VIEW = { page: 'home', tab: 'normal', cif: null, filters: {}, sel: new Set() }; }
+      if (st.user && st.user !== ME.id) switchUser(st.user);
       if (st.nav) { VIEW.page = st.nav; if (st.tab) VIEW.tab = st.tab; }
       if (st.open) { VIEW.page = 'detail'; VIEW.cif = st.open; VIEW.showErr = false; VIEW.onlyTodo = false; }
       if (st.panel) { if (!DOCK.tabs.includes(st.panel)) DOCK.tabs.push(st.panel); DOCK.split = true; DOCK.prev = 'help'; DOCK.active = st.panel; }
@@ -6006,7 +6307,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.kh[data-open]')) e.target.click(); });
     document.addEventListener('change', e => {
       const t = e.target;
-      if (t.id === 'userSel') { ME = USERS.find(u => u.id === t.value); VIEW = { page: 'home', tab: 'normal', cif: null, filters: {}, sel: new Set() }; render(); return; }
+      if (t.id === 'userSel') { switchUser(t.value); render(); return; }
       if (t.dataset.flt) { VIEW.filters[t.dataset.flt] = t.type === 'checkbox' ? t.checked : t.value; VIEW.sel.clear(); render(); return; }
       if (t.dataset.pref) {
         DB.prefs[ME.id] = { ...pref(), [t.dataset.pref]: t.type === 'checkbox' ? t.checked : t.value };
@@ -6079,7 +6380,7 @@
       if (t.dataset.n1add) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; c.data.n1[t.dataset.n1add].push(N1_ITEM[t.dataset.n1add]()); c.lastEditor = ME.id; render(); return; }
       if (t.dataset.n1del) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; const [k, i] = t.dataset.n1del.split(':'); c.data.n1[k].splice(+i, 1); c.lastEditor = ME.id; render(); return; }
       if (t.dataset.peek) { openPanel('kh:' + t.dataset.peek); return; }
-      if (t.dataset.asuser) { ME = USERS.find(u => u.id === t.dataset.asuser); document.getElementById('userSel').value = ME.id; VIEW = { page: 'home', tab: 'normal', cif: null, filters: {}, sel: new Set() }; render(); return; }
+      if (t.dataset.asuser) { switchUser(t.dataset.asuser); render(); return; }
       if (t.dataset.goto) {
         e.preventDefault();
         const el = document.getElementById(t.dataset.goto);
@@ -6087,7 +6388,12 @@
         return;
       }
       if (t.dataset.nav) { VIEW.page = t.dataset.nav; VIEW.showErr = false; render(); window.scrollTo(0, 0); return; }
-      if (t.id === 'resetBtn') { DB = seed(); VIEW = { page: 'home', tab: 'normal', cif: null, filters: {}, sel: new Set() }; render(); toast('Đã đặt lại dữ liệu.'); return; }
+      if (t.id === 'resetBtn') { DB = seed(); switchUser(ME.id); render(); toast('Đã đặt lại dữ liệu.'); return; }
+      if (t.dataset.seg) {
+        const f = {}; const [k, v] = (t.dataset.segf || ':').split(':'); if (k === 'officer' || k === 'unit') f[k] = v;
+        VIEW.page = 'list'; VIEW.tab = t.dataset.seg; VIEW.filters = f; VIEW.sel.clear(); render(); window.scrollTo(0, 0); return;
+      }
+      if (t.dataset.clrf !== undefined) { delete VIEW.filters.officer; delete VIEW.filters.unit; render(); return; }
       if (t.dataset.tab) { VIEW.page = 'list'; VIEW.tab = t.dataset.tab; VIEW.sel.clear(); render(); window.scrollTo(0, 0); return; }
       if (t.dataset.open) { VIEW.dt = 'chung'; VIEW.errIx = 0; if (t.closest('#dock') && window.matchMedia('(max-width:899px)').matches) DOCK.open = false; VIEW.page = 'detail'; VIEW.cif = t.dataset.open; VIEW.showErr = false; VIEW.onlyTodo = false; render(); window.scrollTo(0, 0); return; }
       if (t.dataset.viewver) { const [cif, no] = t.dataset.viewver.split(':'); viewVersion(cif, no); return; }
