@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.12.1</title>
+  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.12.2</title>
   <link rel="icon" type="image/png" href="images/logo/logo1.png">
-  <meta name="version" content="1.12.1">
+  <meta name="version" content="1.12.2">
   <meta name="build" content="2026-12-03">
   <style>
     :root {
@@ -3537,6 +3537,21 @@
       }
     }
 
+    /* ===== v1.12.2: iOS / Android không tự phóng to khi focus ô nhập (chữ < 16px mới bị phóng) ===== */
+    @media (pointer:coarse) {
+
+      input:not([type=checkbox]):not([type=radio]),
+      select,
+      textarea,
+      .cb-in,
+      label.f>input,
+      label.f>select,
+      label.f>textarea,
+      label.f .dwrap>input[data-date] {
+        font-size: 16px !important
+      }
+    }
+
     @media print {
 
       header,
@@ -4066,7 +4081,7 @@
 <body>
   <header>
     <h1><button type="button" class="logo-btn" data-nav="home" title="Về Trang chủ" aria-label="Về Trang chủ"><img src="images/logo/logo1.png" alt="Logo THN" class="logo"></button><span>THN Phase 1 · Mô phỏng module M3</span> <button class="ver" data-panel="about"
-        title="Xem lịch sử phiên bản">v1.12.1</button></h1>
+        title="Xem lịch sử phiên bản">v1.12.2</button></h1>
     <span class="sp"></span>
     <div class="usr"><span class="who">Đăng nhập với vai trò:</span>
       <select id="userSel" class="sr" aria-hidden="true" tabindex="-1"></select><span id="userCb" class="usercb"></span>
@@ -4087,8 +4102,9 @@
   <script>
     'use strict';
     /* Phiên bản file mô phỏng – tăng khi phát hành bản mới, cập nhật cả <title>, <meta name="version"> và CHANGELOG */
-    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.12.1', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
+    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.12.2', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
     const CHANGELOG = [
+      { v: '1.12.2', d: '03/12/2026', items: ['Không còn tự phóng to khi chạm vào ô nhập trên điện thoại / tablet: chữ trong ô nhập, ô chọn, ô tìm kiếm tối thiểu 16px trên thiết bị cảm ứng; vẫn giữ thao tác chụm để phóng to'] },
       { v: '1.12.1', d: '03/12/2026', items: ['Mặc định hiển thị: chỉ có icon ở nhóm trường; tắt icon từng trường và icon mục con thanh bên (bật lại trong Tuỳ chỉnh hiển thị)'] },
       { v: '1.12.0', d: '03/12/2026', items: ['Đầu trang chủ gọn lại: thay 4–7 thẻ số liệu bằng hai khối – "Việc cần xử lý" (tổng số và nhóm việc, chỉ hiện nhóm có việc) và "Tiến độ" (% đã phê duyệt, thanh cơ cấu hồ sơ theo 5 trạng thái)', 'Tiến độ theo nhân viên / ĐVKD: máy tính là bảng có thanh xếp chồng; điện thoại là thẻ, mỗi thẻ một thanh xếp chồng', 'Bấm một đoạn màu hoặc một nhóm việc để mở danh sách đã lọc theo trạng thái và nhân viên / ĐVKD; thêm danh sách lọc "Đang cập nhật" gom danh sách 1 và 2'] },
       { v: '1.11.1', d: '03/12/2026', items: ['Chuông thông báo nạp lại theo người dùng khi đổi người dùng (ô chọn, panel Người dùng, kịch bản thử, Đặt lại): tiêu đề ghi rõ người nhận, thông báo nhắc số chưa đọc ngay khi đổi; dữ liệu mẫu mỗi người một thông báo khác nhau', 'Thông báo hồ sơ mới chờ tiếp nhận khi áp dụng lô import có KH mới'] },
