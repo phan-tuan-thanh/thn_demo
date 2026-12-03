@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.12.2</title>
+  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.13.1</title>
   <link rel="icon" type="image/png" href="images/logo/logo1.png">
-  <meta name="version" content="1.12.2">
+  <meta name="version" content="1.13.1">
   <meta name="build" content="2026-12-03">
   <style>
     :root {
@@ -2412,6 +2412,39 @@
       text-align: right
     }
 
+    .dpw {
+      position: relative;
+      display: inline-flex;
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center
+    }
+
+    .dpw .dp {
+      pointer-events: none
+    }
+
+    .dpw .dp-native {
+      position: absolute !important;
+      inset: 0 !important;
+      right: auto;
+      bottom: auto;
+      width: 100% !important;
+      height: 100% !important;
+      opacity: 0 !important;
+      pointer-events: auto !important;
+      cursor: pointer;
+      font-size: 16px !important;
+      -webkit-appearance: none;
+      appearance: none
+    }
+
+    .dpw:hover .dp {
+      background: var(--chip)
+    }
+
     label.f:has(.dp-native) {
       position: relative
     }
@@ -3552,6 +3585,205 @@
       }
     }
 
+    /* ===== v1.13.0: bottom sheet trên điện thoại ===== */
+    #sheetRoot .sheet-bd {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 40, .45);
+      z-index: 94
+    }
+
+    #sheetRoot .sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 95;
+      background: #fff;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, .2);
+      max-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom);
+      transform: translateY(100%);
+      transition: transform .18s ease-out
+    }
+
+    #sheetRoot .sheet.in {
+      transform: translateY(0)
+    }
+
+    .sh-grip {
+      width: 40px;
+      height: 4px;
+      border-radius: 2px;
+      background: #c9d3de;
+      margin: 8px auto 2px;
+      flex: 0 0 auto
+    }
+
+    .sh-h {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 8px 6px 16px;
+      flex: 0 0 auto
+    }
+
+    .sh-h b {
+      flex: 1;
+      font-size: 15px;
+      color: var(--pri)
+    }
+
+    .sh-s {
+      padding: 0 12px 8px;
+      flex: 0 0 auto
+    }
+
+    .sh-q {
+      border-radius: 20px
+    }
+
+    .sh-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 8px 8px;
+      overflow: auto;
+      overscroll-behavior: contain;
+      flex: 1 1 auto;
+      -webkit-overflow-scrolling: touch
+    }
+
+    .sh-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 10px;
+      border-bottom: 1px solid #eef2f6;
+      font-size: 15px;
+      cursor: pointer
+    }
+
+    .sh-list li:active {
+      background: var(--chip)
+    }
+
+    .sh-list li.sel {
+      color: var(--pri);
+      font-weight: 600
+    }
+
+    .sh-list li .lb {
+      flex: 1;
+      display: flex;
+      flex-direction: column
+    }
+
+    .sh-list li small {
+      font-size: 12px;
+      color: var(--mut);
+      font-weight: 400
+    }
+
+    .sh-list li .ck {
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid #b9c6d4;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      flex: 0 0 auto
+    }
+
+    .sh-list li.sel .ck {
+      background: var(--pri);
+      border-color: var(--pri)
+    }
+
+    .sh-list li .tick {
+      color: var(--pri);
+      font-weight: 700
+    }
+
+    .sh-list li.none {
+      color: var(--mut);
+      cursor: default
+    }
+
+    .sh-f {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      flex: 0 0 auto
+    }
+
+    .sh-f .btn {
+      flex: 1
+    }
+
+    body.sheet-open {
+      overflow: hidden
+    }
+
+    @media (max-width:639px) {
+
+      /* Menu ⋯, chuông, tuỳ chỉnh hiển thị: bottom sheet thay cho thả xuống */
+      details.more>summary {
+        transform: none !important
+      }
+
+      details.more[open]>summary::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 25, 40, .45);
+        z-index: 69;
+        cursor: default
+      }
+
+      details.more .more-pop {
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        bottom: 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        max-height: 78vh !important;
+        border-radius: 16px 16px 0 0;
+        border: 0;
+        box-shadow: 0 -8px 28px rgba(0, 0, 0, .2);
+        padding: 14px 10px calc(10px + env(safe-area-inset-bottom));
+        z-index: 70
+      }
+
+      details.more .more-pop::before {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 4px;
+        border-radius: 2px;
+        background: #c9d3de;
+        margin: -6px auto 8px
+      }
+
+      .more-pop .btn {
+        min-height: 48px;
+        font-size: 15px
+      }
+
+      .bell-pop .np {
+        padding: 12px 8px
+      }
+    }
+
     @media print {
 
       header,
@@ -4081,7 +4313,7 @@
 <body>
   <header>
     <h1><button type="button" class="logo-btn" data-nav="home" title="Về Trang chủ" aria-label="Về Trang chủ"><img src="images/logo/logo1.png" alt="Logo THN" class="logo"></button><span>THN Phase 1 · Mô phỏng module M3</span> <button class="ver" data-panel="about"
-        title="Xem lịch sử phiên bản">v1.12.2</button></h1>
+        title="Xem lịch sử phiên bản">v1.13.1</button></h1>
     <span class="sp"></span>
     <div class="usr"><span class="who">Đăng nhập với vai trò:</span>
       <select id="userSel" class="sr" aria-hidden="true" tabindex="-1"></select><span id="userCb" class="usercb"></span>
@@ -4098,12 +4330,15 @@
   <footer id="foot"></footer>
   <div class="toast" id="toast"></div>
   <div id="modalRoot"></div>
+  <div id="sheetRoot"></div>
 
   <script>
     'use strict';
     /* Phiên bản file mô phỏng – tăng khi phát hành bản mới, cập nhật cả <title>, <meta name="version"> và CHANGELOG */
-    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.12.2', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
+    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.13.1', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
     const CHANGELOG = [
+      { v: '1.13.1', d: '03/12/2026', items: ['Bấm "+ Thêm" (người liên quan, doanh nghiệp liên quan, tài sản sở hữu, TSBĐ) thì cuộn tới mục mới và đặt con trỏ ngay vào trường đầu tiên; trường đầu là ô chọn thì mở danh sách chọn (bottom sheet trên điện thoại)'] },
+      { v: '1.13.0', d: '03/12/2026', items: ['Điện thoại (< 640 px): danh sách chọn mở dạng bottom sheet từ đáy màn hình theo quy ước widget lựa chọn – có ô tìm kiếm không dấu, dòng chọn lớn; chọn một thì chạm là xong; chọn nhiều có ô tích, nút "Bỏ chọn" và "Xong"; không bật bàn phím khi chưa chạm ô tìm kiếm', 'Menu ⋯ thao tác phụ, chuông thông báo, tuỳ chỉnh hiển thị cũng mở dạng bottom sheet trên điện thoại, có nền mờ, chạm nền hoặc vuốt xuống để đóng', 'Máy tính, tablet giữ dạng danh sách thả xuống'] },
       { v: '1.12.2', d: '03/12/2026', items: ['Không còn tự phóng to khi chạm vào ô nhập trên điện thoại / tablet: chữ trong ô nhập, ô chọn, ô tìm kiếm tối thiểu 16px trên thiết bị cảm ứng; vẫn giữ thao tác chụm để phóng to'] },
       { v: '1.12.1', d: '03/12/2026', items: ['Mặc định hiển thị: chỉ có icon ở nhóm trường; tắt icon từng trường và icon mục con thanh bên (bật lại trong Tuỳ chỉnh hiển thị)'] },
       { v: '1.12.0', d: '03/12/2026', items: ['Đầu trang chủ gọn lại: thay 4–7 thẻ số liệu bằng hai khối – "Việc cần xử lý" (tổng số và nhóm việc, chỉ hiện nhóm có việc) và "Tiến độ" (% đã phê duyệt, thanh cơ cấu hồ sơ theo 5 trạng thái)', 'Tiến độ theo nhân viên / ĐVKD: máy tính là bảng có thanh xếp chồng; điện thoại là thẻ, mỗi thẻ một thanh xếp chồng', 'Bấm một đoạn màu hoặc một nhóm việc để mở danh sách đã lọc theo trạng thái và nhân viên / ĐVKD; thêm danh sách lọc "Đang cập nhật" gom danh sách 1 và 2'] },
@@ -5329,7 +5564,7 @@
       else if (f.t === 'number') input = `<input id="${id}" data-path="${path}" data-num type="text" inputmode="decimal" autocomplete="off" value="${esc(fmtNum(val))}" ${dis}>`;
       else if (f.t === 'date' || f.t === 'month') {
         const mo = f.t === 'month';
-        input = `<div class="dwrap"><input id="${id}" data-path="${path}" data-date="${mo ? 'month' : 'date'}" type="text" inputmode="numeric" autocomplete="off" placeholder="${mo ? 'mm/yyyy' : 'dd/mm/yyyy'}" maxlength="${mo ? 7 : 10}" value="${esc(isoToVn(val))}" ${dis}>${dis ? '' : `<button type="button" class="dp" data-dp aria-label="Chọn ${mo ? 'tháng' : 'ngày'}" title="Chọn ${mo ? 'tháng' : 'ngày'}">${CAL_ICO}</button><input type="${f.t}" class="dp-native" data-path="${path}" value="${esc(val || '')}" tabindex="-1" aria-hidden="true">`}</div>`;
+        input = `<div class="dwrap"><input id="${id}" data-path="${path}" data-date="${mo ? 'month' : 'date'}" type="text" inputmode="numeric" autocomplete="off" placeholder="${mo ? 'mm/yyyy' : 'dd/mm/yyyy'}" maxlength="${mo ? 7 : 10}" value="${esc(isoToVn(val))}" ${dis}>${dis ? '' : `<span class="dpw"><span class="dp" aria-hidden="true">${CAL_ICO}</span><input type="${f.t}" class="dp-native" data-path="${path}" value="${esc(val || '')}" aria-label="Chọn ${mo ? 'tháng' : 'ngày'} trên lịch" title="Chọn ${mo ? 'tháng' : 'ngày'}"></span>`}</div>`;
       }
       else input = `<input id="${id}" data-path="${path}" type="${f.t}" value="${esc(val)}" ${dis}>`;
       return `<label class="${cls}"><span title="${esc(f.l)}">${fico(f.k)}${f.l}</span>${input}${tagsHtml(ruleTags)}${e ? `<small>${esc(noCode(e))}</small>` : w ? `<small>${esc(noCode(w))}</small>` : f.hint ? `<small class="mut">${f.hint}</small>` : ''}</label>`;
@@ -5538,8 +5773,83 @@
     }
     const CB = { el: null, active: -1, items: [] };
     function cbData(el) { return { opts: JSON.parse(el.dataset.opts), multi: el.dataset.multi === '1', value: el.dataset.multi === '1' ? JSON.parse(el.dataset.value || '[]') : el.dataset.value }; }
+
+    /* ===== Bottom sheet cho danh sách chọn trên điện thoại (quy ước widget select / multi_select) ===== */
+    const isSheet = () => window.matchMedia('(max-width:639px)').matches;
+    let SHEET = null;
+    function openSheet(el) {
+      if (el.classList.contains('dis')) return;
+      cbClose(true);
+      const { opts, multi, value } = cbData(el);
+      const lb = el.closest('label.f')?.querySelector(':scope>span')?.textContent?.trim() || el.closest('.box')?.querySelector('h2')?.textContent || 'Chọn';
+      SHEET = { el, opts, multi, sel: multi ? [...value] : value, q: '' };
+      const root = document.getElementById('sheetRoot');
+      root.innerHTML = `<div class="sheet-bd" data-sheet-x></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(lb)}">
+        <div class="sh-grip" aria-hidden="true"></div>
+        <div class="sh-h"><b>${esc(lb)}</b><button type="button" class="btn ghost ic sm" data-sheet-x aria-label="Đóng">✕</button></div>
+        ${opts.length > 7 ? `<div class="sh-s"><input class="sh-q" type="search" placeholder="Tìm (không cần dấu)" autocomplete="off" aria-label="Tìm trong danh sách"></div>` : ''}
+        <ul class="sh-list" role="listbox" ${multi ? 'aria-multiselectable="true"' : ''}></ul>
+        ${multi ? `<div class="sh-f"><button type="button" class="btn s" data-sheet-clear>Bỏ chọn</button><button type="button" class="btn" data-sheet-ok>Xong</button></div>` : ''}</div>`;
+      document.body.classList.add('sheet-open');
+      sheetList(); sheetFit();
+      requestAnimationFrame(() => root.querySelector('.sheet').classList.add('in'));
+    }
+    /* iOS không thu nhỏ trang khi bật bàn phím: đặt sheet theo visualViewport để kết quả và nút Xong không bị che */
+    function sheetFit() {
+      const sh = document.querySelector('#sheetRoot .sheet'); if (!sh) return;
+      const vv = window.visualViewport; if (!vv) return;
+      const kb = Math.max(0, window.innerHeight - (vv.offsetTop + vv.height));
+      sh.style.bottom = kb + 'px'; sh.style.maxHeight = Math.round(vv.height * (kb ? .92 : .78)) + 'px';
+    }
+    if (window.visualViewport) { visualViewport.addEventListener('resize', sheetFit); visualViewport.addEventListener('scroll', sheetFit); }
+    function sheetList() {
+      if (!SHEET) return;
+      const { opts, multi, sel, q } = SHEET, toks = norm(q).split(/\s+/).filter(Boolean);
+      const items = opts.filter(o => { const h = norm(o.l + ' ' + (o.s || '') + ' ' + o.v); return toks.every(t => h.includes(t)); });
+      const on = v => multi ? sel.includes(v) : String(sel) === String(v);
+      document.querySelector('#sheetRoot .sh-list').innerHTML = items.length ? items.map(o => `<li role="option" aria-selected="${on(o.v)}" class="${on(o.v) ? 'sel' : ''}" data-sheet-v="${esc(o.v)}">
+          ${multi ? `<span class="ck">${on(o.v) ? '✓' : ''}</span>` : ''}<span class="lb">${esc(o.l)}${o.s ? `<small>${esc(o.s)}</small>` : ''}</span>${!multi && on(o.v) ? '<span class="tick">✓</span>' : ''}</li>`).join('')
+        : `<li class="none">Không có kết quả cho “${esc(q)}”</li>`;
+      const ok = document.querySelector('#sheetRoot [data-sheet-ok]'); if (ok) ok.textContent = sel.length ? `Xong (${sel.length})` : 'Xong';
+    }
+    function closeSheet() {
+      const root = document.getElementById('sheetRoot'), sh = root.querySelector('.sheet');
+      SHEET = null; document.body.classList.remove('sheet-open');
+      if (sh) { sh.classList.remove('in'); setTimeout(() => { if (!SHEET) root.innerHTML = ''; }, 180); } else root.innerHTML = '';
+    }
+    function sheetPick(v) {
+      if (!SHEET) return;
+      const o = SHEET.opts.find(x => String(x.v) === String(v)); if (!o) return;
+      if (SHEET.multi) { SHEET.sel = SHEET.sel.includes(o.v) ? SHEET.sel.filter(x => x !== o.v) : [...SHEET.sel, o.v]; sheetList(); return; }
+      const el = SHEET.el; closeSheet(); cbCommit(el, o.v, false);
+    }
+    document.addEventListener('click', e => {
+      if (!e.target.closest || !e.target.closest('#sheetRoot')) return;
+      if (e.target.closest('[data-sheet-x]')) { closeSheet(); return; }
+      const li = e.target.closest('[data-sheet-v]'); if (li) { sheetPick(li.dataset.sheetV); return; }
+      if (e.target.closest('[data-sheet-clear]')) { SHEET.sel = []; sheetList(); return; }
+      if (e.target.closest('[data-sheet-ok]')) { const el = SHEET.el, v = SHEET.sel; closeSheet(); cbCommit(el, v, false); }
+    });
+    document.addEventListener('input', e => { if (SHEET && e.target.classList && e.target.classList.contains('sh-q')) { SHEET.q = e.target.value; sheetList(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && SHEET) closeSheet(); });
+    /* Vuốt xuống ở tay nắm / tiêu đề để đóng */
+    let SHD = null;
+    /* Kéo xuống ở tay nắm / tiêu đề, hoặc ở danh sách khi đã cuộn lên đầu, để đóng */
+    document.addEventListener('touchstart', e => {
+      const t = e.target.closest && e.target; SHD = null; if (!t || !t.closest('#sheetRoot .sheet')) return;
+      const list = t.closest('.sh-list');
+      if (t.closest('.sh-grip, .sh-h') || (list && list.scrollTop <= 0)) SHD = { y: e.touches[0].clientY, list: !!list, dy: 0 };
+    }, { passive: true });
+    document.addEventListener('touchmove', e => {
+      if (!SHD) return; const dy = e.touches[0].clientY - SHD.y;
+      if (SHD.list && dy < 0) { SHD = null; return; }
+      const sh = document.querySelector('#sheetRoot .sheet'); SHD.dy = Math.max(0, dy);
+      if (sh && SHD.dy > 6) { sh.style.transition = 'none'; sh.style.transform = `translateY(${SHD.dy}px)`; }
+    }, { passive: true });
+    document.addEventListener('touchend', () => { if (!SHD) return; const sh = document.querySelector('#sheetRoot .sheet'); if (sh) sh.style.transition = ''; if (SHD.dy > 80) closeSheet(); else if (sh) sh.style.transform = ''; SHD = null; });
     function cbOpen(el, q) {
       if (el.classList.contains('dis')) return;
+      if (isSheet()) { const inp = el.querySelector('.cb-in'); if (inp && document.activeElement === inp) inp.blur(); openSheet(el); return; }
       if (CB.el && CB.el !== el) cbClose(true);
       CB.el = el; el.classList.add('open');
       const inp = el.querySelector('.cb-in'); inp.setAttribute('aria-expanded', 'true');
@@ -5620,7 +5930,7 @@
       const inp = el.querySelector('.cb-in'); inp.focus({ preventScroll: true }); cbOpen(el, '');
     }
     // ---- sự kiện ----
-    document.addEventListener('focusin', e => { const inp = e.target.closest && e.target.closest('.cb-in'); if (inp && CB.el !== inp.closest('[data-cb]')) { inp.select && inp.select(); cbOpen(inp.closest('[data-cb]'), ''); } });
+    document.addEventListener('focusin', e => { const inp = e.target.closest && e.target.closest('.cb-in'); if (inp && isSheet()) { if (!SHEET) cbOpen(inp.closest('[data-cb]')); return; } if (inp && CB.el !== inp.closest('[data-cb]')) { inp.select && inp.select(); cbOpen(inp.closest('[data-cb]'), ''); } });
     document.addEventListener('input', e => { const inp = e.target.closest && e.target.closest('.cb-in'); if (!inp) return; const el = inp.closest('[data-cb]'); if (CB.el !== el) cbOpen(el, inp.value); else cbFilter(inp.value); });
     document.addEventListener('keydown', e => {
       const inp = e.target.closest && e.target.closest('.cb-in'); if (!inp) return;
@@ -6215,6 +6525,16 @@
       el.className = (s.side === 'L' ? 'l' : 'r') + (Math.abs(s.dx) >= SWIPE_MIN && ok ? ' go' : '');
       el.textContent = (s.side === 'L' ? '‹ ' : '') + lbl + (s.side === 'R' ? ' ›' : '');
     }
+    /* Sau khi thêm một mục lặp: cuộn tới mục mới, đặt con trỏ vào trường nhập đầu tiên */
+    function focusNewItem(sec) {
+      requestAnimationFrame(() => {
+        const items = document.querySelectorAll(`#main ${sec} .item`), it = items[items.length - 1]; if (!it) return;
+        const f = [...it.querySelectorAll('input:not([disabled]):not([type=checkbox]):not(.dp-native), textarea:not([disabled]), .cb:not(.dis) .cb-in')][0];
+        it.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash');
+        if (f) setTimeout(() => f.focus({ preventScroll: true }), 320);
+      });
+    }
     let rendering = false, renderAgain = false;
     function render() {
       document.body.dataset.iconset = DB.settings.iconSet || 'v5';
@@ -6226,6 +6546,7 @@
     }
     function doRender() {
       CB.el = null;
+      if (SHEET) closeSheet();
       renderNav();
       document.getElementById('userCb').innerHTML = cbHtml({
         ctx: 'data-proxy="userSel"', allowEmpty: false, value: ME.id, placeholder: 'Gõ tên, vai trò, đơn vị…',
@@ -6251,7 +6572,8 @@
     <button class="btn s" data-m="cancel">Huỷ</button><button class="btn" data-m="ok">${okText}</button></div></div></div>`;
       root.querySelector('[data-m=cancel]').onclick = () => root.innerHTML = '';
       root.querySelector('[data-m=ok]').onclick = () => { if (onOk(root) !== false) root.innerHTML = ''; };
-      const first = root.querySelector('textarea,select,input'); if (first) first.focus();
+      /* Điện thoại: không tự focus (tránh bật bàn phím / tự mở bottom sheet chọn khi vừa mở hộp thoại) */
+      const first = root.querySelector('textarea,select,input:not(.cb-in)'); if (first && !isSheet()) first.focus();
     }
     function returnModal(list) {
       modal(`<h2>Từ chối phê duyệt ${list.length} hồ sơ</h2><label class="f req"><span>Lý do từ chối</span><textarea id="rr" placeholder="Ví dụ: Bổ sung lý do không đủ điều kiện bán TSBĐ"></textarea></label>`, root => {
@@ -6364,6 +6686,7 @@
     });
     document.addEventListener('click', e => {
       document.querySelectorAll('details.more[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.more-pop .btn')) d.open = false; });
+      if (e.target.classList && e.target.classList.contains('dp-native')) { try { e.target.showPicker(); } catch (_) { } return; }
       const dp = e.target.closest && e.target.closest('[data-dp]');
       if (dp) { e.preventDefault(); const nat = dp.parentElement.querySelector('.dp-native'); try { nat.showPicker(); } catch (_) { nat.focus(); nat.click(); } return; }
       const t = e.target.closest('button,[data-open],input,[data-goto],[data-errj]');
@@ -6393,7 +6716,7 @@
       if (t.dataset.errj !== undefined) { e.preventDefault(); jumpErr(+t.dataset.errj); return; }
       if (t.dataset.n1s && VIEW.showErr && t.closest('.n1tabs')) { const c = getC(VIEW.cif), j = errItems(c).findIndex(x => x.sc === t.dataset.n1s); if (j >= 0) { jumpErr(j); return; } }
       if (t.dataset.n1s) { VIEW.dt = t.dataset.n1s; render(); const tb = document.querySelector('.card.n1'); if (tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView({ block: 'start' }); return; }
-      if (t.dataset.n1add) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; c.data.n1[t.dataset.n1add].push(N1_ITEM[t.dataset.n1add]()); c.lastEditor = ME.id; render(); return; }
+      if (t.dataset.n1add) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; c.data.n1[t.dataset.n1add].push(N1_ITEM[t.dataset.n1add]()); c.lastEditor = ME.id; render(); focusNewItem('#sec-' + t.dataset.n1add); return; }
       if (t.dataset.n1del) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; const [k, i] = t.dataset.n1del.split(':'); c.data.n1[k].splice(+i, 1); c.lastEditor = ME.id; render(); return; }
       if (t.dataset.peek) { openPanel('kh:' + t.dataset.peek); return; }
       if (t.dataset.asuser) { switchUser(t.dataset.asuser); render(); return; }
@@ -6413,7 +6736,7 @@
       if (t.dataset.tab) { VIEW.page = 'list'; VIEW.tab = t.dataset.tab; VIEW.sel.clear(); render(); window.scrollTo(0, 0); return; }
       if (t.dataset.open) { VIEW.dt = 'chung'; VIEW.errIx = 0; if (t.closest('#dock') && window.matchMedia('(max-width:899px)').matches) DOCK.open = false; VIEW.page = 'detail'; VIEW.cif = t.dataset.open; VIEW.showErr = false; VIEW.onlyTodo = false; render(); window.scrollTo(0, 0); return; }
       if (t.dataset.viewver) { const [cif, no] = t.dataset.viewver.split(':'); viewVersion(cif, no); return; }
-      if (t.dataset.addts !== undefined) { const c = getC(VIEW.cif); c.data.tsbd.push({ code: '', desc: '', value: '', src: false, hop_tac_chu: '', phap_ly_ts: '', rui_ro_ts: [], du_dk_ban: '', gt_du_kien: '', ly_do_kb: '' }); render(); return; }
+      if (t.dataset.addts !== undefined) { const c = getC(VIEW.cif); c.data.tsbd.push({ code: '', desc: '', value: '', src: false, hop_tac_chu: '', phap_ly_ts: '', rui_ro_ts: [], du_dk_ban: '', gt_du_kien: '', ly_do_kb: '' }); render(); focusNewItem('#sec-tsbd'); return; }
       if (t.dataset.delts) { const c = getC(VIEW.cif); c.data.tsbd.splice(+t.dataset.delts, 1); render(); return; }
       if (t.dataset.act) {
         const c = getC(VIEW.cif), a = t.dataset.act;
