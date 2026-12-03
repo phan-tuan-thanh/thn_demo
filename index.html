@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.14.3</title>
+  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.15.3</title>
   <meta name="description" content="Mô phỏng tương tác luồng nghiệp vụ module M3 – THN Phase 1: xử lý hồ sơ khách hàng nợ, trang chủ, thông báo và phê duyệt.">
   <meta name="theme-color" content="#1f4e79">
   <link rel="icon" type="image/webp" href="images/logo/logo.v2-192.webp">
   <link rel="apple-touch-icon" href="images/logo/apple-touch-icon.v2.png">
   <link rel="preload" as="image" href="images/banner/banner-960.v2.webp" type="image/webp" media="(max-width:959px)">
   <link rel="preload" as="image" href="images/banner/banner.v2.webp" type="image/webp" media="(min-width:960px)">
-  <meta name="version" content="1.14.3">
+  <meta name="version" content="1.15.3">
   <meta name="build" content="2026-12-03">
   <style>
     :root {
@@ -4686,6 +4686,10 @@
       transition: opacity .25s
     }
 
+    #boot[hidden] {
+      display: none
+    }
+
     #boot.out {
       opacity: 0 !important;
       /* !important để thắng animation fill-mode "both" */
@@ -4752,6 +4756,65 @@
         transition: none
       }
     }
+
+    .bulk-hint {
+      font-size: 13px;
+      align-self: center;
+      margin-right: 4px
+    }
+
+    /* ===== Sơ đồ trạng thái (panel Quy trình) ===== */
+    svg.flow.st g.s rect { fill: #eaf2fb; stroke: #7fa6cf }
+    svg.flow.st g.s.l3 rect { fill: #fff6d6; stroke: #e0b84a }
+    svg.flow.st g.s.l4 rect { fill: #fde8e7; stroke: #e07a70 }
+    svg.flow.st g.s.l5 rect { fill: #e3f4e8; stroke: #5fa872 }
+    svg.flow.st g.s.end rect { fill: #f1f4f8; stroke: #9aa8b8 }
+    svg.flow.st g.cmp > rect { fill: rgba(127, 166, 207, .07); stroke: #7fa6cf; stroke-dasharray: 4 3 }
+    svg.flow.st g.cmp > text { font-weight: 600; fill: var(--pri) }
+    svg.flow.st g.cur rect { stroke: var(--pri) !important; stroke-width: 2.6 !important }
+    svg.flow.st g.cur text { font-weight: 700 }
+    svg.flow.st .pt { fill: #2e4a6b }
+    svg.flow.st .pe { fill: #fff; stroke: #2e4a6b; stroke-width: 1.6 }
+    svg.flow.st .ed path.lp { stroke-dasharray: 3 2 }
+    svg.flow.st text.cap { font-size: 9px; fill: #5b6b7d }
+    details.stg { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; margin: 8px 0; background: #fff }
+    details.stg > summary { cursor: pointer; font-weight: 600; color: var(--pri2); font-size: 13px; padding: 4px 0 }
+    details.stg p { font-size: 12px; margin: 4px 0 }
+    .stlegend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11.5px; color: var(--mut); margin: 6px 0 }
+    .stlegend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid }
+
+    /* Mô tả từng trạng thái dưới sơ đồ: dạng thẻ (bảng phụ hẹp) */
+    .stdesc { margin: 6px 0 4px; display: grid; gap: 6px }
+    .stdesc .sd { border: 1px solid var(--line); border-left: 4px solid var(--c, #7fa6cf); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; line-height: 1.45; background: #fff }
+    .stdesc .sd b.nm { display: block; color: var(--txt); font-size: 13px; margin-bottom: 2px }
+    .stdesc .sd b.nm small { font-weight: 600; color: var(--pri); margin-left: 6px; font-size: 11px }
+    .stdesc .sd p { margin: 3px 0 0; font-size: 12.5px }
+    .stdesc .sd p span { color: var(--mut); font-weight: 600 }
+    .stdesc .sd.cur { background: #eef4fb; box-shadow: inset 0 0 0 1px var(--pri) }
+    .stdesc .sd.hl { background: #fff6d6; transition: background .3s }
+    svg.flow.st g.s { cursor: pointer }
+
+    /* ===== Panel Quy trình: mục lục + mục thu gọn ===== */
+    .qtoc { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px }
+    .qtoc .chipf { font-size: 12px; padding: 4px 10px; border: 1px solid var(--line); background: #fff; border-radius: 16px; color: var(--pri); cursor: pointer; min-height: 28px }
+    .qtoc .chipf:hover { background: #eef4fb; border-color: #7fa6cf }
+    details.qsec { border: 1px solid var(--line); border-radius: 12px; margin: 8px 0; background: #fff; overflow: hidden }
+    details.qsec > summary { list-style: none; cursor: pointer; display: flex; gap: 10px; align-items: center; padding: 10px 12px }
+    details.qsec > summary::-webkit-details-marker { display: none }
+    details.qsec > summary::after { content: "▾"; margin-left: auto; color: var(--mut); transition: transform .2s }
+    details.qsec[open] > summary::after { transform: rotate(180deg) }
+    details.qsec[open] > summary { border-bottom: 1px solid var(--line); background: #f6f9fc }
+    details.qsec .qn { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 12px; background: var(--pri); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700 }
+    details.qsec .qt { display: flex; flex-direction: column; min-width: 0 }
+    details.qsec .qt b { color: var(--pri); font-size: 13.5px }
+    details.qsec .qt small { color: var(--mut); font-size: 11.5px; line-height: 1.35 }
+    details.qsec .qb { padding: 8px 12px 12px }
+    .sdg + .sdg { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line) }
+    .sdg h4 { margin: 4px 0 2px; font-size: 13px; color: var(--pri2) }
+    .sdg p.mut { font-size: 12px; margin: 2px 0 4px }
+    details.sdd { margin-top: 6px }
+    details.sdd > summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--pri2); padding: 4px 0 }
+    details.sdd > summary .mut { font-weight: 400; font-size: 11.5px }
   </style>
 </head>
 
@@ -4761,7 +4824,7 @@
   </div>
   <header>
     <h1><button type="button" class="logo-btn" data-nav="home" title="Về Trang chủ" aria-label="Về Trang chủ"><img src="images/logo/logo.v2-96.webp" alt="Logo THN" class="logo" width="44" height="44" decoding="async"></button><span>THN Phase 1 · Mô phỏng module M3</span> <button class="ver" data-panel="about"
-        title="Xem lịch sử phiên bản">v1.14.3</button></h1>
+        title="Xem lịch sử phiên bản">v1.15.3</button></h1>
     <span class="sp"></span>
     <div class="usr"><span class="who">Đăng nhập với vai trò:</span>
       <select id="userSel" class="sr" aria-hidden="true" tabindex="-1"></select><span id="userCb" class="usercb"></span>
@@ -4784,8 +4847,15 @@
   <script>
     'use strict';
     /* Phiên bản file mô phỏng – tăng khi phát hành bản mới, cập nhật cả <title>, <meta name="version"> và CHANGELOG */
-    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.14.3', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
+    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.15.3', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
     const CHANGELOG = [
+      { v: '1.15.3', d: '03/12/2026', items: ['Sắp xếp lại panel Quy trình theo chủ đề: mục lục nhanh và 6 mục thu gọn được – 1. Luồng cập nhật thông tin, 2. Trạng thái hồ sơ, 3. Thông báo, 4. Chọn giá trị trên điện thoại, 5. Xuất Excel, 6. Biểu mẫu KH nợ thông thường', 'Mặc định mở mục Luồng cập nhật thông tin; khi đang mở hồ sơ thì mở sẵn mục Trạng thái hồ sơ và đánh dấu vị trí hiện tại', 'Mô tả từng trạng thái thu gọn dưới mỗi sơ đồ; chạm một khối để mở và làm nổi thẻ mô tả'] },
+      { v: '1.15.2', d: '03/12/2026', items: ['Sơ đồ trạng thái: giãn khoảng cách giữa các khối (mỗi mũi tên có đoạn cuối ≥ 24 px), nhãn đặt bên cạnh đường thay vì đè lên mũi tên, không chồng lên khối hay nhãn khác'] },
+      { v: '1.15.1', d: '03/12/2026', items: ['Mỗi sơ đồ trạng thái có bảng mô tả từng trạng thái: ý nghĩa, ai làm gì, chuyển tiếp sang trạng thái nào; rê chuột lên khối để xem tên, chạm khối để làm nổi dòng mô tả; S1 đánh dấu dòng của hồ sơ đang mở; mô tả hiển thị dạng thẻ có viền màu theo nhóm trạng thái'] },
+      { v: '1.15.0', d: '03/12/2026', items: ['Panel Quy trình bổ sung 5 sơ đồ trạng thái: S1 trạng thái công việc của hồ sơ và danh sách tương ứng (viền đậm vị trí của hồ sơ đang mở), S2 vòng đời thông báo, S3 banner thông báo trên điện thoại (không làm phiền), S4 bottom sheet chọn giá trị, S5 xuất Excel', 'Chức năng chuyên viên “Đề nghị phân giao lại” không làm ở Phase 1; “Cần phân giao lại” chỉ do hệ thống đưa vào'] },
+      { v: '1.14.6', d: '03/12/2026', items: ['Sửa nhãn “Đề nghị giao lại” thành “Cần phân giao lại” cho đúng thiết kế: hồ sơ do hệ thống đưa vào hàng đợi phân giao lại (đổi ĐVKD, chuyên viên sai segment / chuyển đi), không phải chuyên viên đề nghị; rê chuột để xem lý do'] },
+      { v: '1.14.5', d: '03/12/2026', items: ['Trạng thái nói rõ ai cần làm gì: Chờ phân giao (chưa có chuyên viên), Cần phân giao lại, Chờ tiếp nhận (Checker xem) / Chờ Checker tiếp nhận (Maker xem); rê / chạm nhãn để xem giải thích; dùng thống nhất ở danh sách, hồ sơ, bảng phụ, Trang chủ và file xuất', 'Nút lọc nhanh đếm theo bộ lọc đang áp dụng: số trên nút bằng đúng số dòng hiện ra khi bấm', 'Nút lọc trạng thái gọi theo vai trò (Checker: Chờ tiếp nhận / phân giao; Maker: Chờ Checker tiếp nhận) kèm ghi chú giải thích khi chọn', 'Thanh thao tác theo danh sách: 1, 2 – Chuyển duyệt, Tiếp nhận, Phân giao; 3 – Tiếp nhận kiểm tra, Duyệt, Từ chối; 4 – Chuyển duyệt lại, Phân giao; 5 – chỉ Xuất Excel; chưa chọn KH thì ghi “Chọn KH để thao tác”', 'Bảng trống do bộ lọc thì ghi rõ bộ lọc đang chọn và nút Bỏ tất cả bộ lọc', 'Sửa số KH của lô dữ liệu khởi tạo L-2026-11'] },
+      { v: '1.14.4', d: '03/12/2026', items: ['Tải trang nhanh hơn: banner WebP theo kích thước màn hình (960 px cho điện thoại, 11 KB; 1920 px cho máy tính, 29 KB, thay PNG 6,1 MB), logo WebP 96 / 192 px (thay PNG 158 KB), tải trước ảnh banner, tên file theo phiên bản', 'Màn hình chờ khi trang chưa sẵn sàng (chỉ hiện nếu quá 300 ms) và khi Đặt lại dữ liệu; ẩn hẳn sau khi tải xong', 'Đặt lại dữ liệu có hộp thoại xác nhận', 'Xác nhận trước khi tải lại / đóng trang khi đã có thao tác: F5 / Ctrl+R / Cmd+R mở hộp thoại của ứng dụng (mặc định “Ở lại”), nút tải lại hoặc đóng tab dùng hộp thoại của trình duyệt; chưa thao tác gì thì tải lại bình thường', 'Bổ sung mô tả trang, màu giao diện, biểu tượng trên màn hình chính iOS'] },
       { v: '1.14.3', d: '03/12/2026', items: ['Banner thông báo gọn (~64px): 1 dòng tiêu đề + 1 dòng nội dung, tự ẩn sau 5 giây; luôn nằm dưới hộp thoại, menu và bottom sheet', 'Không làm phiền: đang nhập liệu, bàn phím bật, sheet / hộp thoại / menu đang mở thì chưa hiện banner, chỉ rung nhẹ chuông; rảnh tay 1,5 giây mới hiện; chờ quá 60 giây thì bỏ banner, chỉ giữ số trên chuông; đang hiện mà user bắt đầu nhập thì banner tự ẩn', 'Từ 2 thông báo trở lên thì gộp 1 banner “n thông báo mới”, chạm để mở chuông'] },
       { v: '1.14.2', d: '03/12/2026', items: ['Bấm tab KH vay (hoặc vuốt / nút chuyển màn hình về KH vay) không còn bị đẩy như cuộn về đầu trang: khung tab giữ nguyên vị trí, nội dung tab mới hiện ngay dưới thanh tab', 'Thanh tab có khoảng đệm phía trên trong khung và khi dính đỉnh lúc cuộn'] },
       { v: '1.14.1', d: '03/12/2026', items: ['Trường chỉ đọc hiển thị dạng chữ thay cho ô nhập bị khoá: giá trị dài (tên KH, tên doanh nghiệp…) tự xuống dòng, bôi chọn và sao chép được', 'Giá trị không vừa một hàng cạnh nhãn (chỉ đọc hoặc đang nhập) thì tự chuyển hai tầng: nhãn ở trên, giá trị chiếm hết chiều rộng bên dưới, căn trái; giá trị số luôn căn phải'] },
@@ -4930,7 +5000,7 @@
           { id: 5, to: 'thao.nt', at: now(), type: 'intake', cif: '121400871', text: 'Hồ sơ mới 121400871 – TRAN THI C chờ tiếp nhận', read: false },
           { id: 6, to: 'khoa.vd', at: now(), type: 'assigned', cif: '121377001', text: 'Hồ sơ 121377001 – VO THI G được giao cho bạn, chờ Checker tiếp nhận', read: false }
         ],
-        batches: [{ id: 'L-2026-11', asOf: '31/10/2026', status: 'APPLIED', maker: 'ho.maker', checker: 'ho.checker', stats: 'Lô khởi tạo: 8 KH' }],
+        batches: [{ id: 'L-2026-11', asOf: '31/10/2026', status: 'APPLIED', maker: 'ho.maker', checker: 'ho.checker', stats: `Lô khởi tạo: ${C.length} KH` }],
         log: [{ at: now(), user: 'system', act: 'Khởi tạo dữ liệu mô phỏng', cif: '' }]
       };
     }
@@ -5764,7 +5834,7 @@
           const idx = p.match(/^n1\.\w+\.(\d+)\./); const grp = s.repeat ? s.item(+idx[1], o) : s.title;
           lines.push([sc.title, grp, f.l, Array.isArray(v) ? v.join('; ') : v == null ? '' : f.pct ? fmtNum(v, 2) + '%' : f.t === 'date' ? isoToVn(v) : v]);
         });
-        lines.push([], [`KH ${masked ? maskCif(c.cif) : c.cif} – trạng thái ${STATUS_LABEL[c.status]} – người xuất ${ME.id} – ${now()} – ${masked ? 'đã che thông tin cá nhân' : 'đầy đủ thông tin cá nhân'} – ${APP.name} v${APP.version} – dữ liệu giả lập`]);
+        lines.push([], [`KH ${masked ? maskCif(c.cif) : c.cif} – trạng thái ${stLabel(c)} – người xuất ${ME.id} – ${now()} – ${masked ? 'đã che thông tin cá nhân' : 'đầy đủ thông tin cá nhân'} – ${APP.name} v${APP.version} – dữ liệu giả lập`]);
         downloadCsv(lines, `THN_NHOM1_${masked ? maskCif(c.cif).replace(/\*/g, 'x') : c.cif}.csv`);
         log(`Xuất file Excel hồ sơ nhóm 1 · ${masked ? 'che thông tin cá nhân' : 'đầy đủ thông tin cá nhân'}`, c.cif); toast(`Đã xuất hồ sơ ${c.cif}${masked ? ', thông tin cá nhân đã che' : ''}.`);
       });
@@ -5846,7 +5916,7 @@
         if (isEd && c.status === 'RETURNED' && (c.officer === ME.id || c.submittedBy === ME.id)) T.push([1, c, 'Bị từ chối – cần làm lại', 'err', c.returnReason]);
         else if (isCk && c.status === 'PENDING' && c.claimedBy === ME.id) T.push([2, c, 'Đang kiểm tra – chờ bạn quyết định', 'warn', '']);
         else if (isCk && c.status === 'PENDING' && !c.claimedBy && !approveBlock(ME, c)) T.push([3, c, 'Chờ phê duyệt – chưa ai tiếp nhận', 'warn', 'Gửi bởi ' + c.submittedBy]);
-        else if (isCk && WORK.includes(c.status) && isIntake(c)) T.push([4, c, c.officer ? 'Chờ tiếp nhận' : 'Chờ phân giao', 'pri', c.reassignReason || '']);
+        else if (isCk && WORK.includes(c.status) && isIntake(c)) T.push([4, c, stLabel(c), 'pri', c.reassignReason || (c.officer && !c.reassign ? 'Chuyên viên dự kiến ' + c.officer : '')]);
         else if (isEd && WORK.includes(c.status) && c.officer === ME.id && c.status !== 'NEW') T.push([c.sourceDiff && c.sourceDiff.length ? 5 : 6, c, c.sourceDiff && c.sourceDiff.length ? 'Dữ liệu nguồn thay đổi – kiểm tra lại' : 'Cần cập nhật thông tin đánh giá', c.sourceDiff && c.sourceDiff.length ? 'warn' : 'mut', '']);
       });
       return T.sort((a, b) => a[0] - b[0]);
@@ -5928,8 +5998,9 @@
       if (t === 'work') return base.filter(c => WORK.includes(c.status) && !isIntake(c));
       return base.filter(c => !c.archived);
     }
-    function listRows() {
-      const f = VIEW.filters, t = VIEW.tab;
+    /* skip: bỏ qua chiều lọc này khi đếm số trên nút lọc nhanh của chính chiều đó */
+    function listRows(skip = '') {
+      const f = { ...VIEW.filters }, t = VIEW.tab; if (skip) delete f[skip];
       let rows = t === 'former' ? DB.customers.filter(c => formerVisible(ME, c)) : tabRows(t, DB.customers.filter(c => inScope(ME, c)));
       if (f.unit) rows = rows.filter(c => c.unit === f.unit);
       if (f.officer) rows = rows.filter(c => c.officer === f.officer);
@@ -5989,10 +6060,37 @@
         ${L.length ? L.slice(0, 30).map(n => `<button type="button" class="np ${n.read ? '' : 'un'}" data-notif="${n.id}"><span class="ni ${NOTIF_META[n.type][1]}">${NOTIF_META[n.type][0]}</span><span class="nt">${esc(n.text)}<small>${n.at}</small></span></button>`).join('') : '<p class="mut" style="padding:8px 10px">Chưa có thông báo.</p>'}</div></details>`;
     }
     function renderNav() { renderSide(); }
+    /* Nhãn trạng thái rõ người cần làm gì:
+       - Chờ phân giao: chưa có chuyên viên → Checker phân giao
+       - Cần phân giao lại: hệ thống đưa vào hàng đợi (đổi ĐVKD, chuyên viên sai segment / chuyển đi) → Checker phân giao lại
+       - Đã có chuyên viên, chờ Checker xác nhận: Checker thấy "Chờ tiếp nhận", Maker thấy "Chờ Checker tiếp nhận" (Maker chưa nhập được) */
+    const isCkRole = (u = ME) => ['CHECKER1', 'CHECKER2'].includes(u.role);
+    function stIntake(c) { return !c.archived && WORK.includes(c.status) && isIntake(c); }
+    function stLabel(c, u = ME) {
+      if (c.status === 'PENDING' && c.claimedBy) return `Đang kiểm tra · ${c.claimedBy}`;
+      if (stIntake(c)) { if (c.reassign) return 'Cần phân giao lại'; if (!c.officer) return 'Chờ phân giao'; return isCkRole(u) ? 'Chờ tiếp nhận' : 'Chờ Checker tiếp nhận'; }
+      return STATUS_LABEL[c.status];
+    }
+    function stTitle(c, u = ME) {
+      if (!stIntake(c)) return '';
+      if (c.reassign) return 'Hệ thống đưa vào hàng đợi cần phân giao lại' + (c.reassignReason ? ' (' + c.reassignReason + ')' : '') + '. Checker phân giao cho chuyên viên phù hợp.';
+      if (!c.officer) return 'Hồ sơ chưa có chuyên viên phụ trách. Checker phân giao cho chuyên viên.';
+      return isCkRole(u) ? `Hồ sơ mới, chuyên viên dự kiến ${c.officer}. Checker tiếp nhận (giữ chuyên viên) hoặc phân giao cho chuyên viên khác.`
+        : 'Hồ sơ đã giao cho chuyên viên nhưng Checker chưa tiếp nhận. Chuyên viên chưa nhập được cho tới khi Checker tiếp nhận.';
+    }
     function stCell(c, former) {
       if (former) return '<span class="tag">Đã chuyển đi</span>';
-      const lb = c.status === 'PENDING' && c.claimedBy ? `Đang kiểm tra · ${c.claimedBy}` : STATUS_LABEL[c.status];
-      return `<span class="st ${c.status}">${lb}</span>` + (c.sourceDiff && c.sourceDiff.length ? ` <span class="tag chgt" title="Dữ liệu nguồn thay đổi ở lô ${c.sourceDiffBatch}">nguồn đổi ${c.sourceDiff.length}</span>` : '');
+      const lb = stLabel(c), tt = stTitle(c);
+      return `<span class="st ${stIntake(c) ? 'NEW' : c.status}"${tt ? ` title="${esc(tt)}"` : ''}>${lb}</span>` + (c.sourceDiff && c.sourceDiff.length ? ` <span class="tag chgt" title="Dữ liệu nguồn thay đổi ở lô ${c.sourceDiffBatch}">nguồn đổi ${c.sourceDiff.length}</span>` : '');
+    }
+    /* Bảng trống: nói rõ do bộ lọc hay danh sách thật sự không có KH */
+    function emptyMsg() {
+      const f = VIEW.filters, p = [];
+      if (f.officer) p.push('nhân viên ' + esc(f.officer)); if (f.unit) p.push('ĐVKD ' + esc(unitLabel(f.unit)));
+      if (f.dg) p.push('nhóm nợ ' + esc(f.dg)); if (f.cif) p.push('CIF chứa “' + esc(f.cif) + '”'); if (f.name) p.push('tên chứa “' + esc(f.name) + '”');
+      if (f.type && segBoth(ME)) p.push(f.type === 'CN' ? 'KHCN' : 'KHDN');
+      if (f.st && ['normal', 'overdue'].includes(VIEW.tab)) p.push(f.st === 'intake' ? (isCkRole() ? 'chờ tiếp nhận / phân giao' : 'chờ Checker tiếp nhận') : 'đang cập nhật');
+      return p.length ? `Không có KH khớp bộ lọc: ${p.join(', ')}. <button type="button" class="btn ghost sm" data-clrall>Bỏ tất cả bộ lọc</button>` : 'Không có khách hàng trong danh sách này.';
     }
     function renderList() {
       if (!LISTS[VIEW.tab]) VIEW.tab = 'normal';
@@ -6021,24 +6119,30 @@
     </div></div></details>
     ${(() => {
       const chip = (k, v, l, n) => `<button type="button" class="chipf ${(f[k] || '') === v ? 'on' : ''}" data-qf="${k}:${v}">${l}${n != null ? ` <b>${n}</b>` : ''}</button>`;
-      const base = tabRows(t, DB.customers.filter(c => inScope(ME, c)));
+      /* Số trên mỗi nút = số dòng sẽ hiện nếu bấm: đã áp mọi bộ lọc khác, chỉ bỏ chiều của chính nhóm nút */
+      const bType = listRows('type'), bSt = listRows('st');
       const g = [];
-      if (both && t !== 'former') g.push(`<div class="chips" role="group" aria-label="Loại KH">${chip('type', '', 'Tất cả')}${chip('type', 'CN', 'KHCN', base.filter(c => c.type === 'CN').length)}${chip('type', 'DN', 'KHDN', base.filter(c => c.type === 'DN').length)}</div>`);
-      if (['normal', 'overdue'].includes(t)) g.push(`<div class="chips" role="group" aria-label="Trạng thái">${chip('st', '', 'Tất cả')}${chip('st', 'intake', 'Chờ tiếp nhận', base.filter(isIntake).length)}${chip('st', 'work', 'Đang cập nhật', base.filter(c => !isIntake(c)).length)}</div>`);
+      if (both && t !== 'former') g.push(`<div class="chips" role="group" aria-label="Loại KH">${chip('type', '', 'Tất cả', bType.length)}${chip('type', 'CN', 'KHCN', bType.filter(c => c.type === 'CN').length)}${chip('type', 'DN', 'KHDN', bType.filter(c => c.type === 'DN').length)}</div>`);
+      if (['normal', 'overdue'].includes(t)) g.push(`<div class="chips" role="group" aria-label="Trạng thái">${chip('st', '', 'Tất cả', bSt.length)}${chip('st', 'intake', isCk ? 'Chờ tiếp nhận / phân giao' : 'Chờ Checker tiếp nhận', bSt.filter(isIntake).length)}${chip('st', 'work', 'Đang cập nhật', bSt.filter(c => !isIntake(c)).length)}</div>`);
       return g.length ? `<div class="qfbar">${g.join('')}</div>` : '';
     })()}
-    ${t === 'intake' ? `<div class="note">Hồ sơ chờ Checker tiếp nhận hoặc phân giao, thuộc danh sách 1 và 2.</div>` : t === 'work' ? `<div class="note">Hồ sơ đang cập nhật, thuộc danh sách 1 và 2.</div>` : ''}${f.officer || f.unit ? `<div class="note">Đang lọc theo ${f.officer ? 'nhân viên <b>' + esc(f.officer) + '</b>' : 'ĐVKD <b>' + esc(unitLabel(f.unit)) + '</b>'} · <button type="button" class="btn ghost sm" data-clrf>Bỏ lọc</button></div>` : ''}
+    ${t === 'intake' || f.st === 'intake' ? `<div class="note">${isCk ? '<b>Chờ tiếp nhận / phân giao</b>: hồ sơ mới vào M3 hoặc cần phân giao lại. <b>Tiếp nhận</b> để giữ chuyên viên dự kiến; <b>Phân giao</b> để giao cho chuyên viên khác. Cột Trạng thái ghi rõ: Chờ tiếp nhận (đã có chuyên viên dự kiến), Chờ phân giao (chưa có chuyên viên), Cần phân giao lại (đổi ĐVKD, chuyên viên sai segment hoặc đã chuyển đi – rê chuột để xem lý do).' : '<b>Chờ Checker tiếp nhận</b>: hồ sơ mới đã giao cho bạn nhưng Checker chưa tiếp nhận. Bạn chưa nhập được cho tới khi Checker tiếp nhận hoặc phân giao; khi được tiếp nhận, hồ sơ chuyển sang Đang cập nhật.'} Thuộc danh sách 1 và 2.</div>` : t === 'work' ? `<div class="note">Hồ sơ đang cập nhật, thuộc danh sách 1 và 2.</div>` : ''}${f.officer || f.unit ? `<div class="note">Đang lọc theo ${f.officer ? 'nhân viên <b>' + esc(f.officer) + '</b>' : 'ĐVKD <b>' + esc(unitLabel(f.unit)) + '</b>'} · <button type="button" class="btn ghost sm" data-clrf>Bỏ lọc</button></div>` : ''}
     ${former ? `<div class="note">Danh sách chỉ đọc: KH đã chuyển khỏi đơn vị mà Hội sở cho phép xem lại. Chỉ thấy các version do đơn vị mình lập / duyệt. Không xuất Excel.</div>` : ''}
     <div class="bar listbar" role="toolbar" aria-label="Thao tác danh sách">
       ${!former && rows.length ? `<label class="selall"><input type="checkbox" class="sw sm" data-selall ${rows.every(c => VIEW.sel.has(c.cif)) ? 'checked' : ''} aria-label="Chọn tất cả ${rows.length} hồ sơ"><span>Chọn tất cả</span></label>` : ''}
       <span class="sum"><b>${rows.length}</b> KH · <span class="lbl-l">Tổng dư nợ</span><span class="lbl-s">Dư nợ</span> <b>${fmt(rows.reduce((a, c) => a + c.debt, 0))}</b>${sel.length ? ` · đã chọn <b>${sel.length}</b>` : ''}</span>
       <span style="flex:1"></span>
-      <div class="bulk">
-      ${!former && isMk ? `<button class="btn s" data-bulk="submit" ${sel.length ? '' : 'disabled'}>Chuyển duyệt</button>` : ''}
-      ${!former && isCk ? `<button class="btn s" data-bulk="accept" ${sel.length ? '' : 'disabled'} title="Tiếp nhận hồ sơ mới (giữ người xử lý) hoặc tiếp nhận kiểm tra hồ sơ chờ duyệt">Tiếp nhận</button>
-      <button class="btn g" data-bulk="approve" ${sel.length ? '' : 'disabled'}>Duyệt</button>
-      <button class="btn r" data-bulk="return" ${sel.length ? '' : 'disabled'}>Từ chối</button>
-      <button class="btn s" data-bulk="assign" ${sel.length ? '' : 'disabled'}>Phân giao</button>` : ''}
+      <div class="bulk">${(() => {
+        /* Thao tác theo danh sách: 1, 2 (chưa gửi duyệt) – chuyển duyệt, tiếp nhận hồ sơ mới, phân giao; 3 – tiếp nhận kiểm tra, duyệt, từ chối; 4 – chuyển duyệt lại, phân giao; 5 – chỉ xuất */
+        if (former) return '';
+        const dis = sel.length ? '' : 'disabled', B = [];
+        const wk = ['normal', 'overdue', 'intake', 'work'].includes(t);
+        if (isMk && (wk || t === 'rejected') && t !== 'intake') B.push(`<button class="btn s" data-bulk="submit" ${dis}>${t === 'rejected' ? 'Chuyển duyệt lại' : 'Chuyển duyệt'}</button>`);
+        if (isCk && wk) B.push(`<button class="btn s" data-bulk="accept" ${dis} title="Tiếp nhận hồ sơ mới, giữ chuyên viên dự kiến">Tiếp nhận</button>`);
+        if (isCk && t === 'pending') B.push(`<button class="btn s" data-bulk="accept" ${dis} title="Nhận kiểm tra hồ sơ chờ duyệt">Tiếp nhận kiểm tra</button>`, `<button class="btn g" data-bulk="approve" ${dis}>Duyệt</button>`, `<button class="btn r" data-bulk="return" ${dis}>Từ chối</button>`);
+        if (isCk && (wk || t === 'rejected')) B.push(`<button class="btn s" data-bulk="assign" ${dis}>Phân giao</button>`);
+        return (B.length && !sel.length && rows.length ? '<span class="mut bulk-hint">Chọn KH để thao tác</span>' : '') + B.join('');
+      })()}
       ${can.export(ME) && !former ? `<button class="btn xp" data-bulk="export" ><svg class="bi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Xuất Excel</button>` : ''}</div>
     </div>
     <div class="tablewrap list"><table>
@@ -6048,13 +6152,13 @@
         <td>${i + 1}</td>${showUnit ? `<td>${unitCell(c)}</td>` : ''}<td>${c.cif}</td><td class="nmc">${esc(c.name)}</td>
         <td class="hide-t">${c.officer ? c.officer : '<span class="tag">chưa phân giao</span>'}</td><td class="n">${former ? '<span class="mut">ẩn</span>' : fmt(c.debt)}</td>
         <td>${c.debtGroup}</td><td class="n hide-t">${c.dpd}</td>${both ? `<td class="hide-t hide-l">${c.type === 'CN' ? 'Cá nhân' : 'Doanh nghiệp'}</td>` : ''}
-        <td>${stCell(c, former)}</td><td class="hide-t hide-l">${c.lastEval || '—'}</td><td>${peek(c)}</td></tr>`).join('') || `<tr><td colspan="13" class="mut">Không có khách hàng trong danh sách này.</td></tr>`}</tbody>
+        <td>${stCell(c, former)}</td><td class="hide-t hide-l">${c.lastEval || '—'}</td><td>${peek(c)}</td></tr>`).join('') || `<tr><td colspan="13" class="mut">${emptyMsg()}</td></tr>`}</tbody>
     </table></div>
     <div class="cards">${rows.map(c => `<div class="kh" data-open="${c.cif}" role="button" tabindex="0">
         <div><div class="top">${!former ? `<input type="checkbox" class="sw sm" data-sel="${c.cif}" ${VIEW.sel.has(c.cif) ? 'checked' : ''} aria-label="Chọn ${c.cif}">` : ''}<div class="nm">${esc(c.name)}</div>${peek(c)}</div>
           <div class="ln"><span>CIF <b>${c.cif}</b></span>${both ? `<span>${c.type === 'CN' ? 'KHCN' : 'KHDN'}</span>` : ''}${showUnit ? `<span>${former ? '' : 'ĐVKD '}<b>${unitCell(c)}</b></span>` : ''}</div>
           <div class="ln"><span>Dư nợ <b>${former ? 'ẩn' : fmt(c.debt)}</b></span><span>Nhóm <b>${c.debtGroup}</b></span><span>QH <b>${c.dpd}</b> ngày</span></div>
-          <div class="ln"><span>${c.officer ? 'CV ' + c.officer : '<span class="tag">chưa phân giao</span>'}</span>${stCell(c, former)}</div></div></div>`).join('') || '<p class="mut">Không có khách hàng trong danh sách này.</p>'}</div>
+          <div class="ln"><span>${c.officer ? 'CV ' + c.officer : '<span class="tag">chưa phân giao</span>'}</span>${stCell(c, former)}</div></div></div>`).join('') || `<p class="mut">${emptyMsg()}</p>`}</div>
   </div>`;
     }
     /* Tiến trình theo sơ đồ "Giai đoạn 2 – Cập nhật thông tin (chi nhánh)" */
@@ -6137,7 +6241,7 @@
       const onlyTodo = VIEW.onlyTodo && editable;
       const head = `<div class="card"><div class="bar"><button class="btn s" data-nav="list" aria-label="Về danh sách">←</button>
     <h2 style="margin:0;flex:1;min-width:180px">${esc(c.name)} <span class="mut">CIF ${c.cif}</span></h2></div>
-    <div class="bar" style="margin-top:8px"><span class="st ${c.status}">${STATUS_LABEL[c.status]}</span>${segBoth(ME) ? `<span class="tag">${c.type === 'CN' ? 'KHCN' : 'KHDN'}</span>` : ''}<span class="tag">${CAT_LABEL[CAT(c)]}</span>${c.status === 'PENDING' && c.claimedBy ? `<span class="tag">Đang kiểm tra: ${c.claimedBy}</span>` : ''}
+    <div class="bar" style="margin-top:8px"><span class="st ${stIntake(c) ? 'NEW' : c.status}">${stLabel(c)}</span>${segBoth(ME) ? `<span class="tag">${c.type === 'CN' ? 'KHCN' : 'KHDN'}</span>` : ''}<span class="tag">${CAT_LABEL[CAT(c)]}</span>${c.status === 'PENDING' && c.claimedBy ? `<span class="tag">Đang kiểm tra: ${c.claimedBy}</span>` : ''}
     ${c.sourceDiff && c.sourceDiff.length ? `<a href="#diffbox" data-goto="diffbox" class="tag chgt" style="text-decoration:none">nguồn đổi ${c.sourceDiff.length} trường ↓</a>` : ''}
     <span style="flex:1"></span>${editable ? `<label class="mut" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" class="sw" data-todo ${VIEW.onlyTodo ? 'checked' : ''}> Chỉ trường cần xử lý</label>` : ''}</div>
     ${stepper(c)}
@@ -6908,12 +7012,22 @@
     }
 
     function panelFlow() {
-      // Sơ đồ "Giai đoạn 2 – Cập nhật thông tin (chi nhánh)" theo yêu cầu nghiệp vụ
-      // Sơ đồ "Giai đoạn 2 – Cập nhật thông tin (chi nhánh)": khối trên lưới 3 cột, đường nối đi quanh khối, nhãn đặt trên đoạn thẳng trống
+      /* Panel Quy trình: mục lục nhanh + 6 mục thu gọn được, mỗi mục một chủ đề.
+         Đang mở hồ sơ thì mở sẵn mục "Trạng thái hồ sơ" (đánh dấu vị trí hiện tại); ngoài ra mở mục "Luồng cập nhật thông tin" */
       const B = (cx, y, w, h, t, cls = 'n') => `<g class="${cls}"><rect x="${cx - w / 2}" y="${y}" width="${w}" height="${h}" rx="${cls === 'd' ? 6 : cls === 'e' ? h / 2 : 9}"/>${t.split('|').map((l, i, a) => `<text x="${cx}" y="${y + h / 2 + (i - (a.length - 1) / 2) * 13 + 4}">${l}</text>`).join('')}</g>`;
       const A = d => `<path d="${d}" marker-end="url(#ar)"/>`;
       const L = (t, x, y) => { const w = t.length * 5.6 + 12; return `<g class="lb"><rect x="${x - w / 2}" y="${y - 8}" width="${w}" height="16" rx="8"/><text x="${x}" y="${y + 3}">${t}</text></g>`; };
-      return `<p class="mut">Giai đoạn 2 – Cập nhật thông tin (chi nhánh). Màn hình chi tiết hồ sơ hiện vị trí hiện tại trên thanh tiến trình.</p>
+      const sd = stateDiagrams(), onCase = !!sd.c;
+      const SEC = [
+        ['luong', 'Luồng cập nhật thông tin', 'Ai làm gì từ khi hồ sơ vào chi nhánh đến khi được phê duyệt'],
+        ['trangthai', 'Trạng thái hồ sơ', onCase ? `Hồ sơ đang mở ${esc(sd.c.cif)}: ${esc(stLabel(sd.c))}` : 'Hồ sơ nằm ở danh sách nào, ai cần làm gì'],
+        ['thongbao', 'Thông báo', 'Vòng đời thông báo và banner không làm phiền'],
+        ['dienthoai', 'Chọn giá trị trên điện thoại', 'Bottom sheet thay danh sách thả xuống'],
+        ['xuat', 'Xuất Excel', 'Phân quyền và các bước tạo file'],
+        ['nhom1', 'Biểu mẫu KH nợ thông thường', 'Các màn hình và quy tắc của hồ sơ nhóm 1']];
+      const open = k => (onCase ? k === 'trangthai' : k === 'luong') ? 'open' : '';
+      const body = {
+        luong: `<p class="mut">Giai đoạn 2 – Cập nhật thông tin tại chi nhánh. Màn hình hồ sơ hiện vị trí hiện tại trên thanh tiến trình.</p>
   <svg class="flow" viewBox="0 0 380 830" role="img" aria-label="Sơ đồ luồng cập nhật thông tin chi nhánh">
     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
     <g class="ed">
@@ -6938,14 +7052,205 @@
     ${B(190, 792, 100, 28, 'KẾT THÚC', 'e')}
     ${L('Có', 85, 135)}${L('Không', 190, 185)}${L('Không', 93, 392)}${L('Có', 190, 426)}${L('Từ chối', 290, 596)}${L('Đồng ý', 190, 631)}
   </svg>
-  <ol class="flowtxt"><li>Checker CN (Checker1 / Checker2) tiếp nhận hồ sơ: giữ người xử lý hoặc phân giao Maker CN khác.</li>
-    <li>Maker CN nhập thông tin đánh giá, lưu; chưa hoàn tất thì tiếp tục chỉnh sửa.</li><li>Hoàn tất → Chuyển duyệt.</li>
-    <li>Checker CN tiếp nhận và kiểm tra: từ chối (bắt buộc lý do, hồ sơ về Maker) hoặc đồng ý.</li><li>Phê duyệt → vào Danh sách KH đã phê duyệt.</li></ol>
-  <h3 style="font-size:14px;color:var(--pri2)">Hồ sơ KH nợ thông thường (nhóm 1)</h3>
-  <ol class="flowtxt">${N1.map(s => `<li><b>${esc(s.title)}</b>: ${s.secs.map(x => esc(x.title)).join(', ')}</li>`).join('')}</ol>
-  <details class="scn"><summary><b>Quy tắc cấu hình N1-R1 … N1-R13</b></summary><dl class="kv">${N1_RULES.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`;
+          <ol class="flowtxt"><li><b>Checker CN</b> (Checker1 / Checker2) tiếp nhận hồ sơ mới: giữ chuyên viên dự kiến hoặc phân giao cho Maker CN khác.</li>
+            <li><b>Maker CN</b> nhập thông tin đánh giá, lưu nháp; chưa hoàn tất thì tiếp tục chỉnh sửa.</li>
+            <li>Hoàn tất → <b>Chuyển duyệt</b>.</li>
+            <li><b>Checker CN</b> tiếp nhận kiểm tra: từ chối (bắt buộc lý do, hồ sơ về Maker) hoặc đồng ý.</li>
+            <li><b>Phê duyệt</b> → hồ sơ vào danh sách Đã phê duyệt.</li></ol>`,
+        trangthai: sd.leg + sd.blk('s1', 'Trạng thái công việc của hồ sơ', `Mỗi hồ sơ ở đúng một danh sách. ${onCase ? `Hồ sơ đang mở <b>${esc(sd.c.cif)}</b>: <b>${esc(stLabel(sd.c))}</b> (viền đậm).` : 'Mở một hồ sơ để thấy vị trí hiện tại trên sơ đồ.'} "Cần phân giao lại" do hệ thống đưa vào; chuyên viên không tự đề nghị giao lại ở Phase 1.`),
+        thongbao: sd.blk('s2', 'Vòng đời một thông báo', 'Thông báo không lưu thông tin cá nhân; nội dung dựng lúc đọc theo quyền hiện tại của người nhận.')
+          + sd.blk('s3', 'Banner trên điện thoại – không làm phiền', 'Bận = đang nhập liệu, bàn phím bật, sheet / hộp thoại / menu đang mở. Từ 2 thông báo trở lên thì gộp một banner.'),
+        dienthoai: sd.blk('s4', 'Bottom sheet chọn giá trị', 'Màn hình hẹp hơn 640 px. Mở sheet khoá cuộn nền và nhớ vị trí; đóng thì trả đúng vị trí, ô vừa chọn đứng yên.'),
+        xuat: sd.blk('s5', 'Xuất Excel', 'Mức xuất theo quyền: không có (NONE), có che thông tin cá nhân (EXPORT), đầy đủ (EXPORT_PII – chỉ Hội sở). Mỗi lần xuất ghi nhật ký.'),
+        nhom1: `<p class="mut">Hồ sơ KH có nhóm nợ 1, nằm ở danh sách 1. Biểu mẫu chia thành các màn hình sau:</p>
+          <ol class="flowtxt">${N1.map(s => `<li><b>${esc(s.title)}</b>: ${s.secs.map(x => esc(x.title)).join(', ')}</li>`).join('')}</ol>
+          <details class="sdd"><summary>Quy tắc cấu hình N1-R1 … N1-R13</summary><dl class="kv">${N1_RULES.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`
+      };
+      return `<p class="mut" style="margin-top:0">Quy trình nghiệp vụ và sơ đồ trạng thái của hệ thống. Chọn một mục:</p>
+        <div class="qtoc" role="navigation" aria-label="Mục lục quy trình">${SEC.map(([k, t], i) => `<button type="button" class="chipf" data-qtoc="${k}">${i + 1}. ${t}</button>`).join('')}</div>
+        ${SEC.map(([k, t, sub], i) => `<details class="qsec" id="qsec-${k}" ${open(k)}><summary><span class="qn">${i + 1}</span><span class="qt"><b>${t}</b><small>${sub}</small></span></summary><div class="qb">${body[k]}</div></details>`).join('')}`;
     }
 
+    /* ===== Sơ đồ trạng thái: khối vẽ tay trên lưới, đường đi quanh khối, nhãn đặt trên đoạn thẳng trống ===== */
+    function stateDiagrams() {
+      const S = (id, cx, y, w, h, t, cls = '') => `<g class="s ${cls}" data-st="${id}"><title>${t.replace('|', ' – ')} · chạm để xem mô tả</title><rect x="${cx - w / 2}" y="${y}" width="${w}" height="${h}" rx="10"/>${t.split('|').map((l, i, a) => `<text x="${cx}" y="${y + h / 2 + (i - (a.length - 1) / 2) * 12 + 4}">${l}</text>`).join('')}</g>`;
+      const A = (d, cls = '') => `<path d="${d}" marker-end="url(#ar2)"${cls ? ` class="${cls}"` : ''}/>`;
+      const L = (t, x, y) => { const w = t.length * 5.3 + 12; return `<g class="lb"><rect x="${x - w / 2}" y="${y - 8}" width="${w}" height="16" rx="8"/><text x="${x}" y="${y + 3}">${t}</text></g>`; };
+      const P0 = (x, y) => `<circle class="pt" cx="${x}" cy="${y}" r="6"/>`;
+      const P1 = (x, y) => `<circle class="pe" cx="${x}" cy="${y}" r="8"/><circle class="pt" cx="${x}" cy="${y}" r="4.5"/>`;
+      const DEF = '<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>';
+      const svgW = (h, label, body) => `<svg class="flow st" viewBox="0 0 380 ${h}" role="img" aria-label="${label}">${DEF}${body}</svg>`;
+      /* Trạng thái hiện tại của hồ sơ đang mở (nếu có) */
+      const c = VIEW.page === 'detail' ? getC(VIEW.cif) : null;
+      const cur = !c ? '' : stIntake(c) ? (c.reassign ? 'CPGL' : !c.officer ? 'CPG' : 'CTN') : c.status === 'PENDING' ? (c.claimedBy ? 'DKT' : 'CD')
+        : c.status === 'RETURNED' ? 'TC' : c.status === 'APPROVED' ? 'DD' : WORK.includes(c.status) ? 'DCN' : '';
+      const mark = s => cur ? s.replace(new RegExp(`(<g class="s [^"]*)(" data-st="${cur}")`), '$1 cur$2') : s;
+      const isCk = isCkRole();
+
+      /* Nhãn đặt bên cạnh đường (không đè lên mũi tên): Lr = mép trái tại x, Ll = mép phải tại x */
+      const LW = t => t.length * 5.3 + 12;
+      const Lr = (t, x, y) => L(t, x + LW(t) / 2, y), Ll = (t, x, y) => L(t, x - LW(t) / 2, y);
+
+      const s1 = svgW(510, 'Sơ đồ trạng thái công việc của hồ sơ', mark(`
+        ${P0(190, 14)}
+        <g class="ed">
+          ${A('M190 20 V48')}
+          ${A('M150 158 V206')}${A('M290 220 H330 V122')}
+          ${A('M90 218 H62 V238 H90', 'lp')}
+          ${A('M190 246 V294')}
+          ${A('M170 328 V376')}${A('M210 376 V328')}
+          ${A('M150 410 V434 H85 V462')}${A('M230 410 V434 H295 V462')}
+          ${A('M30 479 H12 V311 H100')}
+          ${A('M355 479 H372 V232 H290')}
+        </g>
+        <g class="cmp"><rect x="16" y="48" width="348" height="110" rx="12"/><text x="190" y="66">Chờ tiếp nhận / phân giao (danh sách 1 hoặc 2)</text></g>
+        ${S('CPG', 75, 80, 104, 40, 'Chờ phân giao|chưa có chuyên viên')}
+        ${S('CTN', 190, 80, 112, 40, isCk ? 'Chờ tiếp nhận|có CV dự kiến' : 'Chờ Checker|tiếp nhận')}
+        ${S('CPGL', 305, 80, 104, 40, 'Cần phân giao lại|hệ thống đưa vào')}
+        <text class="cap" x="190" y="144">${isCk ? 'Maker thấy "Chờ Checker tiếp nhận" – chưa nhập được' : 'Checker thấy "Chờ tiếp nhận" – cần Checker xác nhận'}</text>
+        ${S('DCN', 190, 206, 200, 40, 'Đang cập nhật|danh sách 1 hoặc 2')}
+        ${S('CD', 190, 294, 180, 34, 'Chờ duyệt · danh sách 3', 'l3')}
+        ${S('DKT', 190, 376, 180, 34, 'Đang kiểm tra · danh sách 3', 'l3')}
+        ${S('TC', 85, 462, 110, 34, 'Từ chối · DS 4', 'l4')}
+        ${S('DD', 295, 462, 120, 34, 'Đã phê duyệt · DS 5', 'l5')}
+        ${Lr('Lô import · chuyển ĐVKD', 198, 32)}
+        ${Lr('Checker tiếp nhận / phân giao', 156, 172)}${Ll('Đổi ĐVKD / CV không hợp lệ', 324, 194)}
+        ${Ll('Lưu nháp', 58, 228)}${Lr('Chuyển duyệt', 198, 270)}${Ll('Mở cập nhật mới', 368, 262)}
+        ${Ll('Tiếp nhận kiểm tra', 164, 352)}${Lr('Trả hàng đợi · hết 30 phút', 216, 352)}
+        ${L('Từ chối (lý do)', 112, 434)}${L('Phê duyệt', 264, 434)}
+        ${Lr('Sửa, gửi lại', 16, 395)}`));
+
+      const s2 = svgW(244, 'Sơ đồ vòng đời thông báo', `
+        ${P0(150, 14)}
+        <g class="ed">
+          ${A('M150 20 V48')}${A('M225 66 H250')}
+          ${A('M150 84 V150')}${A('M305 84 V168 H225')}
+          ${A('M150 186 V214')}${A('M75 66 H24 V224 H140')}
+        </g>
+        ${S('U', 150, 48, 150, 36, 'Chưa đọc')}
+        ${S('X', 305, 48, 110, 36, 'Ngoài phạm vi|người nhận', 'l3')}
+        ${S('R', 150, 150, 150, 36, 'Đã đọc', 'l5')}
+        ${P1(150, 224)}
+        ${L('Rời phạm vi', 237, 38)}
+        ${Ll('Mở chuông / chạm banner', 144, 110)}${Ll('Đọc: "ngoài phạm vi"', 299, 126)}
+        ${Lr('Xoá sau 90 ngày', 156, 200)}${Lr('90 ngày', 28, 134)}`);
+
+      const s3 = svgW(460, 'Sơ đồ hiển thị banner thông báo trên điện thoại', `
+        ${P0(150, 14)}
+        <g class="ed">
+          ${A('M150 20 V44')}${A('M150 78 V124')}
+          ${A('M220 134 H246 V150 H220', 'lp')}
+          ${A('M130 158 V204')}${A('M170 204 V158')}
+          ${A('M80 141 H28 V61 H80')}
+          ${A('M150 238 V284')}
+          ${A('M220 301 H352 V61 H220')}
+          ${A('M150 318 V364')}${A('M150 404 V430')}
+        </g>
+        ${S('E', 150, 44, 140, 34, 'Rỗng')}
+        ${S('Q', 150, 124, 140, 34, 'Hàng chờ')}
+        ${S('W', 150, 204, 140, 34, 'Chờ rảnh tay', 'l3')}
+        ${S('B', 150, 284, 140, 34, 'Đang hiện banner', 'l5')}
+        ${S('O', 150, 364, 200, 40, 'Mở hồ sơ (1 thông báo)|Mở chuông (banner gộp)')}
+        ${P1(150, 440)}
+        ${Lr('Có thông báo mới', 156, 100)}${Lr('Chờ > 60 giây', 32, 100)}${Lr('Bận: rung chuông, gộp', 250, 142)}
+        ${Ll('Rảnh tay', 124, 181)}${Lr('Bận lại', 176, 190)}${Ll('Hết 5 giây / vuốt / nhập', 346, 168)}
+        ${Lr('Rảnh liên tục 1,5 giây', 156, 261)}${Lr('Chạm', 156, 341)}`);
+
+      const s4 = svgW(300, 'Sơ đồ bottom sheet chọn giá trị', `
+        ${P0(150, 14)}
+        <g class="ed">
+          ${A('M150 20 V44')}${A('M150 78 V124')}
+          ${A('M220 134 H260')}${A('M260 150 H220')}
+          ${A('M110 158 V224')}${A('M200 158 V190 H255 V224')}
+          ${A('M95 258 V280 H14 V61 H80')}${A('M255 258 V280 H366 V61 H220')}
+        </g>
+        ${S('C', 150, 44, 140, 34, 'Đóng')}
+        ${S('Op', 150, 124, 140, 34, 'Mở (khoá cuộn nền)')}
+        ${S('Se', 310, 124, 100, 34, 'Tìm kiếm|bàn phím bật', 'l3')}
+        ${S('Ok', 95, 224, 120, 34, 'Đã chọn', 'l5')}
+        ${S('Ca', 255, 224, 120, 34, 'Huỷ', 'l4')}
+        ${Ll('Chạm ô chọn', 144, 101)}${L('Chạm ô tìm', 240, 114)}${L('Ẩn bàn phím', 240, 168)}
+        ${Ll('Chọn / Xong', 104, 196)}${Ll('Nền · ✕ · vuốt xuống', 249, 207)}
+        ${L('Lưu, trả vị trí cuộn', 64, 280)}${L('Không lưu, trả vị trí', 305, 280)}`);
+
+      const s5 = svgW(390, 'Sơ đồ xuất Excel', `
+        ${P0(190, 14)}
+        <g class="ed">
+          ${A('M190 20 V44')}
+          ${A('M150 78 V100 H70 V124')}${A('M230 78 V100 H260 V124')}
+          ${A('M260 158 V196')}${A('M200 216 H110 V268')}${A('M260 236 V268')}
+          ${A('M230 302 V322 H190 V346')}${A('M290 302 V322 H320 V346')}
+        </g>
+        ${S('K', 190, 44, 160, 34, 'Kiểm tra quyền xuất')}
+        ${S('T403', 70, 124, 110, 34, 'Từ chối (403)|không có nút', 'end')}
+        ${S('Qu', 260, 124, 120, 34, 'Chờ xử lý (job)')}
+        ${S('Ru', 260, 196, 120, 40, 'Đang tạo file|che PII, watermark', 'l3')}
+        ${S('Er', 110, 268, 110, 34, 'Lỗi|thông báo, thử lại', 'l4')}
+        ${S('Rd', 260, 268, 120, 34, 'Sẵn sàng tải', 'l5')}
+        ${S('Dl', 190, 346, 100, 34, 'Đã tải', 'end')}
+        ${S('Ex', 320, 346, 100, 34, 'Hết hạn|xoá file', 'end')}
+        ${L('NONE', 110, 100)}${L('MASKED / FULL', 300, 100)}${Lr('Worker nhận job', 266, 177)}${L('Lỗi', 155, 216)}
+        ${L('Trong 10 phút', 196, 322)}${L('Quá 10 phút', 330, 322)}`);
+
+      /* Mô tả từng trạng thái: [mã, tên, màu, ý nghĩa, ai làm gì, chuyển tiếp] */
+      const C1 = ['#eaf2fb', '#7fa6cf'], C3 = ['#fff6d6', '#e0b84a'], C4 = ['#fde8e7', '#e07a70'], C5 = ['#e3f4e8', '#5fa872'], CE = ['#f1f4f8', '#9aa8b8'];
+      const DESC = {
+        s1: [
+          ['CPG', 'Chờ phân giao', C1, 'Hồ sơ mới vào M3 (lô import, chuyển ĐVKD, đổi nhóm nợ) nhưng chưa có chuyên viên phụ trách. Nằm ở danh sách 1 (nhóm nợ 1) hoặc 2 (nhóm 2–5).', 'Checker1 / Checker2 của ĐVKD phân giao cho Maker cùng segment. Maker chưa thấy và chưa nhập được.', 'Phân giao → Đang cập nhật'],
+          ['CTN', isCk ? 'Chờ tiếp nhận' : 'Chờ Checker tiếp nhận', C1, 'Hồ sơ mới đã có chuyên viên dự kiến theo dữ liệu nguồn, chờ Checker xác nhận. Checker thấy "Chờ tiếp nhận", Maker thấy "Chờ Checker tiếp nhận".', 'Checker: Tiếp nhận (giữ chuyên viên) hoặc Phân giao cho Maker khác. Maker: chỉ xem, chưa nhập được.', 'Tiếp nhận / Phân giao → Đang cập nhật; chuyên viên không còn hợp lệ → Cần phân giao lại'],
+          ['CPGL', 'Cần phân giao lại', C1, 'Hệ thống đưa hồ sơ vào hàng đợi phân giao lại vì: đổi ĐVKD, chuyên viên sai segment, chuyên viên nghỉ việc / chuyển đơn vị / đổi segment. Bản nháp đang có được giữ lại. Chuyên viên không tự đề nghị giao lại ở Phase 1.', 'Checker phân giao cho chuyên viên phù hợp; rê chuột lên nhãn trạng thái để xem lý do.', 'Phân giao → Đang cập nhật'],
+          ['DCN', 'Đang cập nhật', C1, 'Đã có chuyên viên xử lý, hồ sơ chưa gửi duyệt. Nằm ở danh sách 1 hoặc 2.', 'Maker (hoặc Checker1 kiêm nhập) nhập thông tin đánh giá, lưu nháp nhiều lần; đủ trường bắt buộc thì Chuyển duyệt.', 'Chuyển duyệt → Chờ duyệt; hệ thống phát hiện chuyên viên không hợp lệ → Cần phân giao lại'],
+          ['CD', 'Chờ duyệt', C3, 'Hồ sơ đã gửi duyệt, chưa Checker nào nhận kiểm tra. Nằm ở danh sách 3. Maker không sửa được.', 'Checker1 / Checker2 (khác người lập) bấm Tiếp nhận kiểm tra; duyệt / từ chối hàng loạt tự tiếp nhận.', 'Tiếp nhận kiểm tra → Đang kiểm tra'],
+          ['DKT', 'Đang kiểm tra', C3, 'Một Checker đang giữ hồ sơ để kiểm tra (khoá 30 phút, hiện tên người kiểm tra). Vẫn ở danh sách 3.', 'Chỉ người đang kiểm tra được Phê duyệt hoặc Từ chối (bắt buộc lý do); có thể Trả về hàng đợi.', 'Phê duyệt → Đã phê duyệt; Từ chối → Từ chối; trả về / hết 30 phút → Chờ duyệt'],
+          ['TC', 'Từ chối phê duyệt', C4, 'Checker từ chối kèm lý do. Hồ sơ về danh sách 4; người lập và chuyên viên nhận thông báo (chỉ ghi tên lý do chuẩn).', 'Maker / Checker1 đọc lý do, sửa và chuyển duyệt lại; Checker có thể phân giao lại.', 'Chuyển duyệt lại → Chờ duyệt'],
+          ['DD', 'Đã phê duyệt', C5, 'Version được duyệt trở thành bản hiệu lực, lưu lịch sử version. Hồ sơ ở danh sách 5.', 'Chỉ xem, xuất Excel. Khi cần đánh giá lại, Maker / Checker1 mở cập nhật mới (sao chép từ version hiệu lực).', 'Mở cập nhật mới → Đang cập nhật']],
+        s2: [
+          ['U', 'Chưa đọc', C1, 'Worker tạo thông báo từ sự kiện nghiệp vụ (được duyệt, bị từ chối, chờ duyệt, được phân giao, hồ sơ mới). Chỉ lưu loại, số hồ sơ, mã lý do chuẩn – không lưu thông tin cá nhân, không lưu lý do tự do.', 'Người nhận thấy số trên chuông; trên điện thoại có thể hiện banner (S3).', 'Mở chuông / chạm banner / Đánh dấu đã đọc → Đã đọc; hồ sơ rời phạm vi → Ngoài phạm vi'],
+          ['X', 'Ngoài phạm vi người nhận', C3, 'Hồ sơ đã chuyển ĐVKD hoặc đổi người phụ trách nên người nhận không còn quyền xem. Nội dung không lộ tên KH.', 'Người nhận chỉ thấy "Hồ sơ không còn trong phạm vi của bạn".', 'Đọc → Đã đọc'],
+          ['R', 'Đã đọc', C5, 'Người nhận đã xem. Không bỏ đánh dấu được, không sửa nội dung.', '—', 'Job hằng đêm xoá sau 90 ngày (thông báo chưa đọc cũng bị xoá sau 90 ngày)']],
+        s3: [
+          ['E', 'Rỗng', CE, 'Không có thông báo chờ hiển thị.', '—', 'Có thông báo mới (qua nhịp cập nhật 60 giây) → Hàng chờ'],
+          ['Q', 'Hàng chờ', C1, 'Có thông báo mới nhưng chưa hiện banner. Nếu user đang bận (đang nhập liệu, bàn phím bật, sheet / hộp thoại / menu mở) thì chuông rung nhẹ, số chưa đọc tăng; nhiều thông báo được gộp.', 'User tiếp tục làm việc, không bị ngắt.', 'User rảnh tay → Chờ rảnh tay; chờ quá 60 giây → Rỗng (chỉ còn số trên chuông)'],
+          ['W', 'Chờ rảnh tay', C3, 'User vừa ngừng thao tác; đếm thời gian rảnh liên tục.', '—', 'Rảnh liên tục 1,5 giây → Đang hiện banner; bận lại → Hàng chờ'],
+          ['B', 'Đang hiện banner', C5, 'Banner gọn trượt xuống từ mép trên: 1 dòng tiêu đề, 1 dòng nội dung; 2 thông báo trở lên thì "n thông báo mới". Luôn nằm dưới hộp thoại và sheet.', 'User chạm để mở, vuốt lên để tắt, hoặc bỏ qua.', 'Chạm → Mở; 5 giây / vuốt lên / bấm vào ô nhập → Rỗng'],
+          ['O', 'Mở hồ sơ / chuông', C1, 'Banner 1 thông báo: mở hồ sơ và đánh dấu đã đọc. Banner gộp: mở danh sách chuông.', 'User xem hồ sơ hoặc danh sách thông báo.', 'Kết thúc']],
+        s4: [
+          ['C', 'Đóng', CE, 'Ô chọn hiển thị giá trị hiện tại.', 'User chạm ô chọn (điện thoại < 640 px; máy tính dùng danh sách thả xuống).', 'Chạm ô chọn → Mở'],
+          ['Op', 'Mở', C1, 'Bottom sheet trượt lên từ đáy, tiêu đề là tên trường. Trang nền bị khoá cuộn và nhớ vị trí. Chưa bật bàn phím.', 'Chọn một: chạm lựa chọn. Chọn nhiều: tích các lựa chọn rồi "Xong". Danh sách > 7 lựa chọn có ô tìm.', 'Chạm lựa chọn / Xong → Đã chọn; nền / ✕ / vuốt xuống → Huỷ; chạm ô tìm → Tìm kiếm'],
+          ['Se', 'Tìm kiếm', C3, 'Bàn phím bật; sheet tự đặt theo vùng nhìn thấy để không bị bàn phím che. Tìm không dấu.', 'User gõ để lọc rồi chạm lựa chọn.', 'Ẩn bàn phím → Mở; chạm lựa chọn → Đã chọn; ✕ → Huỷ'],
+          ['Ok', 'Đã chọn', C5, 'Giá trị được lưu vào trường; sheet đóng; trang trở về đúng vị trí cũ, ô vừa chọn đứng yên trên màn hình.', '—', 'Đóng'],
+          ['Ca', 'Huỷ', C4, 'Không thay đổi giá trị; sheet đóng; trang trở về đúng vị trí cũ.', '—', 'Đóng']],
+        s5: [
+          ['K', 'Kiểm tra quyền xuất', C1, 'Xác định mức xuất của user: NONE (không có quyền), MASKED (vai trò EXPORT – che thông tin cá nhân), FULL (vai trò EXPORT_PII – chỉ Hội sở, mặc định vẫn bật che).', 'Hệ thống kiểm tra; user có quyền mới thấy nút Xuất Excel.', 'NONE → Từ chối; MASKED / FULL → Chờ xử lý'],
+          ['T403', 'Từ chối (403)', CE, 'User không có quyền xuất. Bình thường không xảy ra vì nút đã ẩn; chặn cả khi gọi API trực tiếp.', '—', 'Kết thúc'],
+          ['Qu', 'Chờ xử lý', C1, 'Tạo job xuất theo đúng danh sách và bộ lọc đang áp dụng, trong phạm vi dữ liệu của user.', 'User chờ, có thể tiếp tục làm việc.', 'Worker nhận job → Đang tạo file'],
+          ['Ru', 'Đang tạo file', C3, 'Tạo file Excel: che thông tin cá nhân theo mức, không xuất cột ghi chú tự do ở mức có che, gắn watermark người xuất, ghi nhật ký EXPORT / EXPORT_PII (số dòng, mã hash file).', '—', 'Xong → Sẵn sàng; lỗi → Lỗi'],
+          ['Er', 'Lỗi', C4, 'Tạo file thất bại.', 'User nhận thông báo và có thể thử lại.', 'Kết thúc'],
+          ['Rd', 'Sẵn sàng tải', C5, 'File sẵn sàng với link tải có hạn 10 phút.', 'User tải file.', 'Tải trong 10 phút → Đã tải; quá 10 phút → Hết hạn'],
+          ['Dl', 'Đã tải', CE, 'User đã tải file; lần tải được ghi nhật ký.', '—', 'Kết thúc'],
+          ['Ex', 'Hết hạn', CE, 'Quá 10 phút chưa tải: file bị xoá.', 'User xuất lại nếu cần.', 'Kết thúc']]
+      };
+      const T = k => `<div class="stdesc" data-std="${k}">${DESC[k].map(([id, n, col, m, w, nx]) =>
+        `<div class="sd ${k === 's1' && id === cur ? 'cur' : ''}" data-str="${id}" style="--c:${col[1]}"><b class="nm">${esc(n)}${k === 's1' && id === cur ? '<small>● hồ sơ đang mở</small>' : ''}</b>${esc(m)}${w !== '—' ? `<p><span>Ai làm gì:</span> ${esc(w)}</p>` : ''}<p><span>Chuyển tiếp:</span> ${esc(nx)}</p></div>`).join('')}</div>`;
+      const leg = `<div class="stlegend"><span><i style="background:#eaf2fb;border-color:#7fa6cf"></i>Danh sách 1 / 2</span><span><i style="background:#fff6d6;border-color:#e0b84a"></i>Danh sách 3 / đang chờ</span><span><i style="background:#fde8e7;border-color:#e07a70"></i>Từ chối / huỷ / lỗi</span><span><i style="background:#e3f4e8;border-color:#5fa872"></i>Hoàn tất</span>${cur ? '<span><i style="background:#fff;border:2.6px solid var(--pri)"></i>Hồ sơ đang mở</span>' : ''}</div>`;
+      /* Một sơ đồ: mô tả ngắn + sơ đồ + mô tả từng trạng thái (thu gọn, chạm khối để mở và làm nổi thẻ) */
+      const blk = (k, t, desc) => `<div class="sdg" data-stk="${k}"><h4>${t}</h4><p class="mut">${desc}</p>${{ s1, s2, s3, s4, s5 }[k]}
+        <details class="sdd" ${k === 's1' && cur ? 'open' : ''}><summary>Mô tả ${DESC[k].length} trạng thái <span class="mut">· chạm một khối trên sơ đồ để xem nhanh</span></summary>${T(k)}</details></div>`;
+      return { blk, leg, c, cur };
+    }
+
+    document.addEventListener('click', e => {
+      const g = e.target.closest && e.target.closest('svg.flow.st g.s'); if (!g) return;
+      const d = g.closest('.sdg'), tr = d && d.querySelector(`.stdesc .sd[data-str="${g.dataset.st}"]`); if (!tr) return;
+      const dd = d.querySelector('details.sdd'); if (dd) dd.open = true;
+      d.querySelectorAll('.sd.hl').forEach(r => r.classList.remove('hl')); tr.classList.add('hl');
+      tr.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); setTimeout(() => tr.classList.remove('hl'), 2200);
+    });
+    document.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('[data-qtoc]'); if (!b) return;
+      const s = document.getElementById('qsec-' + b.dataset.qtoc); if (!s) return;
+      s.open = true; s.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
     function panelAbout() {
       return `<dl class="kv"><dt>Ứng dụng</dt><dd>${APP.name}</dd><dt>Phiên bản</dt><dd><b>${APP.version}</b></dd><dt>Build</dt><dd>${APP.build}</dd><dt>Tài liệu đi kèm</dt><dd>${APP.docs}</dd><dt>Dữ liệu</dt><dd>Giả lập, chỉ lưu trong bộ nhớ trang</dd></dl>
     <h3 style="font-size:14px;color:var(--pri2)">Lịch sử phiên bản</h3>
@@ -6988,7 +7293,7 @@
       const former = !inScope(ME, c);
       const rows = [['CIF', c.cif], ['Loại', c.type === 'CN' ? 'Cá nhân' : 'Doanh nghiệp'], ['ĐVKD', isHO(ME) ? c.unit + ' – ' + UNITS[c.unit].name : UNITS[c.unit].name],
       ['Nhóm nợ / QH', `${c.debtGroup} / ${c.dpd} ngày`], ['Tổng dư nợ', former ? 'ẩn' : fmt(c.debt)], ['Chuyên viên', c.officer || '—'],
-      ['Trạng thái', former ? 'Đã chuyển đi' : STATUS_LABEL[c.status]], ['Nhóm KH', CAT_LABEL[CAT(c)]], ...(isN1(c) ? [['Đề xuất', (c.data.n1.de_xuat || []).join('; ') || '—']] : [['Tiến độ DCS', c.dcs.step], ['Thu hồi toàn bộ gốc', c.data.thu_hoi_goc || '—']]),
+      ['Trạng thái', former ? 'Đã chuyển đi' : stLabel(c)], ['Nhóm KH', CAT_LABEL[CAT(c)]], ...(isN1(c) ? [['Đề xuất', (c.data.n1.de_xuat || []).join('; ') || '—']] : [['Tiến độ DCS', c.dcs.step], ['Thu hồi toàn bộ gốc', c.data.thu_hoi_goc || '—']]),
       ['Số TSBĐ', c.data.tsbd.length], ['Version đã duyệt', c.versions.length]];
       return `<div class="nm" style="font-weight:600;color:var(--pri)">${esc(c.name)}</div>
     ${c.sourceDiff && c.sourceDiff.length && !former ? `<div class="note" style="margin:6px 0">Nguồn đổi: ${c.sourceDiff.map(d => SRC_FIELDS.find(f => f.k === d.k).l).join(', ')}</div>` : ''}
@@ -7264,7 +7569,7 @@
       const rows = listRows();
       exportDialog(LISTS[VIEW.tab] || 'Danh sách khách hàng', rows.length, masked => {
         const head = ['STT', 'Mã ĐVKD', 'Số CIF', 'Tên KH', 'Chuyên viên phụ trách', 'Tổng dư nợ tín dụng', 'Nhóm nợ', 'Số ngày QH', 'Loại khách hàng', 'Trạng thái', 'Ngày đánh giá gần nhất'];
-        const lines = [head, ...rows.map((c, i) => [i + 1, c.unit, masked ? maskCif(c.cif) : c.cif, masked ? maskName(c.name, c.type) : c.name, c.officer, c.debt, c.debtGroup, c.dpd, c.type === 'CN' ? 'Cá nhân' : 'Doanh nghiệp', STATUS_LABEL[c.status], c.lastEval])];
+        const lines = [head, ...rows.map((c, i) => [i + 1, c.unit, masked ? maskCif(c.cif) : c.cif, masked ? maskName(c.name, c.type) : c.name, c.officer, c.debt, c.debtGroup, c.dpd, c.type === 'CN' ? 'Cá nhân' : 'Doanh nghiệp', stLabel(c), c.lastEval])];
         lines.push([], [`Người xuất: ${ME.id} – ${now()} – ${masked ? 'đã che thông tin cá nhân' : 'đầy đủ thông tin cá nhân'} – ${APP.name} v${APP.version} (build ${APP.build}) – dữ liệu giả lập`]);
         downloadCsv(lines, `THN_${VIEW.tab}_${ME.id}.csv`);
         log(`Xuất Excel ${rows.length} dòng · ${LISTS[VIEW.tab]} · ${masked ? 'che thông tin cá nhân' : 'đầy đủ thông tin cá nhân'}`); toast(`Đã xuất ${rows.length} dòng${masked ? ', thông tin cá nhân đã che' : ''}.`);
@@ -7385,6 +7690,7 @@
         VIEW.page = 'list'; VIEW.tab = t.dataset.seg; VIEW.filters = f; VIEW.sel.clear(); render(); window.scrollTo(0, 0); return;
       }
       if (t.dataset.clrf !== undefined) { delete VIEW.filters.officer; delete VIEW.filters.unit; render(); return; }
+      if (t.dataset.clrall !== undefined) { ['officer', 'unit', 'dg', 'cif', 'name', 'type', 'st'].forEach(k => delete VIEW.filters[k]); VIEW.sel.clear(); render(); return; }
       if (t.dataset.tab) { VIEW.page = 'list'; VIEW.tab = t.dataset.tab; VIEW.sel.clear(); render(); window.scrollTo(0, 0); return; }
       if (t.dataset.open) { VIEW.dt = 'chung'; VIEW.errIx = 0; if (t.closest('#dock') && window.matchMedia('(max-width:899px)').matches) DOCK.open = false; VIEW.page = 'detail'; VIEW.cif = t.dataset.open; VIEW.showErr = false; VIEW.onlyTodo = false; render(); window.scrollTo(0, 0); return; }
       if (t.dataset.viewver) { const [cif, no] = t.dataset.viewver.split(':'); viewVersion(cif, no); return; }
@@ -7475,18 +7781,35 @@
     let DIRTY = false;
     function isDirty() { return DIRTY || DB.log.length > 1; }
     document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.path) DIRTY = true; }, true);
-    window.addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+    let ALLOW_UNLOAD = false;
+    window.addEventListener('beforeunload', e => { if (!ALLOW_UNLOAD && isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+    /* Phím tải lại khi có thay đổi: hộp thoại của ứng dụng nêu rõ hậu quả (hộp thoại beforeunload của trình duyệt không cho đổi nội dung).
+       Nút tải lại / đóng tab vẫn dùng hộp thoại chuẩn của trình duyệt; Safari iOS không hỗ trợ beforeunload */
+    document.addEventListener('keydown', e => {
+      const k = (e.key || '').toLowerCase();
+      if (!(e.key === 'F5' || ((e.ctrlKey || e.metaKey) && k === 'r')) || !isDirty()) return;
+      e.preventDefault();
+      if (document.querySelector('#modalRoot .modal[data-reload]')) return;
+      modal(`<h2>Tải lại trang?</h2><p style="margin:0">Dữ liệu mô phỏng chỉ lưu trong trình duyệt. Tải lại sẽ <b>mất toàn bộ thao tác</b> đã làm (hồ sơ, phê duyệt, thiết lập…) và trang trở về dữ liệu mẫu ban đầu.</p>`,
+        () => { ALLOW_UNLOAD = true; location.reload(); }, 'Tải lại');
+      const m = document.querySelector('#modalRoot .modal'); if (m) { m.dataset.reload = '1'; const c = m.querySelector('[data-m=cancel]'); c.textContent = 'Ở lại'; setTimeout(() => c.focus(), 0); }
+    }, true);
 
     function busy(msg, fn) {
       const b = document.getElementById('boot'); if (!b) return fn();
       document.getElementById('bootMsg').textContent = msg;
-      b.classList.add('quick'); b.classList.remove('out');
-      setTimeout(() => { try { fn(); } finally { b.classList.add('out'); } }, 350);
+      b.hidden = false; b.classList.add('quick'); b.classList.remove('out');
+      setTimeout(() => { try { fn(); } finally { hideBootEl(b); } }, 350);
+    }
+    /* Mờ dần rồi ẩn hẳn (hidden): trình đọc màn hình không còn đọc "Đang tải…" sau khi trang đã sẵn sàng */
+    function hideBootEl(b) {
+      b.classList.add('out');
+      clearTimeout(b._t); b._t = setTimeout(() => { if (b.classList.contains('out')) b.hidden = true; }, 300);
     }
     (function hideBoot() {
       const b = document.getElementById('boot'); if (!b) return;
       /* rAF không chạy ở tab nền nên có setTimeout dự phòng, tránh màn hình chờ bị kẹt */
-      const done = () => b.classList.add('out');
+      const done = () => hideBootEl(b);
       requestAnimationFrame(() => requestAnimationFrame(done)); setTimeout(done, 400);
     })();
   </script>
