@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.10.0</title>
+  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.11.0</title>
   <link rel="icon" type="image/png" href="images/logo/logo1.png">
-  <meta name="version" content="1.10.0">
+  <meta name="version" content="1.11.0">
   <meta name="build" content="2026-12-03">
   <style>
     :root {
@@ -1682,127 +1682,6 @@
       }
     }
 
-    /* ===== Bottom sheet cho combobox trên điện thoại (≤639px) ===== */
-    #cbSheet {
-      position: fixed;
-      inset: 0;
-      z-index: 300
-    }
-
-    #cbSheet[hidden] {
-      display: none
-    }
-
-    .cbs-bg {
-      position: absolute;
-      inset: 0;
-      background: rgba(10, 20, 40, .45)
-    }
-
-    .cbs-pn {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      display: flex;
-      flex-direction: column;
-      max-height: 74vh;
-      background: #fff;
-      border-radius: 18px 18px 0 0;
-      box-shadow: 0 -8px 30px rgba(10, 20, 40, .25);
-      padding-bottom: env(safe-area-inset-bottom);
-      animation: cbsUp .2s ease-out
-    }
-
-    #cbSheet.noanim .cbs-pn {
-      animation: none
-    }
-
-    @keyframes cbsUp {
-      from {
-        transform: translateY(100%)
-      }
-    }
-
-    .cbs-grab {
-      width: 40px;
-      height: 4px;
-      border-radius: 2px;
-      background: #cbd5e1;
-      margin: 8px auto 0;
-      flex: 0 0 auto
-    }
-
-    .cbs-hd {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 8px 6px 16px;
-      flex: 0 0 auto;
-      touch-action: none
-    }
-
-    .cbs-hd b {
-      flex: 1;
-      min-width: 0;
-      font-size: 15px;
-      color: var(--pri);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap
-    }
-
-    .cbs-hd button {
-      border: 0;
-      background: none;
-      color: var(--pri2);
-      font-size: 15px;
-      font-weight: 600;
-      min-height: 40px;
-      padding: 0 10px;
-      border-radius: 8px
-    }
-
-    .cbs-hd button.cbs-clear {
-      color: var(--err);
-      font-weight: 500
-    }
-
-    .cbs-q {
-      flex: 0 0 auto;
-      margin: 0 12px 8px;
-      padding: 10px 16px;
-      font-size: 16px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: #f6f9fc;
-      min-height: 44px
-    }
-
-    .cbs-pn .cb-list {
-      position: static;
-      width: auto !important;
-      max-height: none !important;
-      flex: 1 1 auto;
-      min-height: 0;
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
-      padding: 0 8px 10px;
-      -webkit-overflow-scrolling: touch
-    }
-
-    .cbs-pn .cb-list li {
-      font-size: 15px;
-      min-height: 46px;
-      padding: 10px 12px
-    }
-
-    html.cbs-open,
-    html.cbs-open body {
-      overflow: hidden
-    }
-
     @media (pointer:coarse) {
       .cb-list li {
         min-height: 44px;
@@ -2499,32 +2378,9 @@
       margin-left: 12px
     }
 
-    /* Quy tắc căn giá trị: pill một hàng căn phải; pill xếp chồng (nhãn trên, giá trị dưới) căn trái */
     label.f.stk>input,
-    label.f.stk>select,
-    label.f.stk .cb:not(.multi) .cb-in,
-    label.f.stk .dwrap>input[data-date] {
+    label.f.stk .cb:not(.multi) .cb-in {
       text-align: left
-    }
-
-    @container (max-width:399px) {
-
-      label.f.lng>input,
-      label.f.lng>select,
-      label.f.lng .cb:not(.multi) .cb-in,
-      label.f.lng .dwrap>input[data-date] {
-        text-align: left
-      }
-    }
-
-    @container (max-width:259px) {
-
-      label.f>input,
-      label.f>select,
-      label.f .cb:not(.multi) .cb-in,
-      label.f.f .dwrap>input[data-date] {
-        text-align: left
-      }
     }
 
     label.f.stk:has(.chip) .cb-tg {
@@ -2539,7 +2395,6 @@
     }
 
     label.f>.dwrap {
-      position: relative;
       display: flex;
       align-items: center;
       gap: 2px;
@@ -2580,36 +2435,27 @@
       background: var(--chip)
     }
 
-    /* Ô ngày/tháng gốc phủ lên đúng nút lịch (trong suốt): người dùng chạm thẳng vào input gốc nên
-       iOS (Safari/Chrome) mở được bộ chọn; showPicker() từ nút bị iOS chặn khi input 1px, ẩn. */
     .dp-native {
       position: absolute;
-      right: 0;
-      top: 0;
-      width: 28px !important;
-      height: 100% !important;
+      right: 14px;
+      bottom: 2px;
+      width: 1px !important;
+      height: 1px;
       min-height: 0 !important;
       opacity: 0;
+      pointer-events: none;
       padding: 0 !important;
-      border: 0 !important;
-      margin: 0;
-      font-size: 16px;
-      z-index: 2;
-      cursor: pointer
-    }
-
-    .dp-native::-webkit-calendar-picker-indicator {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      cursor: pointer
+      border: 0 !important
     }
 
     label.f.stk>.dwrap,
     label.f.lng>.dwrap {
       grid-column: 1 / -1;
       margin-left: 12px
+    }
+
+    label.f.stk .dwrap>input[data-date] {
+      text-align: left
     }
 
     label.f input[data-num] {
@@ -2934,6 +2780,489 @@
 
       .errnav .lb {
         display: none
+      }
+    }
+
+    /* ===== v1.11.0: trang chủ, chuông, thanh bên, nút lọc nhanh, vuốt ===== */
+    header .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px
+    }
+
+    .si.home {
+      font-weight: 600;
+      margin-bottom: 4px
+    }
+
+    .sg {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .sg .nav-ico {
+      opacity: .9
+    }
+
+    .si.sub {
+      padding-left: 18px
+    }
+
+    .scope .more>summary {
+      width: 100%
+    }
+
+    .pref-pop {
+      min-width: 300px;
+      max-width: min(360px, calc(100vw - 16px));
+      padding: 8px 12px;
+      overflow: auto
+    }
+
+    .pref-pop .opt {
+      margin: 8px 0;
+      align-items: flex-start
+    }
+
+    .pref-h {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mut);
+      margin: 12px 0 2px
+    }
+
+    .bell-btn {
+      position: relative;
+      color: var(--pri)
+    }
+
+    .bell-btn .bdg {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--err);
+      color: #fff;
+      font-style: normal;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 9px;
+      min-width: 18px;
+      height: 18px;
+      line-height: 18px;
+      padding: 0 4px;
+      text-align: center
+    }
+
+    .bell-pop {
+      width: min(380px, calc(100vw - 16px));
+      padding: 4px;
+      overflow: auto;
+      color: var(--txt)
+    }
+
+    .bp-h b {
+      white-space: nowrap;
+      flex: 1
+    }
+
+    .bp-h .btn {
+      width: auto;
+      flex: 0 0 auto
+    }
+
+    .bp-h {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .np {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: none;
+      padding: 9px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      color: var(--txt)
+    }
+
+    .np:hover {
+      background: var(--chip)
+    }
+
+    .np.un {
+      background: #f2f7fd
+    }
+
+    .np.un .nt {
+      font-weight: 600
+    }
+
+    .np .nt small {
+      display: block;
+      font-weight: 400;
+      color: var(--mut);
+      font-size: 11px;
+      margin-top: 2px
+    }
+
+    .ni {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--pri2)
+    }
+
+    .ni.ok {
+      background: var(--ok)
+    }
+
+    .ni.err {
+      background: var(--err)
+    }
+
+    .ni.warn {
+      background: var(--warn)
+    }
+
+    .qfbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin: 10px 0 0
+    }
+
+    .chips {
+      display: inline-flex;
+      gap: 4px;
+      background: #f3f6fa;
+      border-radius: 20px;
+      padding: 3px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none
+    }
+
+    .chipf {
+      border: 0;
+      background: none;
+      border-radius: 16px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 12.5px;
+      color: var(--mut);
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 32px
+    }
+
+    .chipf b {
+      font-weight: 600;
+      color: inherit;
+      opacity: .8
+    }
+
+    .chipf.on {
+      background: #fff;
+      color: var(--pri);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(15, 30, 50, .15)
+    }
+
+    .dash .gsearch {
+      max-width: 640px
+    }
+
+    .sres {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      max-width: 640px
+    }
+
+    .sres li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .sr-a,
+    .tk {
+      border: 0;
+      background: none;
+      padding: 0;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      color: var(--txt)
+    }
+
+    .sr-a {
+      flex: 1;
+      min-width: 0
+    }
+
+    .sr-a b,
+    .tk b {
+      color: var(--pri)
+    }
+
+    .sr-l {
+      font-size: 12px;
+      color: var(--mut)
+    }
+
+    .kcards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .kc {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font: inherit;
+      color: var(--txt);
+      border-left: 4px solid var(--pri2)
+    }
+
+    .kc:hover {
+      box-shadow: 0 3px 10px rgba(15, 30, 50, .1)
+    }
+
+    .kc b {
+      font-size: 24px;
+      color: var(--pri)
+    }
+
+    .kc span {
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .kc small {
+      font-size: 11px;
+      color: var(--mut)
+    }
+
+    .kc.err {
+      border-left-color: var(--err)
+    }
+
+    .kc.err b {
+      color: var(--err)
+    }
+
+    .kc.warn {
+      border-left-color: var(--warn)
+    }
+
+    .kc.ok {
+      border-left-color: var(--ok)
+    }
+
+    .kc.ok b {
+      color: var(--ok)
+    }
+
+    .dash-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px
+    }
+
+    @container main (min-width:1100px) {
+      .dash-2 {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr)
+      }
+    }
+
+    .dash-2 .card {
+      margin-bottom: 0
+    }
+
+    .tasks {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .tasks li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .tasks .dot {
+      flex: 0 0 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      background: var(--mut)
+    }
+
+    .dot.err {
+      background: var(--err)
+    }
+
+    .dot.warn {
+      background: var(--warn)
+    }
+
+    .dot.pri {
+      background: var(--pri2)
+    }
+
+    .tk {
+      flex: 1;
+      min-width: 0
+    }
+
+    .tk .tl {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 2px
+    }
+
+    .tl.err {
+      color: var(--err)
+    }
+
+    .tl.warn {
+      color: var(--warn)
+    }
+
+    .tl.pri {
+      color: var(--pri2)
+    }
+
+    .tl.mut {
+      color: var(--mut)
+    }
+
+    .tk small {
+      display: block;
+      color: var(--mut);
+      font-size: 12px
+    }
+
+    table.prog td.err {
+      color: var(--err);
+      font-weight: 600
+    }
+
+    .bar-p {
+      display: inline-block;
+      width: 70px;
+      height: 6px;
+      background: #e6ecf3;
+      border-radius: 3px;
+      vertical-align: middle;
+      overflow: hidden
+    }
+
+    .bar-p i {
+      display: block;
+      height: 100%;
+      background: var(--ok)
+    }
+
+    #swHint {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      background: rgba(31, 78, 121, .88);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      pointer-events: none;
+      opacity: .6;
+      transition: opacity .1s
+    }
+
+    #swHint.l {
+      left: 10px
+    }
+
+    #swHint.r {
+      right: 10px
+    }
+
+    #swHint.go {
+      opacity: 1;
+      background: var(--pri)
+    }
+
+    @media (max-width:899px) {
+      #side .sg {
+        display: none
+      }
+
+      .si.home {
+        margin-bottom: 0
+      }
+
+      .si.sub {
+        padding-left: 12px
+      }
+    }
+
+    @media (max-width:639px) {
+      header .logo {
+        width: 38px;
+        height: 38px
+      }
+
+      .dash-hd .more .lb {
+        display: none
+      }
+
+      header .who {
+        display: none
+      }
+
+      header .usr .usercb {
+        flex: 1 1 140px;
+        min-width: 0
+      }
+
+      .kcards {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .kc b {
+        font-size: 20px
       }
     }
 
@@ -3465,12 +3794,12 @@
 
 <body>
   <header>
-    <h1><button type="button" class="logo-btn" data-tab="normal" title="Về trang chủ" aria-label="Về trang chủ"><img src="images/logo/logo1.png" alt="Logo THN" class="logo"></button><span>THN Phase 1 · Mô phỏng module M3</span> <button class="ver" data-panel="about"
-        title="Xem lịch sử phiên bản">v1.10.0</button></h1>
+    <h1><button type="button" class="logo-btn" data-nav="home" title="Về Trang chủ" aria-label="Về Trang chủ"><img src="images/logo/logo1.png" alt="Logo THN" class="logo"></button><span>THN Phase 1 · Mô phỏng module M3</span> <button class="ver" data-panel="about"
+        title="Xem lịch sử phiên bản">v1.11.0</button></h1>
     <span class="sp"></span>
     <div class="usr"><span class="who">Đăng nhập với vai trò:</span>
       <select id="userSel" class="sr" aria-hidden="true" tabindex="-1"></select><span id="userCb" class="usercb"></span>
-      <button class="btn s hd-dock" id="hdDock" data-dock-toggle aria-label="Bảng phụ"></button><button class="btn s"
+      <span id="bellBox"></span><button class="btn s hd-dock" id="hdDock" data-dock-toggle aria-label="Bảng phụ"></button><button class="btn s"
         id="resetBtn" title="Đưa dữ liệu về trạng thái ban đầu">Đặt lại</button>
     </div>
   </header>
@@ -3487,8 +3816,9 @@
   <script>
     'use strict';
     /* Phiên bản file mô phỏng – tăng khi phát hành bản mới, cập nhật cả <title>, <meta name="version"> và CHANGELOG */
-    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.10.0', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.13 · SAD v0.21 · UI-NHOM1' };
+    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.11.0', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
     const CHANGELOG = [
+      { v: '1.11.0', d: '03/12/2026', items: ['Trang chủ (dashboard) mặc định sau đăng nhập: tìm KH trên mọi danh sách, số liệu tổng hợp, việc cần xử lý của cá nhân theo thứ tự ưu tiên, tiến độ theo nhân viên (Checker1, Checker2) hoặc theo ĐVKD (Hội sở)', 'Chuông thông báo trong ứng dụng: hồ sơ được phê duyệt, bị từ chối (kèm lý do, bấm để mở hồ sơ), được phân giao, hồ sơ chờ phê duyệt', 'Mỗi KH chỉ nằm ở một danh sách: 1, 2 chỉ còn hồ sơ chờ tiếp nhận / đang cập nhật; gửi duyệt chuyển sang 3, từ chối sang 4, phê duyệt sang 5', 'Bỏ 1.1 KHCN, 1.2 KHDN ở thanh bên; thay bằng nút lọc nhanh Tất cả / KHCN / KHDN và Chờ tiếp nhận / Đang cập nhật đầu danh sách', 'Thanh bên: mục Trang chủ hình ngôi nhà; nhóm lớn có icon, mục con chỉ chữ; tuỳ chỉnh hiển thị theo người dùng: bật / tắt icon mục con, icon trường, icon nhóm trường', 'Phân quyền xuất Excel: quyền EXPORT (thông tin cá nhân được che) và EXPORT_PII (xuất đầy đủ); không có quyền thì không có nút; mọi lần xuất ghi nhật ký', 'Vuốt từ mép màn hình để chuyển màn hình trong hồ sơ, chiều vuốt cấu hình được; vuốt trong nội dung giữ hành vi của nội dung; nút Back của trình duyệt / điện thoại quay lại màn hình trước', 'Logo ứng dụng lớn hơn, bấm về Trang chủ'] },
       { v: '1.10.0', d: '03/12/2026', items: ['Người dùng chi nhánh không còn thấy mã ĐVKD: ẩn bộ lọc Khu vực, Mã ĐVKD, cột ĐVKD trong danh sách, ĐVKD trên thẻ, trường SOL trong hồ sơ; nơi cần biết đơn vị (KH đã chuyển đi, lịch sử version) hiện tên đơn vị thay cho mã. Hội sở giữ nguyên', 'Vẽ lại sơ đồ quy trình cập nhật thông tin chi nhánh: các khối nằm trên lưới, đường nối không cắt qua khối, nhãn Có / Không / Từ chối / Đồng ý không đè lên đường; thêm bước "Tiếp tục chỉnh sửa" như sơ đồ gốc'] },
       { v: '1.9.0', d: '03/12/2026', items: ['Giao diện theo segment của người dùng: chỉ xử lý KHCN thì ẩn mọi chức năng KHDN (danh sách 1.2 KHDN, bộ lọc và cột Loại KH, nhãn KHCN / KHDN trên thẻ) và ngược lại; người dùng xử lý cả hai (segment ALL, Hội sở) giữ đầy đủ', 'Hộp thoại phân giao chỉ liệt kê người nhận xử lý được loại KH của các hồ sơ đã chọn (hệ thống vẫn kiểm tra lại từng hồ sơ)', 'Mở đường dẫn danh sách không thuộc segment → tự về danh sách KH nợ thông thường'] },
       { v: '1.8.0', d: '03/12/2026', items: ['Điều hướng nhanh tới trường lỗi: thanh lỗi dính đáy form hiện số trường cần xử lý, tên trường đang trỏ tới và nút ‹ › đi lần lượt qua từng lỗi, tự chuyển màn hình, cuộn tới, nháy đỏ và đặt con trỏ vào ô', 'Gửi duyệt khi còn thiếu: tự đưa tới trường lỗi đầu tiên', 'Bấm tab có số lỗi đỏ → tới lỗi đầu tiên của màn hình đó', 'Khung "Còn N trường cần xử lý" mở được danh sách lỗi nhóm theo màn hình, bấm từng dòng để tới trường'] },
@@ -3526,6 +3856,9 @@
       { id: 'ho.maker', name: 'Trần Hải (HO Maker)', role: 'HO_MAKER', unit: 'HO', level: 'ALL', segment: 'ALL' },
       { id: 'ho.checker', name: 'Lý Mai (HO Checker)', role: 'HO_CHECKER', unit: 'HO', level: 'ALL', segment: 'ALL' }
     ];
+    /* Quyền xuất: EXPORT – xuất có che thông tin cá nhân; EXPORT_PII – xuất đầy đủ (mặc định chỉ Hội sở) */
+    const PERMS = { 'nghia.dt02': ['EXPORT'], 'khoa.vd': ['EXPORT'], 'hung.cm': ['EXPORT'], 'thao.nt': ['EXPORT'], 'minh.nv': ['EXPORT'], 'quan.ph': ['EXPORT'], 'tuan.pq': ['EXPORT'], 'ho.maker': ['EXPORT'], 'ho.checker': ['EXPORT', 'EXPORT_PII'] };
+    USERS.forEach(u => { u.perms = PERMS[u.id] || []; });
     const ROLE_LABEL = { MAKER: 'Maker', CHECKER1: 'Checker1', CHECKER2: 'Checker2', HO_MAKER: 'HO Maker', HO_CHECKER: 'HO Checker' };
     const STATUS_LABEL = { NEW: 'Chờ tiếp nhận', DRAFT: 'Đang cập nhật', PENDING: 'Chờ duyệt', APPROVED: 'Đã phê duyệt', RETURNED: 'Từ chối phê duyệt', CANCELLED: 'Huỷ', ARCHIVED: 'Lưu trữ' };
 
@@ -3607,6 +3940,12 @@
       return {
         customers: C,
         settings: { fourEyesLastEditor: true, historyVisibleDefault: true, iconSet: 'v5' },
+        prefs: {},
+        notif: [
+          { id: 1, to: 'nghia.dt02', at: '28/11/2026 16:21', type: 'approved', cif: '121369330', text: 'Hồ sơ 121369330 – NGUYEN VAN B đã được phê duyệt (version 1) bởi minh.nv', read: false },
+          { id: 2, to: 'hung.cm', at: now(), type: 'pending', cif: '121376604', text: 'Hồ sơ 121376604 – NGUYEN VAN A chờ phê duyệt (nghia.dt02 gửi)', read: false },
+          { id: 3, to: 'minh.nv', at: now(), type: 'pending', cif: '121376604', text: 'Hồ sơ 121376604 – NGUYEN VAN A chờ phê duyệt (nghia.dt02 gửi)', read: false }
+        ],
         batches: [{ id: 'L-2026-11', asOf: '31/10/2026', status: 'APPLIED', maker: 'ho.maker', checker: 'ho.checker', stats: 'Lô khởi tạo: 8 KH' }],
         log: [{ at: now(), user: 'system', act: 'Khởi tạo dữ liệu mô phỏng', cif: '' }]
       };
@@ -3714,7 +4053,7 @@
 
     let DB;   // khởi tạo cuối script, sau khi khai báo bộ màn hình nhóm 1 (N1)
     let ME = USERS[0];
-    let VIEW = { page: 'list', tab: 'normal', cif: null, filters: {}, sel: new Set(), staging: null, readonlyFormer: false };
+    let VIEW = { page: 'home', tab: 'normal', cif: null, filters: {}, sel: new Set(), staging: null, readonlyFormer: false };
 
     /* =========================================================
        Phân quyền dữ liệu ba chiều + quyền chức năng
@@ -3741,7 +4080,8 @@
       claim: (u, c) => ['CHECKER1', 'CHECKER2'].includes(u.role) && inScope(u, c) && c.status === 'PENDING' && !c.claimedBy,
       review: (u, c) => ['CHECKER1', 'CHECKER2'].includes(u.role) && inScope(u, c) && c.status === 'PENDING' && c.claimedBy === u.id,
       assign: (u, c) => ['CHECKER1', 'CHECKER2'].includes(u.role) && inScope(u, c) && !c.archived,
-      export: u => true,
+      export: u => u.perms.includes('EXPORT'),
+      exportPii: u => u.perms.includes('EXPORT_PII'),
       importData: u => ['HO_MAKER', 'HO_CHECKER'].includes(u.role)
     };
     function approveBlock(u, c) {
@@ -3862,23 +4202,31 @@
       c.lastEditor = ME.id; log('Lưu thông tin chỉnh sửa', c.cif);
       if (!silent) toast('Đã lưu nháp.');
     }
+
+    /* ===== Thông báo trong ứng dụng (Phase 1). Kênh Teams 1:1 là phase sau ===== */
+    function notify(to, type, c, text) {
+      [...new Set(to)].filter(id => id && id !== ME.id).forEach(id => DB.notif.unshift({ id: (DB.notif[0]?.id || 0) + 1, to: id, at: now(), type, cif: c.cif, text, read: false }));
+    }
+    const checkersOf = c => USERS.filter(u => ['CHECKER1', 'CHECKER2'].includes(u.role) && inScope(u, c)).map(u => u.id);
+    const myNotif = () => DB.notif.filter(n => n.to === ME.id);
     function doSubmit(c) {
       const { errs } = validate(c);
       if (errs.length) {
         VIEW.showErr = true; jumpErr(0); toast(`Còn ${errs.length} trường cần xử lý, chưa chuyển duyệt được.`, true); return false;
       }
       c.status = 'PENDING'; c.submittedBy = ME.id; c.returnReason = ''; c.sourceChanged = false;
-      log('Chuyển duyệt', c.cif); return true;
+      log('Chuyển duyệt', c.cif); notify(checkersOf(c), 'pending', c, `Hồ sơ ${c.cif} – ${c.name} chờ phê duyệt (${ME.id} gửi)`); return true;
     }
     function doApprove(c) {
       const blk = approveBlock(ME, c); if (blk) { toast(blk, true); return false; }
       c.status = 'APPROVED'; c.claimedBy = '';
       c.versions.push({ no: c.versions.length + 1, data: clone(c.data), owner: c.unit, by: c.submittedBy, approvedBy: ME.id, at: now(), batch: c.batch });
       c.lastEval = new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }); c.sourceDiff = []; c.sourceChanged = false;
-      log('Phê duyệt (tạo version ' + c.versions.length + ')', c.cif); return true;
+      log('Phê duyệt (tạo version ' + c.versions.length + ')', c.cif); notify([c.submittedBy, c.officer], 'approved', c, `Hồ sơ ${c.cif} – ${c.name} đã được phê duyệt (version ${c.versions.length}) bởi ${ME.id}`); return true;
     }
     function doReturn(c, reason) {
       c.status = 'RETURNED'; c.returnReason = reason; c.claimedBy = ''; log('Từ chối phê duyệt: ' + reason, c.cif);
+      notify([c.submittedBy, c.officer], 'rejected', c, `Hồ sơ ${c.cif} – ${c.name} bị từ chối phê duyệt. Lý do: ${reason}`);
     }
     function doAccept(c) { c.status = 'DRAFT'; log(`Tiếp nhận hồ sơ, giữ người xử lý ${c.officer}`, c.cif); }
     function doClaim(c, silent) {
@@ -3896,7 +4244,7 @@
       if (ME.role === 'CHECKER1' && !(u.id === ME.id || u.manager === ME.id)) return 'Checker1 chỉ giao cho nhân viên mình quản lý';
       const from = c.officer || '(chưa có)'; c.officer = to; c.reassign = false;
       if (['CANCELLED', 'NEW'].includes(c.status)) c.status = 'DRAFT';
-      log(`Phân giao: ${from} → ${to}`, c.cif); return '';
+      log(`Phân giao: ${from} → ${to}`, c.cif); notify([to], 'assigned', c, `Bạn được phân giao hồ sơ ${c.cif} – ${c.name}`); return '';
     }
 
     /* =========================================================
@@ -4314,18 +4662,21 @@
       return k;
     }
     /* Xuất hồ sơ nhóm 1 ra Excel (CSV UTF-8): từng màn hình, từng trường */
+    const N1_PII = ['ho_ten', 'nam_sinh', 'cif', 'sdt', 'email', 'dc_thuong_tru', 'dc_tam_tru', 'ten', 'mst'];
     function exportN1(c) {
-      const n = c.data.n1, lines = [['Màn hình', 'Nhóm thông tin', 'Trường', 'Giá trị']];
-      n1Walk(c, (sc, s, f, o, p) => {
-        const v = f.t === 'computed' ? f.calc(n, o) : o[f.k];
-        const idx = p.match(/^n1\.\w+\.(\d+)\./); const grp = s.repeat ? s.item(+idx[1], o) : s.title;
-        lines.push([sc.title, grp, f.l, Array.isArray(v) ? v.join('; ') : v == null ? '' : f.pct ? fmtNum(v, 2) + '%' : f.t === 'date' ? isoToVn(v) : v]);
+      const n = c.data.n1;
+      exportDialog(`Hồ sơ ${c.cif} – 5 màn hình`, 0, masked => {
+        const lines = [['Màn hình', 'Nhóm thông tin', 'Trường', 'Giá trị']];
+        n1Walk(c, (sc, s, f, o, p) => {
+          let v = f.t === 'computed' ? f.calc(n, o) : o[f.k];
+          if (masked && N1_PII.includes(f.k) && !(f.k === 'ho_ten' && c.type === 'DN')) v = f.k === 'cif' ? maskCif(v) : f.k === 'ho_ten' || f.k === 'ten' ? maskName(v, 'CN') : maskText(v);
+          const idx = p.match(/^n1\.\w+\.(\d+)\./); const grp = s.repeat ? s.item(+idx[1], o) : s.title;
+          lines.push([sc.title, grp, f.l, Array.isArray(v) ? v.join('; ') : v == null ? '' : f.pct ? fmtNum(v, 2) + '%' : f.t === 'date' ? isoToVn(v) : v]);
+        });
+        lines.push([], [`KH ${masked ? maskCif(c.cif) : c.cif} – trạng thái ${STATUS_LABEL[c.status]} – người xuất ${ME.id} – ${now()} – ${masked ? 'đã che thông tin cá nhân' : 'đầy đủ thông tin cá nhân'} – ${APP.name} v${APP.version} – dữ liệu giả lập`]);
+        downloadCsv(lines, `THN_NHOM1_${masked ? maskCif(c.cif).replace(/\*/g, 'x') : c.cif}.csv`);
+        log(`Xuất file Excel hồ sơ nhóm 1 · ${masked ? 'che thông tin cá nhân' : 'đầy đủ thông tin cá nhân'}`, c.cif); toast(`Đã xuất hồ sơ ${c.cif}${masked ? ', thông tin cá nhân đã che' : ''}.`);
       });
-      lines.push([], [`KH ${c.cif} – ${c.name} – trạng thái ${STATUS_LABEL[c.status]} – người xuất ${ME.id} – ${now()} – ${APP.name} v${APP.version} – dữ liệu giả lập`]);
-      const csv = '﻿' + lines.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`).join(',')).join('\r\n');
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      a.download = `THN_NHOM1_${c.cif}.csv`; a.click(); URL.revokeObjectURL(a.href);
-      log('Xuất file Excel hồ sơ nhóm 1', c.cif); toast(`Đã xuất hồ sơ ${c.cif} (${lines.length - 3} trường).`);
     }
     function panelVersionN1(c, v) {
       const n = v.data.n1, dti = N1[1].secs[0].fields.find(f => f.k === 'dti').calc(n);
@@ -4394,50 +4745,83 @@
       const lv = { OWN: 'KH mình phụ trách', TEAM: 'KH của nhân viên mình quản lý (' + team(u).join(', ') + ')', UNIT: 'Toàn đơn vị' }[u.level];
       return `${UNITS[u.unit].name} · ${lv} · Segment ${u.segment}`;
     }
+    /* ===== Trang chủ: tìm kiếm, số liệu, việc cần xử lý, tiến độ theo cấp người dùng ===== */
+    const PCT = (a, b) => b ? Math.round(a / b * 100) : 0;
+    const listOf = c => c.status === 'PENDING' ? 'pending' : c.status === 'RETURNED' ? 'rejected' : c.status === 'APPROVED' ? 'approved' : c.archived ? '' : CAT(c);
+    function myTasks() {
+      const mine = DB.customers.filter(c => inScope(ME, c) && !c.archived), isCk = ['CHECKER1', 'CHECKER2'].includes(ME.role), isEd = ['MAKER', 'CHECKER1'].includes(ME.role);
+      const T = [];
+      mine.forEach(c => {
+        if (isEd && c.status === 'RETURNED' && (c.officer === ME.id || c.submittedBy === ME.id)) T.push([1, c, 'Bị từ chối – cần làm lại', 'err', c.returnReason]);
+        else if (isCk && c.status === 'PENDING' && c.claimedBy === ME.id) T.push([2, c, 'Đang kiểm tra – chờ bạn quyết định', 'warn', '']);
+        else if (isCk && c.status === 'PENDING' && !c.claimedBy && !approveBlock(ME, c)) T.push([3, c, 'Chờ phê duyệt – chưa ai tiếp nhận', 'warn', 'Gửi bởi ' + c.submittedBy]);
+        else if (isCk && WORK.includes(c.status) && isIntake(c)) T.push([4, c, c.officer ? 'Chờ tiếp nhận' : 'Chờ phân giao', 'pri', c.reassignReason || '']);
+        else if (isEd && WORK.includes(c.status) && c.officer === ME.id && c.status !== 'NEW') T.push([c.sourceDiff && c.sourceDiff.length ? 5 : 6, c, c.sourceDiff && c.sourceDiff.length ? 'Dữ liệu nguồn thay đổi – kiểm tra lại' : 'Cần cập nhật thông tin đánh giá', c.sourceDiff && c.sourceDiff.length ? 'warn' : 'mut', '']);
+      });
+      return T.sort((a, b) => a[0] - b[0]);
+    }
+    function progRows() {
+      const mine = DB.customers.filter(c => inScope(ME, c) && !c.archived);
+      const agg = arr => ({ total: arr.length, intake: arr.filter(c => WORK.includes(c.status) && isIntake(c)).length, work: arr.filter(c => WORK.includes(c.status) && !isIntake(c)).length, pending: arr.filter(c => c.status === 'PENDING').length, rejected: arr.filter(c => c.status === 'RETURNED').length, approved: arr.filter(c => c.status === 'APPROVED').length });
+      if (isHO(ME)) return { by: 'ĐVKD', rows: Object.entries(UNITS).map(([k, u]) => [isHO(ME) ? k + ' – ' + u.name : u.name, agg(mine.filter(c => c.unit === k))]).filter(r => r[1].total) };
+      if (ME.level === 'OWN') return { by: 'Nhóm KH', rows: [['KH nợ thông thường', agg(mine.filter(c => CAT(c) === 'normal'))], ['KH nợ quá hạn', agg(mine.filter(c => CAT(c) === 'overdue'))]] };
+      const offs = [...new Set(mine.map(c => c.officer || ''))].sort((a, b) => (a === '') - (b === '') || a.localeCompare(b));
+      return { by: 'Nhân viên', rows: offs.map(o => [o ? `${o} · ${(USERS.find(u => u.id === o) || {}).name || ''}` : 'Chưa phân giao', agg(mine.filter(c => (c.officer || '') === o))]) };
+    }
+    function searchResults(q) {
+      const nq = norm(q); if (nq.length < 2) return '';
+      const pool = DB.customers.filter(c => inScope(ME, c) || formerVisible(ME, c));
+      const hit = pool.filter(c => c.cif.includes(q.trim()) || norm(c.name).includes(nq)).slice(0, 8);
+      if (!hit.length) return `<p class="mut">Không tìm thấy KH khớp "${esc(q)}" trong phạm vi của bạn.</p>`;
+      return `<ul class="sres">${hit.map(c => { const fm = !inScope(ME, c); const l = fm ? 'former' : listOf(c);
+        return `<li><button type="button" class="sr-a" data-open="${c.cif}"><b>${esc(c.name)}</b> <span class="mut">CIF ${c.cif}</span></button><span class="sr-l">${fm ? 'KH đã chuyển đi' : esc((LISTS[l] || 'Lưu trữ').replace('Danh sách ', ''))}</span>${fm ? '' : stCell(c, false)}</li>`; }).join('')}</ul>`;
+    }
     function renderHome() {
-      const k = counts();
-      return `<div class="card"><h2>Xin chào ${esc(ME.name)} – ${ROLE_LABEL[ME.role]}</h2>
-    <p class="mut">Phạm vi dữ liệu: ${esc(scopeText(ME))}</p>
-    <div class="kpi">
-      <div><b>${k.total}</b>KH M3 trong phạm vi</div>
-      <div><b>${k.pending}</b>Hồ sơ chờ duyệt</div>
-      <div><b>${k.returned}</b>Hồ sơ bị trả lại</div>
-      ${['CHECKER1', 'CHECKER2'].includes(ME.role) ? `<div><b>${k.reassign}</b>Cần phân giao lại</div>` : ''}
-      ${!isHO(ME) && ME.level !== 'OWN' ? `<div><b>${k.former}</b>KH đã chuyển đi (xem lại)</div>` : ''}
-      ${can.importData(ME) ? `<div><b>${DB.staging ? STATUS_LABEL[DB.staging.status] || DB.staging.status : '—'}</b>Lô import đang xử lý</div>` : ''}
-    </div></div>
-    <div class="card"><h2>Việc nên làm tiếp</h2>${nextHints()}</div>`;
+      const k = counts(), isCk = ['CHECKER1', 'CHECKER2'].includes(ME.role), isEd = ['MAKER', 'CHECKER1'].includes(ME.role);
+      const mine = DB.customers.filter(c => inScope(ME, c) && !c.archived), own = mine.filter(c => c.officer === ME.id);
+      const card = (n, l, tab, cls = '', sub = '') => `<button type="button" class="kc ${cls}" ${tab ? `data-tab="${tab}"` : ''}><b>${fmtNum(n)}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ''}</button>`;
+      const kp = [];
+      if (isEd) kp.push(card(own.filter(c => WORK.includes(c.status) && c.status !== 'NEW').length, 'Cần cập nhật', 'normal', '', 'hồ sơ của tôi'), card(own.filter(c => c.status === 'RETURNED').length, 'Bị từ chối – làm lại', 'rejected', 'err'), card(mine.filter(c => c.status === 'PENDING' && (c.submittedBy === ME.id || c.officer === ME.id)).length, 'Đã gửi, chờ duyệt', 'pending', 'warn'));
+      if (isCk) kp.push(card(k.intake, 'Chờ tiếp nhận / phân giao', 'intake', 'pri'), card(mine.filter(c => c.status === 'PENDING' && !c.claimedBy).length, 'Chờ phê duyệt – chưa ai nhận', 'pending', 'warn'), card(mine.filter(c => c.status === 'PENDING' && c.claimedBy === ME.id).length, 'Đang kiểm tra của tôi', 'pending'));
+      if (isHO(ME)) kp.push(card(mine.length, 'KH trong lô Hội sở giao', 'normal'), card(k.pending, 'Chờ phê duyệt toàn hàng', 'pending', 'warn'), card(k.rejected, 'Từ chối phê duyệt', 'rejected', 'err'));
+      const base = isEd && ME.level === 'OWN' ? own : mine, done = base.filter(c => c.status === 'APPROVED').length;
+      kp.push(card(PCT(done, base.length), '% đã phê duyệt', 'approved', 'ok', `${fmtNum(done)}/${fmtNum(base.length)} hồ sơ${ME.level === 'OWN' ? ' của tôi' : ''}`));
+      const T = myTasks();
+      const tasks = T.length ? `<ul class="tasks">${T.slice(0, 8).map(([p, c, l, cls, why]) => `<li><span class="dot ${cls}"></span><button type="button" class="tk" data-open="${c.cif}"><b>${esc(c.name)}</b> <span class="mut">CIF ${c.cif} · ${esc(CAT_LABEL[CAT(c)])}</span><span class="tl ${cls}">${esc(l)}</span>${why ? `<small>${esc(why)}</small>` : ''}</button></li>`).join('')}</ul>${T.length > 8 ? `<p class="mut">và ${T.length - 8} việc khác.</p>` : ''}`
+        : '<p class="okbox">Không có việc cần xử lý. Bạn đã hoàn thành các hồ sơ được giao.</p>';
+      const P = progRows();
+      const prog = `<div class="tablewrap"><table class="prog"><thead><tr><th>${P.by}</th><th class="n">Tổng</th><th class="n">Chờ tiếp nhận</th><th class="n">Đang cập nhật</th><th class="n">Chờ duyệt</th><th class="n">Từ chối</th><th class="n">Đã duyệt</th><th>Hoàn thành</th></tr></thead><tbody>
+        ${P.rows.map(([n, a]) => `<tr><td>${esc(n)}</td><td class="n">${a.total}</td><td class="n">${a.intake || '–'}</td><td class="n">${a.work || '–'}</td><td class="n">${a.pending || '–'}</td><td class="n ${a.rejected ? 'err' : ''}">${a.rejected || '–'}</td><td class="n">${a.approved || '–'}</td><td><span class="bar-p"><i style="width:${PCT(a.approved, a.total)}%"></i></span> ${PCT(a.approved, a.total)}%</td></tr>`).join('')}</tbody></table></div>`;
+      const lvl = isHO(ME) ? 'toàn hàng theo ĐVKD' : ME.level === 'OWN' ? 'hồ sơ của tôi' : ME.level === 'TEAM' ? 'nhóm nhân viên tôi quản lý' : 'toàn đơn vị';
+      return `<div class="dash">
+    <div class="card dash-hd"><div class="bar"><h2 style="margin:0;flex:1;min-width:200px">${svg('home', 22)} Xin chào ${esc(ME.name)}</h2>${prefPop()}</div>
+      <p class="mut" style="margin:4px 0 10px">${ROLE_LABEL[ME.role]} · ${esc(scopeText(ME))}</p>
+      <label class="f gsearch"><span>${fico('cif')}Tìm khách hàng</span><input id="gsearch" type="search" placeholder="Nhập CIF hoặc tên KH (không cần dấu)" value="${esc(VIEW.gq || '')}" autocomplete="off"></label>
+      <div id="gres">${searchResults(VIEW.gq || '')}</div></div>
+    <div class="kcards">${kp.join('')}</div>
+    <div class="dash-2"><div class="card"><h2>Việc cần xử lý của tôi <span class="tag">${T.length}</span></h2>${tasks}</div>
+      <div class="card"><h2>Tiến độ – ${lvl}</h2>${prog}</div></div></div>`;
     }
-    function nextHints() {
-      const r = ME.role, out = [];
-      if (r === 'MAKER') out.push('Mở <b>Danh sách khách hàng</b>, chọn hồ sơ Draft hoặc Trả lại, nhập đủ thông tin rồi <b>Chuyển duyệt</b>.');
-      if (r === 'CHECKER1') out.push('Tab <b>Chờ duyệt</b>: nhận và duyệt / trả lại. Bạn cũng được sửa hồ sơ – thử sửa rồi tự duyệt để thấy ràng buộc "người sửa cuối".');
-      if (r === 'CHECKER2') out.push('Tab <b>Chờ duyệt</b> và <b>Cần phân giao lại</b>: bạn thấy toàn đơn vị, duyệt / trả lại / phân giao nhưng không sửa hồ sơ.');
-      if (r === 'HO_MAKER') out.push('Vào <b>Import dữ liệu nguồn</b>, nạp lô tháng 12 (mô phỏng), xem thống kê rồi gửi duyệt.');
-      if (r === 'HO_CHECKER') out.push('Vào <b>Import dữ liệu nguồn</b> để duyệt lô do HO Maker gửi.');
-      out.push('Mở <b>Bảng phụ</b> (thanh bên phải hoặc nút trên menu) để xem <b>Kịch bản thử</b> từng bước, nhật ký, thiết lập, hoặc xem nhanh KH / version khác trong khi vẫn làm việc ở màn hình chính.');
-      return '<ul>' + out.map(x => `<li>${x}</li>`).join('') + '</ul>';
-    }
-
     /* Danh sách theo yêu cầu 02/12/2026: thanh bên trái, vào thẳng danh sách sau đăng nhập */
     const CAT = c => c.debtGroup <= 1 ? 'normal' : 'overdue';
     const CAT_LABEL = { normal: 'Nợ thông thường', overdue: 'Nợ quá hạn' };
     const LISTS = {
-      normal: 'Danh sách KH nợ thông thường', normal_cn: 'Danh sách KHCN', normal_dn: 'Danh sách KHDN',
-      overdue: 'Danh sách KH nợ quá hạn', pending: 'Danh sách KH chờ phê duyệt', rejected: 'Danh sách KH từ chối phê duyệt',
-      approved: 'Danh sách KH đã phê duyệt', intake: 'Chờ tiếp nhận / phân giao', former: 'KH đã chuyển đi'
+      normal: 'Danh sách KH nợ thông thường', overdue: 'Danh sách KH nợ quá hạn', pending: 'Danh sách KH chờ phê duyệt',
+      rejected: 'Danh sách KH từ chối phê duyệt', approved: 'Danh sách KH đã phê duyệt', intake: 'Chờ tiếp nhận / phân giao', former: 'KH đã chuyển đi'
     };
+    /* Mỗi KH thuộc đúng một danh sách: 1, 2 = chưa gửi duyệt (chờ tiếp nhận, đang cập nhật); 3 = chờ duyệt; 4 = bị từ chối; 5 = đã duyệt */
+    const WORK = ['NEW', 'DRAFT', 'CANCELLED'];
+    const isIntake = c => !c.archived && (c.status === 'NEW' || !c.officer || c.reassign);
     function tabRows(t, base) {
-      const live = base.filter(c => !c.archived || VIEW.filters.showArchived);
-      if (t === 'normal') return live.filter(c => CAT(c) === 'normal');
-      if (t === 'normal_cn') return live.filter(c => CAT(c) === 'normal' && c.type === 'CN');
-      if (t === 'normal_dn') return live.filter(c => CAT(c) === 'normal' && c.type === 'DN');
-      if (t === 'overdue') return live.filter(c => CAT(c) === 'overdue');
+      const arch = !!VIEW.filters.showArchived;
+      const work = c => WORK.includes(c.status) || (arch && c.status === 'ARCHIVED');
+      if (t === 'normal') return base.filter(c => CAT(c) === 'normal' && work(c));
+      if (t === 'overdue') return base.filter(c => CAT(c) === 'overdue' && work(c));
       if (t === 'pending') return base.filter(c => c.status === 'PENDING');
       if (t === 'rejected') return base.filter(c => c.status === 'RETURNED');
       if (t === 'approved') return base.filter(c => c.status === 'APPROVED');
-      if (t === 'intake') return base.filter(c => !c.archived && (c.status === 'NEW' || c.reassign || !c.officer));
-      return live;
+      if (t === 'intake') return base.filter(c => WORK.includes(c.status) && isIntake(c));
+      return base.filter(c => !c.archived);
     }
     function listRows() {
       const f = VIEW.filters, t = VIEW.tab;
@@ -4445,7 +4829,8 @@
       if (f.unit) rows = rows.filter(c => c.unit === f.unit);
       if (f.officer) rows = rows.filter(c => c.officer === f.officer);
       if (f.dg) rows = rows.filter(c => String(c.debtGroup) === f.dg);
-      if (f.type && !['normal_cn', 'normal_dn'].includes(t)) rows = rows.filter(c => c.type === f.type);
+      if (f.type && segBoth(ME)) rows = rows.filter(c => c.type === f.type);
+      if (f.st && ['normal', 'overdue'].includes(t)) rows = rows.filter(c => f.st === 'intake' ? isIntake(c) : !isIntake(c));
       if (f.cif) rows = rows.filter(c => c.cif.includes(f.cif));
       if (f.name) rows = rows.filter(c => norm(c.name).includes(norm(f.name)));
       return rows;
@@ -4454,27 +4839,48 @@
       const mine = DB.customers.filter(c => inScope(ME, c));
       const n = t => tabRows(t, mine).length;
       return {
-        normal: n('normal'), normal_cn: n('normal_cn'), normal_dn: n('normal_dn'), overdue: n('overdue'), pending: n('pending'),
-        rejected: n('rejected'), approved: n('approved'), intake: n('intake'), former: DB.customers.filter(c => formerVisible(ME, c)).length,
-        batch: DB.staging && DB.staging.status === 'PENDING' ? 1 : 0
+        normal: n('normal'), overdue: n('overdue'), pending: n('pending'), rejected: n('rejected'), approved: n('approved'), intake: n('intake'),
+        former: DB.customers.filter(c => formerVisible(ME, c)).length, batch: DB.staging && DB.staging.status === 'PENDING' ? 1 : 0
       };
     }
+    /* Tuỳ chỉnh hiển thị theo người dùng (lưu ở hồ sơ người dùng – user_preference.ui) */
+    const PREF_DEF = { subIcons: false, fieldIcons: true, secIcons: true, swipeDir: 'natural' };
+    const pref = () => ({ ...PREF_DEF, ...(DB?.prefs?.[ME?.id] || {}) });
+    function prefHtml() {
+      const p = pref();
+      const sw = (k, l) => `<label class="opt"><input type="checkbox" class="sw" data-pref="${k}" ${p[k] ? 'checked' : ''}><span>${l}</span></label>`;
+      return `${sw('subIcons', 'Icon ở mục con của thanh bên')}${sw('secIcons', 'Icon ở nhóm trường trong hồ sơ')}${sw('fieldIcons', 'Icon ở từng trường trong hồ sơ')}
+        <div class="pref-h">Vuốt từ mép màn hình để chuyển màn hình hồ sơ</div>
+        <label class="opt"><input type="radio" name="swipeDir" data-pref="swipeDir" value="natural" ${p.swipeDir === 'natural' ? 'checked' : ''}><span>Từ mép trái vuốt sang phải → màn hình trước (giống điện thoại)</span></label>
+        <label class="opt"><input type="radio" name="swipeDir" data-pref="swipeDir" value="reverse" ${p.swipeDir === 'reverse' ? 'checked' : ''}><span>Từ mép trái vuốt sang phải → màn hình sau</span></label>`;
+    }
+    const prefPop = (cls = '') => `<details class="more down ${cls}" data-pop="pref"><summary class="btn s sm" title="Tuỳ chỉnh hiển thị">${GEAR_ICO}<span class="lb"> Tuỳ chỉnh hiển thị</span></summary><div class="more-pop pref-pop">${prefHtml()}</div></details>`;
+    const GEAR_ICO = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
     function renderSide() {
-      const k = counts(), isCk = ['CHECKER1', 'CHECKER2'].includes(ME.role);
-      const it = (tab, label, n, cls = '', alert = false) => `<button class="si ${cls} ${VIEW.page === 'list' && VIEW.tab === tab ? 'on' : ''}" data-tab="${tab}">
-    <span>${nico(tab)}${label}</span>${n ? `<b class="${alert ? 'al' : ''}">${n}</b>` : ''}</button>`;
-      let h = `<div class="sg">Danh sách khách hàng</div>
-    ${it('normal', 'KH nợ thông thường', k.normal)}${segOf(ME).includes('CN') ? it('normal_cn', 'Danh sách KHCN', k.normal_cn, 'sub') : ''}${segOf(ME).includes('DN') ? it('normal_dn', 'Danh sách KHDN', k.normal_dn, 'sub') : ''}
-    ${it('overdue', 'KH nợ quá hạn', k.overdue)}${it('pending', 'KH chờ phê duyệt', k.pending, '', isCk)}
-    ${it('rejected', 'KH từ chối phê duyệt', k.rejected, '', ['MAKER', 'CHECKER1'].includes(ME.role))}${it('approved', 'KH đã phê duyệt', k.approved)}`;
+      const k = counts(), isCk = ['CHECKER1', 'CHECKER2'].includes(ME.role), p = pref();
+      const it = (tab, label, n, alert = false) => `<button class="si sub ${VIEW.page === 'list' && VIEW.tab === tab ? 'on' : ''}" data-tab="${tab}">
+    <span>${p.subIcons ? nico(tab) : ''}${label}</span>${n ? `<b class="${alert ? 'al' : ''}">${n}</b>` : ''}</button>`;
+      let h = `<button class="si home ${VIEW.page === 'home' ? 'on' : ''}" data-nav="home"><span>${nico('home')}Trang chủ</span>${myNotif().filter(x => !x.read).length ? `<b class="al">${myNotif().filter(x => !x.read).length}</b>` : ''}</button>
+    <div class="sg">${nico('normal')}Danh sách khách hàng</div>
+    ${it('normal', '1. KH nợ thông thường', k.normal)}${it('overdue', '2. KH nợ quá hạn', k.overdue)}${it('pending', '3. KH chờ phê duyệt', k.pending, isCk)}
+    ${it('rejected', '4. KH từ chối phê duyệt', k.rejected, ['MAKER', 'CHECKER1'].includes(ME.role))}${it('approved', '5. KH đã phê duyệt', k.approved)}`;
       const extra = [];
-      if (isCk) extra.push(it('intake', 'Chờ tiếp nhận / phân giao', k.intake, '', true));
       if (!isHO(ME) && ME.level !== 'OWN') extra.push(it('former', 'KH đã chuyển đi', k.former));
-      if (can.importData(ME)) extra.push(`<button class="si ${VIEW.page === 'import' ? 'on' : ''}" data-nav="import"><span>${nico('import')}Import dữ liệu nguồn</span>${ME.role === 'HO_CHECKER' && k.batch ? '<b class="al">1</b>' : ''}</button>`);
-      if (extra.length) h += `<div class="sg">Xử lý khác</div>${extra.join('')}`;
-      h += `<div class="scope"><b>${esc(ME.name)}</b><br>${ROLE_LABEL[ME.role]} · ${esc(scopeText(ME))}</div>`;
+      if (can.importData(ME)) extra.push(`<button class="si sub ${VIEW.page === 'import' ? 'on' : ''}" data-nav="import"><span>${p.subIcons ? nico('import') : ''}Import dữ liệu nguồn</span>${ME.role === 'HO_CHECKER' && k.batch ? '<b class="al">1</b>' : ''}</button>`);
+      if (extra.length) h += `<div class="sg">${nico('layers')}Xử lý khác</div>${extra.join('')}`;
+      h += `<div class="scope"><b>${esc(ME.name)}</b><br>${ROLE_LABEL[ME.role]} · ${esc(scopeText(ME))}<div style="margin-top:8px">${prefPop('side-pref')}</div></div>`;
       document.getElementById('side').innerHTML = h;
       document.getElementById('hdDock').innerHTML = `${svg('dock', 16)}${DOCK.tabs.length ? ` ${DOCK.tabs.length}` : ''}`;
+      renderBell();
+    }
+    /* Chuông thông báo */
+    const BELL_ICO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 4.5 2 6 2 6H4s2-1.5 2-6"/><path d="M10.3 19a1.9 1.9 0 0 0 3.4 0"/></svg>';
+    const NOTIF_META = { approved: ['✓', 'ok'], rejected: ['✕', 'err'], pending: ['⏳', 'warn'], assigned: ['⇄', 'pri'], intake: ['＋', 'pri'] };
+    function renderBell() {
+      const L = myNotif(), un = L.filter(n => !n.read).length, box = document.getElementById('bellBox'); if (!box) return;
+      box.innerHTML = `<details class="more down bell" data-pop="bell"><summary class="btn s ic bell-btn" aria-label="Thông báo${un ? ', ' + un + ' chưa đọc' : ''}" title="Thông báo">${BELL_ICO}${un ? `<i class="bdg">${un > 9 ? '9+' : un}</i>` : ''}</summary>
+        <div class="more-pop bell-pop"><div class="bp-h"><b>Thông báo</b>${un ? `<button type="button" class="btn ghost sm" data-notif-all>Đánh dấu đã đọc</button>` : ''}</div>
+        ${L.length ? L.slice(0, 30).map(n => `<button type="button" class="np ${n.read ? '' : 'un'}" data-notif="${n.id}"><span class="ni ${NOTIF_META[n.type][1]}">${NOTIF_META[n.type][0]}</span><span class="nt">${esc(n.text)}<small>${n.at}</small></span></button>`).join('') : '<p class="mut" style="padding:8px 10px">Chưa có thông báo.</p>'}</div></details>`;
     }
     function renderNav() { renderSide(); }
     function stCell(c, former) {
@@ -4483,16 +4889,15 @@
       return `<span class="st ${c.status}">${lb}</span>` + (c.sourceDiff && c.sourceDiff.length ? ` <span class="tag chgt" title="Dữ liệu nguồn thay đổi ở lô ${c.sourceDiffBatch}">nguồn đổi ${c.sourceDiff.length}</span>` : '');
     }
     function renderList() {
-      if (SEG_TAB[VIEW.tab] && !segOf(ME).includes(SEG_TAB[VIEW.tab])) VIEW.tab = 'normal';
+      if (!LISTS[VIEW.tab]) VIEW.tab = 'normal';
       const both = segBoth(ME);
       const rows = listRows(), f = VIEW.filters, former = VIEW.tab === 'former', t = VIEW.tab;
       const sel = [...VIEW.sel].map(getC).filter(Boolean);
       const unitOpts = isHO(ME) ? Object.entries(UNITS) : [[ME.unit, UNITS[ME.unit]]];
       const offs = USERS.filter(u => (isHO(ME) || u.unit === ME.unit) && ['MAKER', 'CHECKER1'].includes(u.role));
-      const nFlt = ['unit', 'officer', 'dg', 'cif', 'name', 'type'].filter(k => f[k]).length;
+      const nFlt = ['unit', 'officer', 'dg', 'cif', 'name'].filter(k => f[k]).length;
       if (VIEW.fltOpen === undefined) VIEW.fltOpen = window.matchMedia('(min-width:900px)').matches;
       const isCk = ['CHECKER1', 'CHECKER2'].includes(ME.role), isMk = ['MAKER', 'CHECKER1'].includes(ME.role);
-      const typeFixed = t === 'normal_cn' ? 'CN' : t === 'normal_dn' ? 'DN' : '';
       const unitCell = c => former ? unitLabel((c.alloc.find(a => a.unit === ME.unit && a.to) || {}).unit) + ' → ' + unitLabel(c.unit) : unitLabel(c.unit);
       const showUnit = isHO(ME) || former;
       const peek = c => `<button class="ib" data-peek="${c.cif}" title="Xem nhanh ở bảng phụ" aria-label="Xem nhanh ${c.cif} ở bảng phụ">⧉</button>`;
@@ -4506,10 +4911,17 @@
       <label class="f"><span>${fico('dg')}Nhóm nợ</span>${cbHtml({ ctx: 'data-flt="dg"', opts: [{ v: '', l: 'Tất cả' }, ...[1, 2, 3, 4, 5].map(i => ({ v: String(i), l: 'Nhóm ' + i, s: i >= 3 ? 'Nợ xấu' : i === 2 ? 'Nợ cần chú ý' : 'Nợ đủ tiêu chuẩn' }))], value: f.dg || '', emptyLabel: 'Tất cả' })}</label>
       <label class="f"><span>${fico('cif')}Số CIF</span><input data-flt="cif" value="${esc(f.cif || '')}" inputmode="numeric"></label>
       <label class="f"><span>${fico('name')}Tên KH</span><input data-flt="name" value="${esc(f.name || '')}"></label>
-      ${both ? `      <label class="f"><span>${fico('type')}Loại KH</span>${typeFixed ? cbHtml({ ctx: 'data-flt="type"', opts: [typeFixed === 'CN' ? 'Cá nhân' : 'Doanh nghiệp'], value: typeFixed === 'CN' ? 'Cá nhân' : 'Doanh nghiệp', disabled: true })
-          : cbHtml({ ctx: 'data-flt="type"', opts: [{ v: '', l: 'Tất cả' }, { v: 'CN', l: 'Cá nhân' }, { v: 'DN', l: 'Doanh nghiệp' }], value: f.type || '', emptyLabel: 'Tất cả' })}</label>` : ''}
-      ${['normal', 'normal_cn', 'normal_dn', 'overdue'].includes(t) ? `<label class="f"><span>${fico('showArchived')}Hiển thị</span><label style="color:var(--txt);display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer"><input type="checkbox" class="sw" data-flt="showArchived" ${f.showArchived ? 'checked' : ''}> Gồm hồ sơ lưu trữ</label></label>` : ''}
+      ${['normal', 'overdue'].includes(t) ? `<label class="f"><span>${fico('showArchived')}Hiển thị</span><label style="color:var(--txt);display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer"><input type="checkbox" class="sw" data-flt="showArchived" ${f.showArchived ? 'checked' : ''}> Gồm hồ sơ lưu trữ</label></label>` : ''}
     </div></div></details>
+    ${(() => {
+      const chip = (k, v, l, n) => `<button type="button" class="chipf ${(f[k] || '') === v ? 'on' : ''}" data-qf="${k}:${v}">${l}${n != null ? ` <b>${n}</b>` : ''}</button>`;
+      const base = tabRows(t, DB.customers.filter(c => inScope(ME, c)));
+      const g = [];
+      if (both && t !== 'former') g.push(`<div class="chips" role="group" aria-label="Loại KH">${chip('type', '', 'Tất cả')}${chip('type', 'CN', 'KHCN', base.filter(c => c.type === 'CN').length)}${chip('type', 'DN', 'KHDN', base.filter(c => c.type === 'DN').length)}</div>`);
+      if (['normal', 'overdue'].includes(t)) g.push(`<div class="chips" role="group" aria-label="Trạng thái">${chip('st', '', 'Tất cả')}${chip('st', 'intake', 'Chờ tiếp nhận', base.filter(isIntake).length)}${chip('st', 'work', 'Đang cập nhật', base.filter(c => !isIntake(c)).length)}</div>`);
+      return g.length ? `<div class="qfbar">${g.join('')}</div>` : '';
+    })()}
+    ${t === 'intake' ? `<div class="note">Hồ sơ chờ Checker tiếp nhận hoặc phân giao, thuộc danh sách 1 và 2.</div>` : ''}
     ${former ? `<div class="note">Danh sách chỉ đọc: KH đã chuyển khỏi đơn vị mà Hội sở cho phép xem lại. Chỉ thấy các version do đơn vị mình lập / duyệt. Không xuất Excel.</div>` : ''}
     <div class="bar listbar" role="toolbar" aria-label="Thao tác danh sách">
       ${!former && rows.length ? `<label class="selall"><input type="checkbox" class="sw sm" data-selall ${rows.every(c => VIEW.sel.has(c.cif)) ? 'checked' : ''} aria-label="Chọn tất cả ${rows.length} hồ sơ"><span>Chọn tất cả</span></label>` : ''}
@@ -4521,7 +4933,7 @@
       <button class="btn g" data-bulk="approve" ${sel.length ? '' : 'disabled'}>Duyệt</button>
       <button class="btn r" data-bulk="return" ${sel.length ? '' : 'disabled'}>Từ chối</button>
       <button class="btn s" data-bulk="assign" ${sel.length ? '' : 'disabled'}>Phân giao</button>` : ''}
-      <button class="btn xp" data-bulk="export" ${former ? 'disabled title="Không xuất từ danh sách KH đã chuyển đi"' : ''}><svg class="bi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Xuất Excel</button></div>
+      ${can.export(ME) && !former ? `<button class="btn xp" data-bulk="export" ><svg class="bi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Xuất Excel</button>` : ''}</div>
     </div>
     <div class="tablewrap list"><table>
       <thead><tr>${!former ? `<th><input type="checkbox" class="sw sm" data-selall ${rows.length && rows.every(c => VIEW.sel.has(c.cif)) ? 'checked' : ''} ${rows.length ? '' : 'disabled'} aria-label="Chọn tất cả"></th>` : ''}<th>STT</th>${showUnit ? `<th title="${former ? 'Chuyển từ → đến' : 'Mã ĐVKD'}">${former ? 'Đơn vị' : 'ĐVKD'}</th>` : ''}<th>Số CIF</th><th class="nmc">Tên KH</th><th class="hide-t" title="Chuyên viên phụ trách">CV phụ trách</th><th class="n" title="Tổng dư nợ tín dụng">Dư nợ</th><th title="Nhóm nợ">Nhóm</th><th class="n hide-t" title="Số ngày quá hạn">Ngày QH</th>${both ? '<th class="hide-t hide-l">Loại KH</th>' : ''}<th>Trạng thái</th><th class="hide-t hide-l" title="Ngày đánh giá gần nhất">Đánh giá gần nhất</th><th></th></tr></thead>
@@ -4801,7 +5213,7 @@
       }).join('') : '';
       return `<div class="cb ${multi ? 'multi' : ''} ${disabled ? 'dis' : ''}" data-cb ${ctx} data-multi="${multi ? 1 : 0}" data-allow-empty="${allowEmpty ? 1 : 0}"
       data-value="${esc(multi ? JSON.stringify(vals) : (value ?? ''))}" data-opts="${esc(JSON.stringify(O))}" data-empty="${esc(emptyLabel)}">
-    <div class="cb-box">${chips}<input class="cb-in" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${id}-l" autocomplete="off" ${cbSheetMode() ? 'inputmode="none"' : ''}
+    <div class="cb-box">${chips}<input class="cb-in" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${id}-l" autocomplete="off"
       value="${esc(shown)}" placeholder="${esc(multi && vals.length ? 'Gõ để thêm…' : placeholder)}" ${disabled ? 'disabled' : ''}>
     ${!disabled && !multi && allowEmpty && value ? `<button type="button" class="cb-clear" data-cb-clear aria-label="Xoá lựa chọn">×</button>` : ''}
     <button type="button" class="cb-tg" data-cb-tg tabindex="-1" aria-label="Mở danh sách" ${disabled ? 'disabled' : ''}>▾</button></div>
@@ -4811,61 +5223,11 @@
     function cbData(el) { return { opts: JSON.parse(el.dataset.opts), multi: el.dataset.multi === '1', value: el.dataset.multi === '1' ? JSON.parse(el.dataset.value || '[]') : el.dataset.value }; }
     function cbOpen(el, q) {
       if (el.classList.contains('dis')) return;
-      if (cbSheetMode() && CB.el === el && CBS.root && !CBS.root.hidden) return;
       if (CB.el && CB.el !== el) cbClose(true);
       CB.el = el; el.classList.add('open');
       const inp = el.querySelector('.cb-in'); inp.setAttribute('aria-expanded', 'true');
       cbFilter(q ?? '');
-      if (cbSheetMode()) { inp.blur(); cbSheetShow(el); } else cbPlace();
-    }
-    /* ---- Bottom sheet (điện thoại): dùng lại chính <ul.cb-list>, chuyển vào khung trượt từ đáy ---- */
-    const CBS = { root: null, lastClose: 0, drag: null };
-    function cbSheetMode() { return window.matchMedia && window.matchMedia('(max-width:639px)').matches; }
-    function cbSheetGhost() { return Date.now() - (CBS.shownAt || 0) < 450; }   // chuột/click "ma" sau khi chạm mở khung rơi trúng nền mờ
-    function cbSheetEnsure() {
-      if (CBS.root) return CBS.root;
-      const r = document.createElement('div'); r.id = 'cbSheet'; r.hidden = true;
-      r.innerHTML = `<div class="cbs-bg" data-cbs-close></div><div class="cbs-pn" role="dialog" aria-modal="true" aria-label="Chọn giá trị"><div class="cbs-grab"></div>
-        <div class="cbs-hd"><b></b><button type="button" class="cbs-clear" data-cbs-clear hidden>Bỏ chọn</button><button type="button" data-cbs-close>Xong</button></div>
-        <input class="cbs-q" type="search" placeholder="Tìm…" autocomplete="off" enterkeyhint="search" hidden></div>`;
-      document.body.appendChild(r); CBS.root = r;
-      r.addEventListener('click', e => {
-        if (e.target.closest('[data-cbs-clear]')) { const el = CB.el; if (el) cbCommit(el, el.dataset.multi === '1' ? [] : '', false); return; }
-        if (e.target.closest('[data-cbs-close]') && !cbSheetGhost()) cbClose(true);
-      });
-      r.querySelector('.cbs-q').addEventListener('input', e => cbFilter(e.target.value));
-      const hd = r.querySelector('.cbs-pn');
-      hd.addEventListener('touchstart', e => { if (e.target.closest('.cbs-hd,.cbs-grab')) CBS.drag = { y: e.touches[0].clientY, dy: 0 }; }, { passive: true });
-      hd.addEventListener('touchmove', e => { const d = CBS.drag; if (!d) return; d.dy = Math.max(0, e.touches[0].clientY - d.y); hd.style.transform = `translateY(${d.dy}px)`; hd.style.animation = 'none'; }, { passive: true });
-      hd.addEventListener('touchend', () => { const d = CBS.drag; CBS.drag = null; if (!d) return; hd.style.transform = ''; if (d.dy > 80) cbClose(true); });
-      const vv = window.visualViewport;
-      if (vv) { vv.addEventListener('resize', cbSheetFit); vv.addEventListener('scroll', cbSheetFit); }
-      return r;
-    }
-    function cbSheetFit() {   // bàn phím ảo che đáy: nâng khung lên đúng bằng phần bị che, giới hạn chiều cao theo vùng nhìn thấy
-      const r = CBS.root, vv = window.visualViewport; if (!r || r.hidden) return;
-      const pn = r.querySelector('.cbs-pn');
-      const hid = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
-      pn.style.bottom = hid + 'px';
-      pn.style.maxHeight = Math.round((vv ? vv.height : window.innerHeight) * .74) + 'px';
-    }
-    function cbSheetShow(el) {
-      const r = cbSheetEnsure(), pn = r.querySelector('.cbs-pn'), ul = el.querySelector('.cb-list');
-      const { opts, multi, value } = cbData(el);
-      const lab = el.closest('label.f') && el.closest('label.f').querySelector(':scope>span');
-      r.querySelector('.cbs-hd b').textContent = (lab ? lab.textContent : '').replace(/\*\s*$/, '').trim() || el.querySelector('.cb-in').placeholder || 'Chọn giá trị';
-      const q = r.querySelector('.cbs-q'); q.value = ''; q.hidden = opts.length < 8;
-      r.querySelector('[data-cbs-clear]').hidden = !(el.dataset.allowEmpty === '1' && (multi ? value.length : value));
-      ul.removeAttribute('style'); ul.classList.remove('up'); pn.appendChild(ul);
-      r.classList.toggle('noanim', Date.now() - CBS.lastClose < 500);   // mở lại ngay sau khi chọn (đa chọn): không chạy lại hiệu ứng trượt
-      r.hidden = false; CBS.shownAt = Date.now(); document.documentElement.classList.add('cbs-open'); cbSheetFit();
-      cbMark();
-    }
-    function cbSheetHide(el) {
-      const r = CBS.root; if (!r || r.hidden) return;
-      const ul = r.querySelector('.cb-list'); if (ul && el) el.appendChild(ul);
-      r.hidden = true; r.querySelector('.cbs-pn').style.transform = ''; r.querySelector('.cbs-pn').style.animation = '';
-      document.documentElement.classList.remove('cbs-open'); CBS.lastClose = Date.now();
+      cbPlace();
     }
     function cbFilter(q) {
       const el = CB.el; if (!el) return;
@@ -4904,7 +5266,6 @@
     }
     function cbClose(revert) {
       const el = CB.el; if (!el) return;
-      cbSheetHide(el);
       el.classList.remove('open'); const ul = el.querySelector('.cb-list'); if (ul) ul.hidden = true;
       const inp = el.querySelector('.cb-in'); if (inp) {
         inp.setAttribute('aria-expanded', 'false');
@@ -4956,8 +5317,7 @@
     // mousedown trên danh sách: chặn blur để chọn được
     document.addEventListener('mousedown', e => {
       const li = e.target.closest && e.target.closest('.cb-list li[data-i]');
-      if (li) { e.preventDefault(); const el = li.closest('[data-cb]') || CB.el; if (CB.el !== el) return; cbPick(+li.dataset.i); return; }
-      if (e.target.closest && e.target.closest('#cbSheet .cbs-pn') && !e.target.closest('.cb-list')) return;   // đầu khung / ô tìm trong bottom sheet
+      if (li) { e.preventDefault(); const el = li.closest('[data-cb]'); if (CB.el !== el) return; cbPick(+li.dataset.i); return; }
       if (e.target.closest && e.target.closest('.cb-list')) { e.preventDefault(); return; }
       const tg = e.target.closest && e.target.closest('[data-cb-tg]');
       if (tg) { e.preventDefault(); const el = tg.closest('[data-cb]'); if (CB.el === el) cbClose(true); else { el.querySelector('.cb-in').focus(); cbOpen(el, ''); } return; }
@@ -4965,7 +5325,7 @@
       if (clr) { e.preventDefault(); const el = clr.closest('[data-cb]'); CB.el = el; cbCommit(el, '', false); return; }
       const rm = e.target.closest && e.target.closest('[data-cb-rm]');
       if (rm) { e.preventDefault(); const el = rm.closest('[data-cb]'); CB.el = el; cbCommit(el, cbData(el).value.filter(v => v !== rm.dataset.cbRm), false); return; }
-      if (CB.el && !CB.el.contains(e.target)) { if (cbSheetGhost()) return; cbClose(true); }
+      if (CB.el && !CB.el.contains(e.target)) cbClose(true);
     }, true);
     document.addEventListener('touchstart', e => {
       const li = e.target.closest && e.target.closest('.cb-list li[data-i]'); if (!li) return;
@@ -4973,7 +5333,7 @@
     }, { passive: true });
     document.addEventListener('focusout', e => {
       const inp = e.target.closest && e.target.closest('.cb-in'); if (!inp) return;
-      setTimeout(() => { if (CBS.root && !CBS.root.hidden) return; if (CB.el && CB.el === inp.closest('[data-cb]') && !CB.el.contains(document.activeElement)) cbClose(true); }, 120);
+      setTimeout(() => { if (CB.el && CB.el === inp.closest('[data-cb]') && !CB.el.contains(document.activeElement)) cbClose(true); }, 120);
     });
     window.addEventListener('resize', () => cbPlace());
     if (window.visualViewport) window.visualViewport.addEventListener('resize', () => cbPlace());
@@ -5020,6 +5380,7 @@
       xCircle: '<circle cx="12" cy="12" r="9" fill="#fde8e7" stroke="#dc2626"/><path d="m14.8 9.2-5.6 5.6M9.2 9.2l5.6 5.6" stroke="#b42318"/>',
       inbox: '<path d="M4 13V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5V13l-2.6 5.5A1.5 1.5 0 0 1 16 19.5H8a1.5 1.5 0 0 1-1.4-.95L4 13z" fill="#fff4e0" stroke="#d97706"/><path d="M4 13h4.5l1.5 2h4l1.5-2H20" stroke="#b45309"/>',
       movedOut: '<path d="M9 20.5H6a2.5 2.5 0 0 1-2.5-2.5V6A2.5 2.5 0 0 1 6 3.5h3" fill="#eef2ff" stroke="#6366f1"/><path d="M15.5 16.5 20 12l-4.5-4.5M20 12H9.5" stroke="#4f46e5"/>',
+      home: '<path d="M3.5 11.5 12 4l8.5 7.5" stroke="#1f4e79"/><path d="M6 10v10h12V10" fill="#e8f1fb" stroke="#2e75b6"/><path d="M10 20v-5.5h4V20" stroke="#1f4e79"/>',
       upload: '<path d="M4 16.5v2A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-2" fill="#e0e7ff" stroke="#4f46e5"/><path d="M12 15.5V3.5M7.5 8 12 3.5 16.5 8" stroke="#4338ca"/>'
     };
     const ICON_V1 = Object.fromEntries(Object.entries(ICON_V2).map(([k, v]) => [k, v
@@ -5073,6 +5434,7 @@
       xCircle: ['red', '<circle cx="12" cy="12" r="6.8" fill="FG" fill-opacity=".22"/><path d="m14.2 9.8-4.4 4.4M9.8 9.8l4.4 4.4"/>'],
       inbox: ['amber', '<path d="M5.5 12.8V7.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v5.3l-2 4.2a1.2 1.2 0 0 1-1.1.7H8.6a1.2 1.2 0 0 1-1.1-.7l-2-4.2z" fill="FG" fill-opacity=".22"/><path d="M5.5 12.8H9l1.2 1.6h3.6l1.2-1.6h3.5"/>'],
       movedOut: ['indigo', '<path d="M10 18.2H7.5a2 2 0 0 1-2-2V7.8a2 2 0 0 1 2-2H10" fill="FG" fill-opacity=".18"/><path d="M10 18.2H7.5a2 2 0 0 1-2-2V7.8a2 2 0 0 1 2-2H10M15 15.5l3.5-3.5L15 8.5M18.5 12H10"/>'],
+      home: ['blue', '<path d="M5.2 12 12 6.2l6.8 5.8"/><path d="M7.2 10.6v7.6h9.6v-7.6" fill="FG" fill-opacity=".24"/><path d="M10.6 18.2v-3.8h2.8v3.8"/>'],
       upload: ['indigo', '<path d="M6 15v1.8A1.8 1.8 0 0 0 7.8 18.5h8.4a1.8 1.8 0 0 0 1.8-1.7V15" fill="FG" fill-opacity=".18"/><path d="M12 14.5v-9M8.8 8.7 12 5.5l3.2 3.2M6 15v1.8A1.8 1.8 0 0 0 7.8 18.5h8.4a1.8 1.8 0 0 0 1.8-1.7V15"/>']
     };
     const mkMob = (pastel) => Object.fromEntries(Object.entries(MOB_GLYPH).map(([k, [pal, body]]) => {
@@ -5104,7 +5466,7 @@
       return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
     };
     const isMobSet = () => ['v3', 'v4', 'v5'].includes(DB?.settings?.iconSet || 'v5');
-    const NAV_ICON = { normal: 'users', normal_cn: 'user', normal_dn: 'building', overdue: 'alert', pending: 'ver', rejected: 'xCircle', approved: 'checkCircle', intake: 'inbox', former: 'movedOut', import: 'upload' };
+    const NAV_ICON = { home: 'home', layers: 'layers', normal: 'users', normal_cn: 'user', normal_dn: 'building', overdue: 'alert', pending: 'ver', rejected: 'xCircle', approved: 'checkCircle', intake: 'inbox', former: 'movedOut', import: 'upload' };
     const nico = k => NAV_ICON[k] ? `<span class="nav-ico">${svg(NAV_ICON[k], isMobSet() ? 22 : 16)}</span>` : '';
     const SEC_ICON = { chung: 'kh', dn: 'building', dg: 'clipboardCheck', hs: 'fileText', tsbd: 'shield', xln: 'activity', kn: 'checkCircle', tien: 'wallet',
       ks: 'calendar', khv: 'user', khdn: 'building', lq: 'users', dnlq: 'building', tckm: 'calc', uytin: 'shield', tongtn: 'wallet', tssh: 'package', cpds: 'coins',
@@ -5126,8 +5488,8 @@
     const tagsHtml = tags => (tags = tags.filter(t => t.cls === 'chgt')).length ? `<em class="ftags">${tags.map(t => `<span class="tag${t.cls ? ' ' + t.cls : ''}"${t.s ? ` data-s="${esc(t.s)}"` : ''} title="${esc(t.title || t.l)}">${esc(t.l)}</span>`).join('')}</em>` : '';
     // Nhãn dài (kể cả chỗ cho tag) thì xếp chồng khi khung hẹp
     const lngCls = (l, nTags = 0) => (String(l).length + nTags * 6 > 16 ? ' lng' : '');
-    const fico = k => FIELD_ICON[k] ? `<span class="fi">${svg(FIELD_ICON[k], isMobSet() ? 18 : 16)}</span>` : '';
-    const sico = k => SEC_ICON[k] ? `<span class="si-ico">${svg(SEC_ICON[k], isMobSet() ? 26 : 18)}</span>` : '';
+    const fico = k => FIELD_ICON[k] && pref().fieldIcons ? `<span class="fi">${svg(FIELD_ICON[k], isMobSet() ? 18 : 16)}</span>` : '';
+    const sico = k => SEC_ICON[k] && pref().secIcons ? `<span class="si-ico">${svg(SEC_ICON[k], isMobSet() ? 26 : 18)}</span>` : '';
     const PANELS = { help: 'Kịch bản thử', flow: 'Quy trình', log: 'Nhật ký', settings: 'Thiết lập', users: 'Người dùng', about: 'Phiên bản' };
     const kindOf = key => key.split(':')[0];
     function panelTitle(key) {
@@ -5175,6 +5537,15 @@
           { x: 'Chọn thêm đề xuất "Hạ dư nợ" → ô chi tiết bắt buộc hiện ra (N1-R10)', user: 'lan.pt', open: '130080111', act: 'n1dx' }]
       },
       {
+        t: 'Trang chủ, thông báo, phân quyền xuất', steps: [
+          { x: 'Maker nghia.dt02 vào Trang chủ: việc cần xử lý theo ưu tiên, tiến độ hồ sơ của tôi; chuông có thông báo hồ sơ đã duyệt', user: 'nghia.dt02', nav: 'home' },
+          { x: 'Maker nghia.dt02 điền và gửi duyệt KH 121376700 (nợ thông thường) → hồ sơ rời danh sách 1, sang danh sách 3; Checker nhận thông báo chờ duyệt', user: 'nghia.dt02', open: '121376700', act: 'fillsubmit' },
+          { x: 'Checker1 hung.cm từ chối hồ sơ 121376700 kèm lý do', user: 'hung.cm', open: '121376700', act: 'return' },
+          { x: 'Maker nghia.dt02: chuông báo bị từ chối, bấm thông báo để mở hồ sơ và lý do; hồ sơ nằm ở danh sách 4, không còn ở 1, 2, 3', user: 'nghia.dt02', nav: 'home' },
+          { x: 'Checker2 minh.nv: Trang chủ có tiến độ theo từng nhân viên của đơn vị', user: 'minh.nv', nav: 'home' },
+          { x: 'HO Checker: tiến độ theo ĐVKD; xuất Excel được chọn che hoặc đầy đủ thông tin cá nhân', user: 'ho.checker', nav: 'home' }]
+      },
+      {
         t: 'Maker cập nhật và chuyển duyệt (KHDN)', steps: [
           { x: 'Maker CN Tân Bình mở KH 130050090: có nhóm "Thông tin doanh nghiệp", danh mục rủi ro kiểu DN', user: 'nghia.dt02', open: '130050090' },
           { x: 'Chuyển duyệt khi chưa nhập → các trường thiếu được đánh dấu đỏ', user: 'nghia.dt02', open: '130050090', act: 'submit' },
@@ -5185,9 +5556,9 @@
       },
       {
         t: 'Phạm vi theo segment', steps: [
-          { x: 'lan.pt (segment DN) chỉ thấy KHDN mình phụ trách; thanh bên trái không có Danh sách KHCN, bộ lọc và bảng không có Loại KH', user: 'lan.pt', nav: 'list', tab: 'overdue' },
+          { x: 'lan.pt (segment DN) chỉ thấy KHDN mình phụ trách; không có nút lọc KHCN / KHDN, cột Loại KH; không có quyền xuất nên không có nút Xuất Excel', user: 'lan.pt', nav: 'list', tab: 'overdue' },
           { x: 'khoa.vd (segment CN) chỉ thấy KHCN; các chức năng KHDN được ẩn', user: 'khoa.vd', nav: 'list' },
-          { x: 'So sánh: Checker1 hung.cm (cả hai segment) thấy đủ 1.1 KHCN, 1.2 KHDN và bộ lọc Loại KH', user: 'hung.cm', nav: 'list' }]
+          { x: 'So sánh: Checker1 hung.cm (cả hai segment) có nút lọc Tất cả / KHCN / KHDN', user: 'hung.cm', nav: 'list' }]
       },
       {
         t: 'Duyệt và từ chối phê duyệt', steps: [
@@ -5242,7 +5613,7 @@
     }
     function scnGo(id, keepDock) {
       const [i, j] = id.split('.').map(Number), st = SCN[i].steps[j];
-      if (st.user && st.user !== ME.id) { ME = USERS.find(u => u.id === st.user); document.getElementById('userSel').value = ME.id; VIEW = { page: 'list', tab: 'normal', cif: null, filters: {}, sel: new Set() }; }
+      if (st.user && st.user !== ME.id) { ME = USERS.find(u => u.id === st.user); document.getElementById('userSel').value = ME.id; VIEW = { page: 'home', tab: 'normal', cif: null, filters: {}, sel: new Set() }; }
       if (st.nav) { VIEW.page = st.nav; if (st.tab) VIEW.tab = st.tab; }
       if (st.open) { VIEW.page = 'detail'; VIEW.cif = st.open; VIEW.showErr = false; VIEW.onlyTodo = false; }
       if (st.panel) { if (!DOCK.tabs.includes(st.panel)) DOCK.tabs.push(st.panel); DOCK.split = true; DOCK.prev = 'help'; DOCK.active = st.panel; }
@@ -5365,13 +5736,14 @@
       return `<p class="mut">Trên hệ thống thật các tham số đổi qua maker-checker và có nhật ký. Ở đây bật / tắt trực tiếp để thử luồng.</p>
     <label class="opt"><input type="checkbox" class="sw" data-set="fourEyesLastEditor" ${DB.settings.fourEyesLastEditor ? 'checked' : ''}><span>Ràng buộc <b>người duyệt ≠ người sửa cuối</b> (toàn hệ thống). Người duyệt ≠ người lập luôn áp dụng.</span></label>
     <label class="opt"><input type="checkbox" class="sw" data-set="historyVisibleDefault" ${DB.settings.historyVisibleDefault ? 'checked' : ''}><span>Mặc định <b>cho đơn vị cũ xem lại</b> khi KH đổi ĐVKD</span></label>
+    <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--line)"><b>Hiển thị của ${esc(ME.id)}</b> <span class="mut">(theo người dùng)</span>${prefHtml()}</div>
     <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--line)"><b>Bộ icon giao diện</b>
       <div style="display:grid;gap:6px;margin-top:8px">${ICON_META.map(([id, label]) =>
         `<label class="opt" style="margin:0"><input type="radio" name="iconSet" data-set="iconSet" value="${id}" ${cur === id ? 'checked' : ''}><span>${label}</span></label>`).join('')}</div></div>`;
     }
     function panelUsers() {
       return `<ul class="ulist">${USERS.map(u => `<li class="${u.id === ME.id ? 'me' : ''}"><div><b>${u.id}</b> · ${esc(u.name)}<br>
-    <span class="mut">${ROLE_LABEL[u.role]} · ${u.unit === 'HO' ? 'Hội sở' : UNITS[u.unit].name} · ${u.level} · segment ${u.segment}${u.manager ? ' · QL ' + u.manager : ''}</span></div>
+    <span class="mut">${ROLE_LABEL[u.role]} · ${u.unit === 'HO' ? 'Hội sở' : UNITS[u.unit].name} · ${u.level} · segment ${u.segment}${u.manager ? ' · QL ' + u.manager : ''} · xuất: ${u.perms.includes('EXPORT_PII') ? 'đầy đủ' : u.perms.includes('EXPORT') ? 'có che' : 'không'}</span></div>
     ${u.id === ME.id ? '<span class="tag">đang dùng</span>' : `<button class="btn s sm" data-asuser="${u.id}">Dùng</button>`}</li>`).join('')}</ul>`;
     }
     function canSeeVersion(c, v) { return inScope(ME, c) || (formerVisible(ME, c) && v.owner === ME.unit); }
@@ -5457,17 +5829,75 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSoon);
     /* Menu ⋯: đặt theo vị trí nút, giữ trong khung nhìn (không bị cắt bởi mép màn hình hay thanh dính) */
     function placeMore(d) {
-      const pop = d.querySelector('.more-pop'), r = d.querySelector('summary').getBoundingClientRect();
+      const pop = d.querySelector('.more-pop'), r = d.querySelector('summary').getBoundingClientRect(), down = d.classList.contains('down');
       const vw = document.documentElement.clientWidth, vh = window.visualViewport ? window.visualViewport.height : innerHeight;
       const w = pop.offsetWidth, h = pop.offsetHeight, m = 8;
       pop.style.left = Math.max(m, Math.min(r.left, vw - w - m)) + 'px';
-      pop.style.top = (r.top - h - 6 >= m ? r.top - h - 6 : Math.min(r.bottom + 6, vh - h - m)) + 'px';
+      pop.style.top = (down ? (r.bottom + 6 + h <= vh - m ? r.bottom + 6 : Math.max(m, r.top - h - 6)) : (r.top - h - 6 >= m ? r.top - h - 6 : Math.min(r.bottom + 6, vh - h - m))) + 'px';
+      pop.style.maxHeight = (vh - 2 * m) + 'px';
     }
     document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.more') && e.target.open) placeMore(e.target); }, true);
     const closeMore = () => document.querySelectorAll('details.more[open]').forEach(d => d.open = false);
     window.addEventListener('resize', closeMore);
     document.addEventListener('scroll', e => { if (!(e.target.closest && e.target.closest('.more-pop'))) closeMore(); }, true);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMore(); });
+
+    /* ===== Lịch sử trình duyệt: Back của trình duyệt / điện thoại quay lại màn hình trước ===== */
+    let HIST_KEY = '', POPPING = false;
+    function syncHistory() {
+      if (POPPING) return;
+      const st = { u: ME.id, page: VIEW.page, tab: VIEW.tab, cif: VIEW.cif, dt: VIEW.page === 'detail' ? VIEW.dt : null };
+      const key = JSON.stringify(st); if (key === HIST_KEY) return;
+      try { HIST_KEY ? history.pushState(st, '') : history.replaceState(st, ''); } catch (_) { }
+      HIST_KEY = key;
+    }
+    window.addEventListener('popstate', e => {
+      const st = e.state; if (!st || st.u !== ME.id) return;
+      POPPING = true; Object.assign(VIEW, { page: st.page, tab: st.tab, cif: st.cif, dt: st.dt || VIEW.dt, showErr: false }); HIST_KEY = JSON.stringify(st);
+      render(); POPPING = false;
+    });
+    /* ===== Vuốt từ mép màn hình để chuyển màn hình trong hồ sơ; vuốt trong nội dung giữ hành vi của nội dung ===== */
+    const EDGE = 24, SWIPE_MIN = 60;
+    function detailPages() {
+      const c = VIEW.page === 'detail' && getC(VIEW.cif); if (!c) return null;
+      if (isN1(c)) return N1.map(x => x.code);
+      return window.matchMedia('(max-width:899px)').matches && inScope(ME, c) ? ['chung', 'tsbd', 'danhgia'] : null;
+    }
+    let SW = null;
+    document.addEventListener('touchstart', e => {
+      SW = null; if (e.touches.length !== 1 || !detailPages()) return;
+      if (e.target.closest && e.target.closest('#dock, #modalRoot .modal, .cb-list, .more-pop')) return;
+      const t = e.touches[0], vw = document.documentElement.clientWidth;
+      const side = t.clientX <= EDGE ? 'L' : t.clientX >= vw - EDGE ? 'R' : null; if (!side) return;
+      SW = { side, x: t.clientX, y: t.clientY, dx: 0, on: false };
+    }, { passive: true });
+    document.addEventListener('touchmove', e => {
+      if (!SW) return; const t = e.touches[0]; SW.dx = t.clientX - SW.x; const dy = t.clientY - SW.y;
+      if (!SW.on) { if (Math.abs(SW.dx) > 10 && Math.abs(SW.dx) > 1.5 * Math.abs(dy) && (SW.side === 'L' ? SW.dx > 0 : SW.dx < 0)) SW.on = true; else if (Math.abs(dy) > 12) { SW = null; return; } }
+      if (SW.on) { e.preventDefault(); const pb = document.querySelector('#main .pane-b'); if (pb) { pb.style.transition = 'none'; pb.style.transform = `translateX(${SW.dx * 0.35}px)`; pb.style.opacity = String(1 - Math.min(Math.abs(SW.dx) / 600, .35)); } swipeHint(SW); }
+    }, { passive: false });
+    document.addEventListener('touchend', () => {
+      const s = SW; SW = null; swipeHint(null);
+      const pb = document.querySelector('#main .pane-b'); if (pb) { pb.style.transition = 'transform .18s, opacity .18s'; pb.style.transform = ''; pb.style.opacity = ''; }
+      if (!s || !s.on || Math.abs(s.dx) < SWIPE_MIN) return;
+      const pages = detailPages(); if (!pages) return;
+      const fromLeft = s.side === 'L', natural = pref().swipeDir !== 'reverse';
+      const step = fromLeft ? (natural ? -1 : 1) : (natural ? 1 : -1);
+      const cur = Math.max(0, pages.indexOf(VIEW.dt)), nx = cur + step;
+      if (nx < 0 || nx >= pages.length) { toast(nx < 0 ? 'Đang ở màn hình đầu tiên.' : 'Đang ở màn hình cuối cùng.'); return; }
+      VIEW.dt = pages[nx]; render();
+      const card = document.querySelector('#main .card.n1, #main .mtabs'); if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
+    });
+    function swipeHint(s) {
+      let el = document.getElementById('swHint');
+      if (!s) { if (el) el.remove(); return; }
+      if (!el) { el = document.createElement('div'); el.id = 'swHint'; document.body.appendChild(el); }
+      const pages = detailPages() || [], cur = Math.max(0, pages.indexOf(VIEW.dt)), natural = pref().swipeDir !== 'reverse';
+      const nx = cur + (s.side === 'L' ? (natural ? -1 : 1) : (natural ? 1 : -1)), ok = nx >= 0 && nx < pages.length;
+      const lbl = ok ? (isN1(getC(VIEW.cif)) ? N1[nx].short : { chung: 'Thông tin chung', tsbd: 'TSBĐ', danhgia: 'Đánh giá' }[pages[nx]]) : '–';
+      el.className = (s.side === 'L' ? 'l' : 'r') + (Math.abs(s.dx) >= SWIPE_MIN && ok ? ' go' : '');
+      el.textContent = (s.side === 'L' ? '‹ ' : '') + lbl + (s.side === 'R' ? ' ›' : '');
+    }
     let rendering = false, renderAgain = false;
     function render() {
       document.body.dataset.iconset = DB.settings.iconSet || 'v5';
@@ -5477,15 +5907,6 @@
       try { doRender(); } finally { rendering = false; }
       if (renderAgain) { renderAgain = false; setTimeout(render, 0); }
     }
-    // Sau khi bấm "+ Thêm …": cuộn tới mục mới và đặt con trỏ vào ô nhập đầu tiên để nhập ngay
-    function focusLastItem(secId) {
-      const sec = secId && document.getElementById(secId); if (!sec) return;
-      const items = sec.querySelectorAll('.item'), it = items[items.length - 1]; if (!it) return;
-      it.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash');
-      const inp = it.querySelector('input:not([disabled]):not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea:not([disabled]), select:not([disabled])');
-      if (inp) inp.focus({ preventScroll: true });
-    }
     function doRender() {
       CB.el = null;
       renderNav();
@@ -5494,10 +5915,12 @@
         opts: USERS.map(u => ({ v: u.id, l: `${u.id} · ${ROLE_LABEL[u.role]}`, s: `${u.name} · ${u.unit === 'HO' ? 'Hội sở' : UNITS[u.unit].name}${u.segment !== 'ALL' ? ' · ' + u.segment : ''}` }))
       });
       const m = document.getElementById('main');
-      const P = { list: renderList, detail: renderDetail, import: renderImport };
+      const P = { home: renderHome, list: renderList, detail: renderDetail, import: renderImport };
       m.innerHTML = (P[VIEW.page] || renderList)();
       renderDock();
       fitLabels();
+      if (VIEW.reopenPop) { const d = document.querySelector(VIEW.reopenPop === 'side' ? '#side details[data-pop="pref"]' : '#main details[data-pop="pref"]'); VIEW.reopenPop = null; if (d) { d.open = true; placeMore(d); } }
+      syncHistory();
       cbReopenAfterRender();
       document.getElementById('foot').innerHTML = `${APP.name} · <b>v${APP.version}</b> · build ${APP.build} · ${APP.docs} · dữ liệu giả lập`;
     }
@@ -5535,16 +5958,34 @@
       }, 'Phân giao');
     }
     function viewVersion(cif, no) { openPanel(`ver:${cif}:${no}`); }
+    /* Che thông tin cá nhân khi không có / không chọn xuất đầy đủ */
+    const maskCif = v => String(v || '').replace(/^(\d{3})\d+(\d{3})$/, '$1***$2');
+    const maskName = (v, type) => type === 'DN' ? v : String(v || '').split(' ').map((w, i, a) => i === 0 || i === a.length - 1 ? w : w[0] + '*'.repeat(Math.max(1, w.length - 1))).join(' ');
+    const maskText = v => v ? String(v).slice(0, 2) + '***' : '';
+    function downloadCsv(lines, name) {
+      const csv = '﻿' + lines.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`).join(',')).join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = name; a.click(); URL.revokeObjectURL(a.href);
+    }
+    /* Hộp thoại xuất: hiện phạm vi, số dòng, mức thông tin cá nhân theo quyền */
+    function exportDialog(what, n, run) {
+      if (!can.export(ME)) { toast('Bạn chưa được cấp quyền xuất Excel.', true); return; }
+      const pii = can.exportPii(ME);
+      modal(`<h2>Xuất Excel</h2><dl class="kv"><dt>Nội dung</dt><dd>${esc(what)}</dd>${n ? `<dt>Số dòng</dt><dd>${fmtNum(n)}</dd>` : ''}<dt>Phạm vi</dt><dd>${esc(scopeText(ME))}</dd></dl>
+        ${pii ? `<label class="opt"><input type="checkbox" class="sw" id="xMask" checked><span>Che thông tin cá nhân (CIF, tên KHCN, liên hệ, địa chỉ, năm sinh)</span></label><p class="mut">Bỏ chọn để xuất đầy đủ theo quyền EXPORT_PII. Lần xuất được ghi nhật ký.</p>`
+          : `<div class="note">Thông tin cá nhân (CIF, tên KHCN, liên hệ, địa chỉ, năm sinh) được che theo quyền của bạn. Lần xuất được ghi nhật ký.</div>`}`,
+        root => { const masked = !pii || root.querySelector('#xMask').checked; run(masked); }, 'Xuất');
+    }
     function exportCsv() {
       if (VIEW.tab === 'former') { toast('Không xuất Excel từ danh sách KH đã chuyển đi.', true); return; }
       const rows = listRows();
-      const head = ['STT', 'Mã ĐVKD', 'Số CIF', 'Tên KH', 'Chuyên viên phụ trách', 'Tổng dư nợ tín dụng', 'Nhóm nợ', 'Số ngày QH', 'Loại khách hàng', 'Trạng thái', 'Ngày đánh giá gần nhất'];
-      const lines = [head, ...rows.map((c, i) => [i + 1, c.unit, c.cif, c.name, c.officer, c.debt, c.debtGroup, c.dpd, c.type === 'CN' ? 'Cá nhân' : 'Doanh nghiệp', STATUS_LABEL[c.status], c.lastEval])];
-      lines.push([], [`Người xuất: ${ME.id} – ${now()} – ${APP.name} v${APP.version} (build ${APP.build}) – dữ liệu giả lập`]);
-      const csv = '﻿' + lines.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`).join(',')).join('\r\n');
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      a.download = `THN_M3_${ME.id}.csv`; a.click(); URL.revokeObjectURL(a.href);
-      log(`Xuất Excel ${rows.length} dòng`); toast(`Đã xuất ${rows.length} dòng trong phạm vi của bạn.`);
+      exportDialog(LISTS[VIEW.tab] || 'Danh sách khách hàng', rows.length, masked => {
+        const head = ['STT', 'Mã ĐVKD', 'Số CIF', 'Tên KH', 'Chuyên viên phụ trách', 'Tổng dư nợ tín dụng', 'Nhóm nợ', 'Số ngày QH', 'Loại khách hàng', 'Trạng thái', 'Ngày đánh giá gần nhất'];
+        const lines = [head, ...rows.map((c, i) => [i + 1, c.unit, masked ? maskCif(c.cif) : c.cif, masked ? maskName(c.name, c.type) : c.name, c.officer, c.debt, c.debtGroup, c.dpd, c.type === 'CN' ? 'Cá nhân' : 'Doanh nghiệp', STATUS_LABEL[c.status], c.lastEval])];
+        lines.push([], [`Người xuất: ${ME.id} – ${now()} – ${masked ? 'đã che thông tin cá nhân' : 'đầy đủ thông tin cá nhân'} – ${APP.name} v${APP.version} (build ${APP.build}) – dữ liệu giả lập`]);
+        downloadCsv(lines, `THN_${VIEW.tab}_${ME.id}.csv`);
+        log(`Xuất Excel ${rows.length} dòng · ${LISTS[VIEW.tab]} · ${masked ? 'che thông tin cá nhân' : 'đầy đủ thông tin cá nhân'}`); toast(`Đã xuất ${rows.length} dòng${masked ? ', thông tin cá nhân đã che' : ''}.`);
+      });
     }
 
     /* =========================================================
@@ -5565,8 +6006,12 @@
     document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.kh[data-open]')) e.target.click(); });
     document.addEventListener('change', e => {
       const t = e.target;
-      if (t.id === 'userSel') { ME = USERS.find(u => u.id === t.value); VIEW = { page: 'list', tab: 'normal', cif: null, filters: {}, sel: new Set() }; render(); return; }
+      if (t.id === 'userSel') { ME = USERS.find(u => u.id === t.value); VIEW = { page: 'home', tab: 'normal', cif: null, filters: {}, sel: new Set() }; render(); return; }
       if (t.dataset.flt) { VIEW.filters[t.dataset.flt] = t.type === 'checkbox' ? t.checked : t.value; VIEW.sel.clear(); render(); return; }
+      if (t.dataset.pref) {
+        DB.prefs[ME.id] = { ...pref(), [t.dataset.pref]: t.type === 'checkbox' ? t.checked : t.value };
+        VIEW.reopenPop = t.closest('details[data-pop]') ? t.closest('.side-pref') ? 'side' : 'main' : null; render(); return;
+      }
       if (t.dataset.set) { DB.settings[t.dataset.set] = t.type === 'checkbox' ? t.checked : t.value; DB.log.unshift({ at: now(), user: ME.id, act: `Thiết lập ${t.dataset.set} = ${DB.settings[t.dataset.set]}`, cif: '' }); toast('Đã cập nhật thiết lập.'); render(); return; }
       if (t.dataset.scnDone) { DOCK.done[t.dataset.scnDone] = t.checked; renderDock(); return; }
       if (t.dataset.todo !== undefined) { VIEW.onlyTodo = t.checked; render(); return; }
@@ -5595,6 +6040,7 @@
     });
     document.addEventListener('input', e => {
       const t = e.target; if (!t.matches) return;
+      if (t.id === 'gsearch') { VIEW.gq = t.value; document.getElementById('gres').innerHTML = searchResults(t.value); return; }
       if (t.matches('input[data-num]')) liveNum(t);
       else if (t.matches('input[data-date]')) liveDate(t, t.dataset.date === 'month');
       else if (t.matches('textarea')) autosize(t);
@@ -5616,26 +6062,36 @@
       if (t.dataset.scnGo) { scnGo(t.dataset.scnGo); return; }
       if (t.dataset.scnAct) { scnAct(t.dataset.scnAct); return; }
       if (t.dataset.dt && t.closest('.mtabs')) { VIEW.dt = t.dataset.dt; render(); window.scrollTo(0, 0); return; }
+      if (t.dataset.qf) { const [k, v] = t.dataset.qf.split(':'); VIEW.filters[k] = v; VIEW.sel.clear(); render(); return; }
+      if (t.dataset.notifAll !== undefined) { myNotif().forEach(n => n.read = true); render(); return; }
+      if (t.dataset.notif) {
+        const n = DB.notif.find(x => x.id === +t.dataset.notif); if (!n) return; n.read = true;
+        const c = getC(n.cif);
+        if (c && (inScope(ME, c) || formerVisible(ME, c))) { VIEW.page = 'detail'; VIEW.cif = c.cif; VIEW.dt = 'chung'; VIEW.showErr = false; render(); window.scrollTo(0, 0);
+          if (n.type === 'rejected') requestAnimationFrame(() => { const a = document.querySelector('#main .alert'); if (a) { a.scrollIntoView({ block: 'center' }); a.classList.add('flash'); } }); }
+        else { toast('Hồ sơ không còn trong phạm vi của bạn.', true); render(); }
+        return;
+      }
       if (t.dataset.err) { jumpErr((VIEW.errIx || 0) + +t.dataset.err); return; }
       if (t.dataset.errj !== undefined) { e.preventDefault(); jumpErr(+t.dataset.errj); return; }
       if (t.dataset.n1s && VIEW.showErr && t.closest('.n1tabs')) { const c = getC(VIEW.cif), j = errItems(c).findIndex(x => x.sc === t.dataset.n1s); if (j >= 0) { jumpErr(j); return; } }
       if (t.dataset.n1s) { VIEW.dt = t.dataset.n1s; render(); const tb = document.querySelector('.card.n1'); if (tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView({ block: 'start' }); return; }
-      if (t.dataset.n1add) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; c.data.n1[t.dataset.n1add].push(N1_ITEM[t.dataset.n1add]()); c.lastEditor = ME.id; const sid = t.closest('.sec')?.id; render(); focusLastItem(sid); return; }
+      if (t.dataset.n1add) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; c.data.n1[t.dataset.n1add].push(N1_ITEM[t.dataset.n1add]()); c.lastEditor = ME.id; render(); return; }
       if (t.dataset.n1del) { const c = getC(VIEW.cif); if (!can.edit(ME, c)) return; const [k, i] = t.dataset.n1del.split(':'); c.data.n1[k].splice(+i, 1); c.lastEditor = ME.id; render(); return; }
       if (t.dataset.peek) { openPanel('kh:' + t.dataset.peek); return; }
-      if (t.dataset.asuser) { ME = USERS.find(u => u.id === t.dataset.asuser); document.getElementById('userSel').value = ME.id; VIEW = { page: 'list', tab: 'normal', cif: null, filters: {}, sel: new Set() }; render(); return; }
+      if (t.dataset.asuser) { ME = USERS.find(u => u.id === t.dataset.asuser); document.getElementById('userSel').value = ME.id; VIEW = { page: 'home', tab: 'normal', cif: null, filters: {}, sel: new Set() }; render(); return; }
       if (t.dataset.goto) {
         e.preventDefault();
         const el = document.getElementById(t.dataset.goto);
         if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
         return;
       }
-      if (t.dataset.nav) { VIEW.page = t.dataset.nav; VIEW.showErr = false; render(); return; }
-      if (t.id === 'resetBtn') { DB = seed(); VIEW = { page: 'list', tab: 'normal', cif: null, filters: {}, sel: new Set() }; render(); toast('Đã đặt lại dữ liệu.'); return; }
+      if (t.dataset.nav) { VIEW.page = t.dataset.nav; VIEW.showErr = false; render(); window.scrollTo(0, 0); return; }
+      if (t.id === 'resetBtn') { DB = seed(); VIEW = { page: 'home', tab: 'normal', cif: null, filters: {}, sel: new Set() }; render(); toast('Đã đặt lại dữ liệu.'); return; }
       if (t.dataset.tab) { VIEW.page = 'list'; VIEW.tab = t.dataset.tab; VIEW.sel.clear(); render(); window.scrollTo(0, 0); return; }
       if (t.dataset.open) { VIEW.dt = 'chung'; VIEW.errIx = 0; if (t.closest('#dock') && window.matchMedia('(max-width:899px)').matches) DOCK.open = false; VIEW.page = 'detail'; VIEW.cif = t.dataset.open; VIEW.showErr = false; VIEW.onlyTodo = false; render(); window.scrollTo(0, 0); return; }
       if (t.dataset.viewver) { const [cif, no] = t.dataset.viewver.split(':'); viewVersion(cif, no); return; }
-      if (t.dataset.addts !== undefined) { const c = getC(VIEW.cif); c.data.tsbd.push({ code: '', desc: '', value: '', src: false, hop_tac_chu: '', phap_ly_ts: '', rui_ro_ts: [], du_dk_ban: '', gt_du_kien: '', ly_do_kb: '' }); const sid = t.closest('.sec')?.id; render(); focusLastItem(sid); return; }
+      if (t.dataset.addts !== undefined) { const c = getC(VIEW.cif); c.data.tsbd.push({ code: '', desc: '', value: '', src: false, hop_tac_chu: '', phap_ly_ts: '', rui_ro_ts: [], du_dk_ban: '', gt_du_kien: '', ly_do_kb: '' }); render(); return; }
       if (t.dataset.delts) { const c = getC(VIEW.cif); c.data.tsbd.splice(+t.dataset.delts, 1); render(); return; }
       if (t.dataset.act) {
         const c = getC(VIEW.cif), a = t.dataset.act;
