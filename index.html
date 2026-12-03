@@ -4668,10 +4668,97 @@
       60% { transform: rotate(-5deg) }
       75% { transform: rotate(2deg) }
     }
+
+    /* ===== Màn hình chờ: hiện sau 300 ms nếu trang chưa sẵn sàng (tải nhanh thì không chớp); cũng dùng cho thao tác "Đặt lại" ===== */
+    #boot {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: var(--bg, #f4f6f9);
+      color: var(--pri);
+      font-size: 14px;
+      animation: bootin .2s .3s both;
+      transition: opacity .25s
+    }
+
+    #boot.out {
+      opacity: 0 !important;
+      /* !important để thắng animation fill-mode "both" */
+      pointer-events: none
+    }
+
+    #boot.quick {
+      animation-delay: 0s;
+      background: rgba(244, 246, 249, .8);
+      backdrop-filter: blur(2px)
+    }
+
+    #boot img {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .18)
+    }
+
+    #boot .bar {
+      position: relative;
+      width: 160px;
+      height: 3px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: rgba(31, 78, 121, .15)
+    }
+
+    #boot .bar::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 40%;
+      border-radius: 3px;
+      background: var(--pri);
+      animation: bootbar 1s ease-in-out infinite
+    }
+
+    @keyframes bootin {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes bootbar {
+      from {
+        transform: translateX(-100%)
+      }
+
+      to {
+        transform: translateX(250%)
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #boot,
+      #boot .bar::after {
+        animation-duration: .01s;
+        transition: none
+      }
+    }
   </style>
 </head>
 
 <body>
+  <div id="boot" role="status" aria-live="polite"><img src="images/logo/logo.v2-96.webp" alt="" width="56" height="56">
+    <div class="bar"></div><span id="bootMsg">Đang tải bản mô phỏng…</span>
+  </div>
   <header>
     <h1><button type="button" class="logo-btn" data-nav="home" title="Về Trang chủ" aria-label="Về Trang chủ"><img src="images/logo/logo.v2-96.webp" alt="Logo THN" class="logo" width="44" height="44" decoding="async"></button><span>THN Phase 1 · Mô phỏng module M3</span> <button class="ver" data-panel="about"
         title="Xem lịch sử phiên bản">v1.14.3</button></h1>
@@ -7288,7 +7375,11 @@
         return;
       }
       if (t.dataset.nav) { VIEW.page = t.dataset.nav; VIEW.showErr = false; render(); window.scrollTo(0, 0); return; }
-      if (t.id === 'resetBtn') { DB = seed(); switchUser(ME.id); render(); toast('Đã đặt lại dữ liệu.'); return; }
+      if (t.id === 'resetBtn') {
+        modal(`<h2>Đặt lại dữ liệu?</h2><p style="margin:0">${isDirty() ? 'Mọi thao tác bạn đã thực hiện (hồ sơ, phê duyệt, thiết lập…) sẽ mất và dữ liệu quay về trạng thái ban đầu.' : 'Dữ liệu sẽ được nạp lại về trạng thái ban đầu.'}</p>`,
+          () => busy('Đang đặt lại dữ liệu…', () => { DB = seed(); DIRTY = false; switchUser(ME.id); render(); toast('Đã đặt lại dữ liệu.'); }), 'Đặt lại');
+        return;
+      }
       if (t.dataset.seg) {
         const f = {}; const [k, v] = (t.dataset.segf || ':').split(':'); if (k === 'officer' || k === 'unit') f[k] = v;
         VIEW.page = 'list'; VIEW.tab = t.dataset.seg; VIEW.filters = f; VIEW.sel.clear(); render(); window.scrollTo(0, 0); return;
@@ -7378,6 +7469,26 @@
     document.getElementById('userSel').innerHTML = USERS.map(u =>
       `<option value="${u.id}">${u.id} · ${ROLE_LABEL[u.role]} · ${u.unit === 'HO' ? 'Hội sở' : UNITS[u.unit].name}${u.segment !== 'ALL' ? ' · ' + u.segment : ''}</option>`).join('');
     render();
+
+    /* ===== Xác nhận khi tải lại / đóng trang, màn hình chờ ===== */
+    /* Dữ liệu chỉ nằm trong bộ nhớ: coi là "đã thay đổi" khi nhật ký có thêm dòng sau lúc khởi tạo hoặc có sửa trường dữ liệu */
+    let DIRTY = false;
+    function isDirty() { return DIRTY || DB.log.length > 1; }
+    document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.path) DIRTY = true; }, true);
+    window.addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+    function busy(msg, fn) {
+      const b = document.getElementById('boot'); if (!b) return fn();
+      document.getElementById('bootMsg').textContent = msg;
+      b.classList.add('quick'); b.classList.remove('out');
+      setTimeout(() => { try { fn(); } finally { b.classList.add('out'); } }, 350);
+    }
+    (function hideBoot() {
+      const b = document.getElementById('boot'); if (!b) return;
+      /* rAF không chạy ở tab nền nên có setTimeout dự phòng, tránh màn hình chờ bị kẹt */
+      const done = () => b.classList.add('out');
+      requestAnimationFrame(() => requestAnimationFrame(done)); setTimeout(done, 400);
+    })();
   </script>
 </body>
 
