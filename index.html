@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.13.1</title>
+  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.13.4</title>
   <link rel="icon" type="image/png" href="images/logo/logo1.png">
-  <meta name="version" content="1.13.1">
+  <meta name="version" content="1.13.4">
   <meta name="build" content="2026-12-03">
   <style>
     :root {
@@ -973,12 +973,30 @@
       flex-wrap: wrap
     }
 
+    /* Mục lặp (sub-form): phân tách bằng đường kẻ ngang, không lồng khung trong khung */
     .item {
-      border: 1px dashed #c6d3e1;
-      border-radius: 8px;
-      padding: 10px;
-      margin: 8px 0;
-      background: #fbfdff
+      border: 0;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+      padding: 12px 0 4px;
+      margin: 12px 0 0;
+      background: none
+    }
+
+    .item>.bar>b {
+      color: var(--pri);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .2px
+    }
+
+    .item.flash {
+      animation: flashItem 1.6s ease 1
+    }
+
+    @keyframes flashItem {
+      0%, 100% { background: transparent }
+      30% { background: rgba(224, 161, 0, .12) }
     }
 
     .dl {
@@ -3728,7 +3746,17 @@
       flex: 1
     }
 
+    /* Khoá cuộn nền khi mở sheet bằng position:fixed (overflow:hidden trên iOS Safari làm trang nhảy về đầu) */
+    /* Tắt scroll anchoring của trình duyệt: vị trí form do keepAnchor giữ, tránh hai cơ chế cùng bù lệch */
+    html {
+      overflow-anchor: none
+    }
+
     body.sheet-open {
+      position: fixed;
+      left: 0;
+      right: 0;
+      width: 100%;
       overflow: hidden
     }
 
@@ -4307,13 +4335,67 @@
         max-height: none
       }
     }
+
+    /* ===== Trường chỉ đọc: dữ liệu phải đọc rõ như trường nhập =====
+       Phân biệt chỉ đọc bằng nền xám + bỏ viền/mũi tên, KHÔNG làm mờ chữ.
+       Safari iOS mặc định làm mờ input disabled (opacity + -webkit-text-fill-color) nên phải ghi đè cả hai. */
+    input:disabled,
+    textarea:disabled,
+    select:disabled,
+    .cb.dis .cb-in {
+      color: var(--txt) !important;
+      -webkit-text-fill-color: var(--txt) !important;
+      opacity: 1 !important;
+      font-weight: 500;
+      cursor: default
+    }
+
+    input:disabled::placeholder,
+    textarea:disabled::placeholder,
+    .cb.dis .cb-in::placeholder {
+      color: #8a96a6;
+      -webkit-text-fill-color: #8a96a6;
+      font-weight: 400
+    }
+
+    label.f:has(>input:disabled),
+    label.f:has(>textarea:disabled),
+    label.f:has(>.cb.dis),
+    label.f:has(>.dwrap>input:disabled) {
+      background: #f1f4f8;
+      border-color: transparent
+    }
+
+    .cb.dis .cb-box {
+      background: transparent;
+      border-color: transparent
+    }
+
+    .cb.dis .cb-tg {
+      display: none
+    }
+
+    .cb.dis .chip {
+      color: var(--txt);
+      opacity: 1
+    }
+
+    .ms.dis label {
+      color: var(--txt);
+      opacity: 1
+    }
+
+    .ms.dis input:disabled,
+    input.sw:disabled {
+      opacity: .75 !important
+    }
   </style>
 </head>
 
 <body>
   <header>
     <h1><button type="button" class="logo-btn" data-nav="home" title="Về Trang chủ" aria-label="Về Trang chủ"><img src="images/logo/logo1.png" alt="Logo THN" class="logo"></button><span>THN Phase 1 · Mô phỏng module M3</span> <button class="ver" data-panel="about"
-        title="Xem lịch sử phiên bản">v1.13.1</button></h1>
+        title="Xem lịch sử phiên bản">v1.13.4</button></h1>
     <span class="sp"></span>
     <div class="usr"><span class="who">Đăng nhập với vai trò:</span>
       <select id="userSel" class="sr" aria-hidden="true" tabindex="-1"></select><span id="userCb" class="usercb"></span>
@@ -4335,8 +4417,11 @@
   <script>
     'use strict';
     /* Phiên bản file mô phỏng – tăng khi phát hành bản mới, cập nhật cả <title>, <meta name="version"> và CHANGELOG */
-    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.13.1', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
+    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.13.4', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
     const CHANGELOG = [
+      { v: '1.13.4', d: '03/12/2026', items: ['Chọn ngày trên lịch (và đổi giá trị ô nhập) không còn cuộn về đầu trang: ô giữ nguyên vị trí, nếu bị che thì tự cuộn ra giữa màn hình, ô ngày nháy nhẹ để thấy giá trị vừa chọn', 'Mục lặp (TSBĐ, người liên quan, doanh nghiệp liên quan, tài sản) phân tách bằng đường kẻ ngang thay cho khung lồng trong khung', 'Bấm + Thêm: trường đầu là ô nhập chữ thì đặt con trỏ; là ô chọn thì chỉ cuộn tới và làm nổi mục mới, không tự mở danh sách'] },
+      { v: '1.13.3', d: '03/12/2026', items: ['Trường chỉ đọc hiển thị dữ liệu rõ như trường nhập (chữ đậm vừa, màu chữ chính; ghi đè hiệu ứng làm mờ mặc định của Safari iOS); phân biệt bằng nền xám, không viền, ẩn mũi tên danh sách và nút lịch; trường chỉ đọc chưa có dữ liệu hiện dấu “—” thay vì gợi ý nhập'] },
+      { v: '1.13.2', d: '03/12/2026', items: ['Chọn xong trong bottom sheet thì form giữ nguyên vị trí, không cuộn về đầu trang: khoá cuộn nền bằng position:fixed và trả lại đúng scrollY khi đóng; ô vừa chọn đứng yên kể cả khi trường có điều kiện phía trên hiện/ẩn'] },
       { v: '1.13.1', d: '03/12/2026', items: ['Bấm "+ Thêm" (người liên quan, doanh nghiệp liên quan, tài sản sở hữu, TSBĐ) thì cuộn tới mục mới và đặt con trỏ ngay vào trường đầu tiên; trường đầu là ô chọn thì mở danh sách chọn (bottom sheet trên điện thoại)'] },
       { v: '1.13.0', d: '03/12/2026', items: ['Điện thoại (< 640 px): danh sách chọn mở dạng bottom sheet từ đáy màn hình theo quy ước widget lựa chọn – có ô tìm kiếm không dấu, dòng chọn lớn; chọn một thì chạm là xong; chọn nhiều có ô tích, nút "Bỏ chọn" và "Xong"; không bật bàn phím khi chưa chạm ô tìm kiếm', 'Menu ⋯ thao tác phụ, chuông thông báo, tuỳ chỉnh hiển thị cũng mở dạng bottom sheet trên điện thoại, có nền mờ, chạm nền hoặc vuốt xuống để đóng', 'Máy tính, tablet giữ dạng danh sách thả xuống'] },
       { v: '1.12.2', d: '03/12/2026', items: ['Không còn tự phóng to khi chạm vào ô nhập trên điện thoại / tablet: chữ trong ô nhập, ô chọn, ô tìm kiếm tối thiểu 16px trên thiết bị cảm ứng; vẫn giữ thao tác chụm để phóng to'] },
@@ -5766,7 +5851,7 @@
       return `<div class="cb ${multi ? 'multi' : ''} ${disabled ? 'dis' : ''}" data-cb ${ctx} data-multi="${multi ? 1 : 0}" data-allow-empty="${allowEmpty ? 1 : 0}"
       data-value="${esc(multi ? JSON.stringify(vals) : (value ?? ''))}" data-opts="${esc(JSON.stringify(O))}" data-empty="${esc(emptyLabel)}">
     <div class="cb-box">${chips}<input class="cb-in" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${id}-l" autocomplete="off"
-      value="${esc(shown)}" placeholder="${esc(multi && vals.length ? 'Gõ để thêm…' : placeholder)}" ${disabled ? 'disabled' : ''}>
+      value="${esc(shown)}" placeholder="${esc(disabled ? (multi && vals.length ? '' : '—') : multi && vals.length ? 'Gõ để thêm…' : placeholder)}" ${disabled ? 'disabled' : ''}>
     ${!disabled && !multi && allowEmpty && value ? `<button type="button" class="cb-clear" data-cb-clear aria-label="Xoá lựa chọn">×</button>` : ''}
     <button type="button" class="cb-tg" data-cb-tg tabindex="-1" aria-label="Mở danh sách" ${disabled ? 'disabled' : ''}>▾</button></div>
     <ul class="cb-list" id="${id}-l" role="listbox" ${multi ? 'aria-multiselectable="true"' : ''} hidden></ul></div>`;
@@ -5790,7 +5875,7 @@
         ${opts.length > 7 ? `<div class="sh-s"><input class="sh-q" type="search" placeholder="Tìm (không cần dấu)" autocomplete="off" aria-label="Tìm trong danh sách"></div>` : ''}
         <ul class="sh-list" role="listbox" ${multi ? 'aria-multiselectable="true"' : ''}></ul>
         ${multi ? `<div class="sh-f"><button type="button" class="btn s" data-sheet-clear>Bỏ chọn</button><button type="button" class="btn" data-sheet-ok>Xong</button></div>` : ''}</div>`;
-      document.body.classList.add('sheet-open');
+      lockScroll();
       sheetList(); sheetFit();
       requestAnimationFrame(() => root.querySelector('.sheet').classList.add('in'));
     }
@@ -5812,23 +5897,65 @@
         : `<li class="none">Không có kết quả cho “${esc(q)}”</li>`;
       const ok = document.querySelector('#sheetRoot [data-sheet-ok]'); if (ok) ok.textContent = sel.length ? `Xong (${sel.length})` : 'Xong';
     }
+    /* Giữ nguyên vị trí form: nhớ scrollY khi mở, trả lại đúng chỗ khi đóng */
+    let LOCK_Y = null;
+    function lockScroll() {
+      if (LOCK_Y !== null) return;
+      LOCK_Y = window.scrollY; const b = document.body;
+      b.style.top = -LOCK_Y + 'px'; b.classList.add('sheet-open');
+    }
+    function unlockScroll() {
+      if (LOCK_Y === null) return;
+      const y = LOCK_Y, b = document.body; LOCK_Y = null;
+      b.classList.remove('sheet-open'); b.style.top = '';
+      window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+    }
+    /* Sau khi chọn, form render lại (có thể thêm/bớt trường có điều kiện phía trên): bù lệch để ô vừa chọn đứng yên trên màn hình */
+    function keepAnchor(el, fn) {
+      const sel = el.dataset.path ? `[data-cb][data-path="${CSS.escape(el.dataset.path)}"]` : el.dataset.flt ? `[data-cb][data-flt="${CSS.escape(el.dataset.flt)}"]` : null;
+      keepPos(el, sel, fn);
+    }
+    /* Ô có bị che (thanh trên dính / thanh thao tác dưới) hoặc nằm ngoài màn hình không: thử điểm giữa ô xem phần tử trên cùng có thuộc ô không */
+    function fieldHidden(n) {
+      const r = n.getBoundingClientRect(), vh = window.visualViewport ? visualViewport.height : innerHeight;
+      if (r.bottom < 0 || r.top > vh || !r.height) return true;
+      const x = Math.min(Math.max(r.left + r.width / 2, 1), innerWidth - 1);
+      for (const y of [r.top + Math.min(12, r.height / 2), r.bottom - Math.min(12, r.height / 2)]) {
+        if (y < 0 || y > vh) return true;
+        const hit = document.elementsFromPoint(x, y).find(h => !h.closest('#toast, #sheetRoot, .swipe-hint')); if (!hit || !n.contains(hit)) return true;   /* thông báo nổi tạm thời không tính là che */
+      }
+      return false;
+    }
+    /* Giữ ô vừa đổi giá trị đứng yên trên màn hình qua lần render lại; nếu sau đó ô vẫn bị che thì cuộn ô vào giữa màn hình */
+    function keepPos(el, sel, fn) {
+      const box = el.closest('label.f') || el;
+      const top0 = el.isConnected ? box.getBoundingClientRect().top : null;
+      if (el.matches && el.matches('input, textarea') && document.activeElement === el) el.blur();   /* Safari cuộn về đầu khi ô đang focus bị thay DOM */
+      fn();
+      if (sel === null) return;
+      const find = () => { const n = document.querySelector(sel); return n ? (n.closest('label.f') || n) : null; };
+      const fix = () => { const n = find(); if (!n) return; if (top0 !== null) { const d = n.getBoundingClientRect().top - top0; if (Math.abs(d) > 1) window.scrollBy({ top: d, left: 0, behavior: 'instant' }); } };
+      fix();
+      /* chỉnh lại sau 2 khung hình (nhãn tự xếp tầng, ô nhiều dòng tự giãn chạy trong rAF), rồi bảo đảm ô nhìn thấy được */
+      requestAnimationFrame(() => requestAnimationFrame(() => { fix(); const n = find(); if (n && fieldHidden(n)) n.scrollIntoView({ block: 'center', behavior: 'instant' }); }));
+    }
     function closeSheet() {
       const root = document.getElementById('sheetRoot'), sh = root.querySelector('.sheet');
-      SHEET = null; document.body.classList.remove('sheet-open');
+      SHEET = null; unlockScroll();
       if (sh) { sh.classList.remove('in'); setTimeout(() => { if (!SHEET) root.innerHTML = ''; }, 180); } else root.innerHTML = '';
     }
     function sheetPick(v) {
       if (!SHEET) return;
       const o = SHEET.opts.find(x => String(x.v) === String(v)); if (!o) return;
       if (SHEET.multi) { SHEET.sel = SHEET.sel.includes(o.v) ? SHEET.sel.filter(x => x !== o.v) : [...SHEET.sel, o.v]; sheetList(); return; }
-      const el = SHEET.el; closeSheet(); cbCommit(el, o.v, false);
+      const el = SHEET.el; closeSheet(); keepAnchor(el, () => cbCommit(el, o.v, false));
     }
     document.addEventListener('click', e => {
       if (!e.target.closest || !e.target.closest('#sheetRoot')) return;
       if (e.target.closest('[data-sheet-x]')) { closeSheet(); return; }
       const li = e.target.closest('[data-sheet-v]'); if (li) { sheetPick(li.dataset.sheetV); return; }
       if (e.target.closest('[data-sheet-clear]')) { SHEET.sel = []; sheetList(); return; }
-      if (e.target.closest('[data-sheet-ok]')) { const el = SHEET.el, v = SHEET.sel; closeSheet(); cbCommit(el, v, false); }
+      if (e.target.closest('[data-sheet-ok]')) { const el = SHEET.el, v = SHEET.sel; closeSheet(); keepAnchor(el, () => cbCommit(el, v, false)); }
     });
     document.addEventListener('input', e => { if (SHEET && e.target.classList && e.target.classList.contains('sh-q')) { SHEET.q = e.target.value; sheetList(); } });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && SHEET) closeSheet(); });
@@ -6525,14 +6652,14 @@
       el.className = (s.side === 'L' ? 'l' : 'r') + (Math.abs(s.dx) >= SWIPE_MIN && ok ? ' go' : '');
       el.textContent = (s.side === 'L' ? '‹ ' : '') + lbl + (s.side === 'R' ? ' ›' : '');
     }
-    /* Sau khi thêm một mục lặp: cuộn tới mục mới, đặt con trỏ vào trường nhập đầu tiên */
+    /* Sau khi thêm một mục lặp: cuộn tới mục mới; trường đầu là ô nhập chữ thì đặt con trỏ, là ô chọn thì không (tránh tự bật danh sách) */
     function focusNewItem(sec) {
       requestAnimationFrame(() => {
         const items = document.querySelectorAll(`#main ${sec} .item`), it = items[items.length - 1]; if (!it) return;
         const f = [...it.querySelectorAll('input:not([disabled]):not([type=checkbox]):not(.dp-native), textarea:not([disabled]), .cb:not(.dis) .cb-in')][0];
         it.scrollIntoView({ block: 'center', behavior: 'smooth' });
         it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash');
-        if (f) setTimeout(() => f.focus({ preventScroll: true }), 320);
+        if (f && !f.classList.contains('cb-in')) setTimeout(() => f.focus({ preventScroll: true }), 320);
       });
     }
     let rendering = false, renderAgain = false;
@@ -6556,6 +6683,7 @@
       const P = { home: renderHome, list: renderList, detail: renderDetail, import: renderImport };
       m.innerHTML = (P[VIEW.page] || renderList)();
       renderDock();
+      document.querySelectorAll('#main input:disabled[placeholder]:not(.cb-in), #main textarea:disabled[placeholder]').forEach(e => e.placeholder = '—');
       fitLabels();
       if (VIEW.reopenPop) { const d = document.querySelector(VIEW.reopenPop === 'side' ? '#side details[data-pop="pref"]' : '#main details[data-pop="pref"]'); VIEW.reopenPop = null; if (d) { d.open = true; placeMore(d); } }
       syncHistory();
@@ -6674,7 +6802,11 @@
         }
         c.lastEditor = ME.id;
         clearTimeout(autosaveTimer); autosaveTimer = setTimeout(() => log('Tự lưu nháp', c.cif), 800);
-        render();
+        /* Lịch native (iOS/Android) và ô nhập: sau khi chọn/nhập, ô vẫn ở nguyên chỗ để user thấy giá trị vừa chọn */
+        const isNat = t.classList.contains('dp-native');
+        const sel = isNat ? `input[data-date][data-path="${CSS.escape(t.dataset.path)}"]` : t.dataset.multi !== undefined ? `[data-path="${CSS.escape(t.dataset.path)}"][data-multi="${CSS.escape(t.dataset.multi)}"]` : `[data-path="${CSS.escape(t.dataset.path)}"]:not(.dp-native)`;
+        keepPos(t, sel, render);
+        if (isNat) { const n = document.querySelector(sel); if (n) { n.closest('label.f')?.classList.remove('flash'); void n.offsetWidth; n.closest('label.f')?.classList.add('flash'); } }
       }
     });
     document.addEventListener('input', e => {
