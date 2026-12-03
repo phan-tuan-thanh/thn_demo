@@ -5,7 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.14.3</title>
-  <link rel="icon" type="image/png" href="images/logo/logo1.png">
+  <meta name="description" content="Mô phỏng tương tác luồng nghiệp vụ module M3 – THN Phase 1: xử lý hồ sơ khách hàng nợ, trang chủ, thông báo và phê duyệt.">
+  <meta name="theme-color" content="#1f4e79">
+  <link rel="icon" type="image/webp" href="images/logo/logo.v2-192.webp">
+  <link rel="apple-touch-icon" href="images/logo/apple-touch-icon.v2.png">
+  <link rel="preload" as="image" href="images/banner/banner-960.v2.webp" type="image/webp" media="(max-width:959px)">
+  <link rel="preload" as="image" href="images/banner/banner.v2.webp" type="image/webp" media="(min-width:960px)">
   <meta name="version" content="1.14.3">
   <meta name="build" content="2026-12-03">
   <style>
@@ -50,7 +55,7 @@
       /* Banner: gradient tối hai đầu để chữ trắng đọc được, vệt sáng giữa ảnh để nguyên; --pri là màu dự phòng */
       background:
         linear-gradient(90deg, rgba(10, 20, 50, .78) 0%, rgba(10, 20, 50, .15) 40%, rgba(10, 20, 50, .15) 60%, rgba(10, 20, 50, .78) 100%),
-        url("images/banner/banner.png") center / cover no-repeat,
+        url("images/banner/banner.v2.webp") center / cover no-repeat,
         var(--pri);
       color: #fff;
       display: flex;
@@ -61,6 +66,14 @@
       padding-top: max(10px, env(safe-area-inset-top));
       padding-left: max(var(--pad), env(safe-area-inset-left));
       padding-right: max(var(--pad), env(safe-area-inset-right))
+    }
+
+    @media (max-width:959px) {
+      header {
+        background-image:
+          linear-gradient(90deg, rgba(10, 20, 50, .78) 0%, rgba(10, 20, 50, .15) 40%, rgba(10, 20, 50, .15) 60%, rgba(10, 20, 50, .78) 100%),
+          url("images/banner/banner-960.v2.webp")
+      }
     }
 
     header h1 {
@@ -4660,7 +4673,7 @@
 
 <body>
   <header>
-    <h1><button type="button" class="logo-btn" data-nav="home" title="Về Trang chủ" aria-label="Về Trang chủ"><img src="images/logo/logo1.png" alt="Logo THN" class="logo"></button><span>THN Phase 1 · Mô phỏng module M3</span> <button class="ver" data-panel="about"
+    <h1><button type="button" class="logo-btn" data-nav="home" title="Về Trang chủ" aria-label="Về Trang chủ"><img src="images/logo/logo.v2-96.webp" alt="Logo THN" class="logo" width="44" height="44" decoding="async"></button><span>THN Phase 1 · Mô phỏng module M3</span> <button class="ver" data-panel="about"
         title="Xem lịch sử phiên bản">v1.14.3</button></h1>
     <span class="sp"></span>
     <div class="usr"><span class="who">Đăng nhập với vai trò:</span>
