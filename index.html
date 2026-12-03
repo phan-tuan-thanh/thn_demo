@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.15.3</title>
+  <title>THN Phase 1 – Mô phỏng luồng nghiệp vụ M3 – v1.15.4</title>
   <meta name="description" content="Mô phỏng tương tác luồng nghiệp vụ module M3 – THN Phase 1: xử lý hồ sơ khách hàng nợ, trang chủ, thông báo và phê duyệt.">
   <meta name="theme-color" content="#1f4e79">
   <link rel="icon" type="image/webp" href="images/logo/logo.v2-192.webp">
   <link rel="apple-touch-icon" href="images/logo/apple-touch-icon.v2.png">
   <link rel="preload" as="image" href="images/banner/banner-960.v2.webp" type="image/webp" media="(max-width:959px)">
   <link rel="preload" as="image" href="images/banner/banner.v2.webp" type="image/webp" media="(min-width:960px)">
-  <meta name="version" content="1.15.3">
+  <meta name="version" content="1.15.4">
   <meta name="build" content="2026-12-03">
   <style>
     :root {
@@ -4815,6 +4815,30 @@
     details.sdd { margin-top: 6px }
     details.sdd > summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--pri2); padding: 4px 0 }
     details.sdd > summary .mut { font-weight: 400; font-size: 11.5px }
+
+    /* ===== Icon + nhãn không nhảy dòng =====
+       Icon luôn nằm cạnh dòng đầu của nhãn; nhãn dài xuống dòng thì canh thẳng sau icon (không chui xuống dưới icon, icon không lệch giữa hai dòng) */
+    .sec>.hd { flex-wrap: nowrap; align-items: flex-start }
+    .sec>.hd>.si-ico, .sec>.hd>.btn, .sec>.hd>button { flex: 0 0 auto }
+    .hd-t { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere }
+    .sec>.hd>.hd-t { padding-top: 4px; line-height: 20px }                    /* icon nền 28 px: (28 − 20) / 2 */
+    .sec>.hd>.hd-t:first-child { padding-top: 0 }                              /* tắt icon nhóm trường */
+    body[data-iconset="v3"] .sec>.hd>.hd-t, body[data-iconset="v4"] .sec>.hd>.hd-t, body[data-iconset="v5"] .sec>.hd>.hd-t { padding-top: 0 }
+    .sec>.hd>.btn { margin-top: -6px; margin-bottom: -4px }                    /* nút "+ Thêm" không đẩy cao tiêu đề */
+    .dash-hd h2, .card.n1 .n1h { align-items: flex-start }
+    .dash-hd h2>svg, .card.n1 .n1h>svg { flex: 0 0 auto; margin-top: calc((1.3em - 20px) / 2) }
+    .dash-hd h2>.hd-t, .card.n1 .n1h>.hd-t { line-height: 1.3 }
+    /* Nhãn trường có icon: thụt dòng treo – dòng sau canh thẳng sau icon */
+    label.f>span:has(>.fi) { padding-left: 34px; text-indent: -22px }
+    /* Nút "+ Thêm …" trong tiêu đề nhóm: điện thoại chỉ ghi "+ Thêm" để tiêu đề đủ chỗ */
+    .al-s { display: none }
+    label.f>span:has(>.fi)>.fi { text-indent: 0 }
+    @media (max-width:639px) {
+      body[data-iconset="v3"] .sec>.hd>.hd-t, body[data-iconset="v4"] .sec>.hd>.hd-t, body[data-iconset="v5"] .sec>.hd>.hd-t { padding-top: 3px }   /* icon 26 px */
+      label.f>span:has(>.fi) { padding-left: 36px; text-indent: -24px }
+      .al-l { display: none }
+      .al-s { display: inline }
+    }
   </style>
 </head>
 
@@ -4824,7 +4848,7 @@
   </div>
   <header>
     <h1><button type="button" class="logo-btn" data-nav="home" title="Về Trang chủ" aria-label="Về Trang chủ"><img src="images/logo/logo.v2-96.webp" alt="Logo THN" class="logo" width="44" height="44" decoding="async"></button><span>THN Phase 1 · Mô phỏng module M3</span> <button class="ver" data-panel="about"
-        title="Xem lịch sử phiên bản">v1.15.3</button></h1>
+        title="Xem lịch sử phiên bản">v1.15.4</button></h1>
     <span class="sp"></span>
     <div class="usr"><span class="who">Đăng nhập với vai trò:</span>
       <select id="userSel" class="sr" aria-hidden="true" tabindex="-1"></select><span id="userCb" class="usercb"></span>
@@ -4847,8 +4871,9 @@
   <script>
     'use strict';
     /* Phiên bản file mô phỏng – tăng khi phát hành bản mới, cập nhật cả <title>, <meta name="version"> và CHANGELOG */
-    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.15.3', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
+    const APP = { name: 'THN Phase 1 – Mô phỏng M3', version: '1.15.4', build: '2026-12-03', docs: 'Luồng nghiệp vụ v1.1 · HLD v1.14 · SAD v0.22 · UI-NHOM1' };
     const CHANGELOG = [
+      { v: '1.15.4', d: '03/12/2026', items: ['Icon và nhãn không nhảy dòng: icon luôn nằm cạnh dòng đầu; nhãn dài xuống dòng thì canh thẳng sau icon (tiêu đề nhóm trường, tiêu đề màn hình hồ sơ, lời chào Trang chủ, nhãn trường khi bật icon); nút “+ Thêm” không bị đẩy xuống dòng riêng'] },
       { v: '1.15.3', d: '03/12/2026', items: ['Sắp xếp lại panel Quy trình theo chủ đề: mục lục nhanh và 6 mục thu gọn được – 1. Luồng cập nhật thông tin, 2. Trạng thái hồ sơ, 3. Thông báo, 4. Chọn giá trị trên điện thoại, 5. Xuất Excel, 6. Biểu mẫu KH nợ thông thường', 'Mặc định mở mục Luồng cập nhật thông tin; khi đang mở hồ sơ thì mở sẵn mục Trạng thái hồ sơ và đánh dấu vị trí hiện tại', 'Mô tả từng trạng thái thu gọn dưới mỗi sơ đồ; chạm một khối để mở và làm nổi thẻ mô tả'] },
       { v: '1.15.2', d: '03/12/2026', items: ['Sơ đồ trạng thái: giãn khoảng cách giữa các khối (mỗi mũi tên có đoạn cuối ≥ 24 px), nhãn đặt bên cạnh đường thay vì đè lên mũi tên, không chồng lên khối hay nhãn khác'] },
       { v: '1.15.1', d: '03/12/2026', items: ['Mỗi sơ đồ trạng thái có bảng mô tả từng trạng thái: ý nghĩa, ai làm gì, chuyển tiếp sang trạng thái nào; rê chuột lên khối để xem tên, chạm khối để làm nổi dòng mô tả; S1 đánh dấu dòng của hồ sơ đang mở; mô tả hiển thị dạng thẻ có viền màu theo nhóm trạng thái'] },
@@ -5759,8 +5784,8 @@
         if (s.v && !s.v(n, c)) continue;
         if (s.repeat) {
           const arr = n[s.repeat] || [];
-          body += `<div class="sec cq" id="sec-${s.code}"><div class="hd">${sico(s.code)}${esc(s.title)}
-            ${editable && !s.src ? `<span style="flex:1"></span><button class="btn s" data-n1add="${s.repeat}" ${arr.length >= s.max ? 'disabled' : ''}>${s.add}</button>` : ''}</div>`;
+          body += `<div class="sec cq" id="sec-${s.code}"><div class="hd">${sico(s.code)}<span class="hd-t">${esc(s.title)}</span>
+            ${editable && !s.src ? `<span style="flex:1"></span><button class="btn s" data-n1add="${s.repeat}" ${arr.length >= s.max ? 'disabled' : ''} aria-label="${esc(s.add.replace('+ ', ''))}"><span class="al-l">+ ${esc(s.add.replace('+ ', ''))}</span><span class="al-s">+ Thêm</span></button>` : ''}</div>`;
           if (!arr.length) body += `<p class="mut">${s.src ? 'Không có dữ liệu nguồn.' : 'Chưa có. Bấm "' + esc(s.add.replace('+ ', '')) + '" nếu có.'}</p>`;
           arr.forEach((it, i) => {
             const fs = s.fields.filter(f => !f.v || f.v(it, n, c)).filter(f => keep(f, it, `n1.${s.repeat}.${i}.${f.k}`));
@@ -5771,10 +5796,10 @@
         }
         const fs = s.fields.filter(f => !f.v || f.v(n, n, c)).filter(f => keep(f, n, `n1.${f.k}`));
         if (onlyTodo && !fs.length) continue;
-        body += `<div class="sec cq" id="sec-${s.code}"><div class="hd">${sico(s.code)}${esc(s.title)}</div><div class="grid">${fs.map(f => n1FieldHtml(c, f, n, `n1.${f.k}`, dis, errMap, warnMap)).join('')}</div></div>`;
+        body += `<div class="sec cq" id="sec-${s.code}"><div class="hd">${sico(s.code)}<span class="hd-t">${esc(s.title)}</span></div><div class="grid">${fs.map(f => n1FieldHtml(c, f, n, `n1.${f.k}`, dis, errMap, warnMap)).join('')}</div></div>`;
       }
       if (onlyTodo && !body) body = '<p class="okbox">Màn hình này không còn trường cần xử lý.</p>';
-      const form = `<div class="card n1">${tabs}<h2 class="n1h">${svg(sc.ico, 20)} ${esc(sc.title)}</h2>${body}${actionBar(c)}</div>`;
+      const form = `<div class="card n1">${tabs}<h2 class="n1h">${svg(sc.ico, 20)}<span class="hd-t">${esc(sc.title)}</span></h2>${body}${actionBar(c)}</div>`;
       return `<div class="detail" data-n1 data-dt="${cur}"><div class="pane-a">${head}${general.replace('data-g="chung"', 'data-g="kh"')}${versionsHtml(c, c.versions, '', 'kh')}</div><div class="pane-b">${form}</div></div>`;
     }
     /* Điền mẫu nhóm 1: chỉ trường đang hiển thị, còn trống, giá trị hợp lệ */
@@ -5969,7 +5994,7 @@
         ${segLegend(statusAgg(DB.customers.filter(c => inScope(ME, c) && !c.archived)))}</div>`;
       const cards = `<div class="pcards">${P.rows.map(([n, a, f]) => `<div class="pc2"><div class="pc2-t"><span>${esc(n)}</span><small>${PCT(a.approved, a.total)}% · ${a.total} KH</small></div>${stackBar(a, f)}<div class="pc2-n">${SEG.filter(([k]) => a[k]).map(([k, l]) => `${a[k]} ${l.toLowerCase()}`).join(' · ') || '—'}</div></div>`).join('')}</div>`;
       return `<div class="dash">
-    <div class="card dash-hd"><div class="dh-top"><div class="dh-who"><h2>${svg('home', 20)} Xin chào ${esc(ME.name)}</h2><span class="mut">${ROLE_LABEL[ME.role]} · ${esc(scopeText(ME))}</span></div>${prefPop()}</div>
+    <div class="card dash-hd"><div class="dh-top"><div class="dh-who"><h2>${svg('home', 20)}<span class="hd-t">Xin chào ${esc(ME.name)}</span></h2><span class="mut">${ROLE_LABEL[ME.role]} · ${esc(scopeText(ME))}</span></div>${prefPop()}</div>
       <label class="f gsearch"><span>${fico('cif')}Tìm khách hàng</span><input id="gsearch" type="search" placeholder="CIF hoặc tên KH" value="${esc(VIEW.gq || '')}" autocomplete="off"></label>
       <div id="gres">${searchResults(VIEW.gq || '')}</div></div>
     <div class="heros">${todo}${prog}</div>
@@ -6254,7 +6279,7 @@
     ${!c.officer && !c.archived ? `<div class="note">Hồ sơ chưa có chuyên viên phụ trách hợp lệ (${esc(c.reassignReason || 'chưa phân giao')}). Checker1 / Checker2 cần phân giao trước khi cập nhật.</div>` : ''}
     ${editable && VIEW.showErr && errs.length ? errSummaryHtml(c, errItems(c)) : ''}
     ${diffCard(c)}</div>`;
-      const general = `<div class="card" data-g="chung"><div class="sec cq" id="sec-chung" style="margin:0;border:0;padding:0"><div class="hd">${sico('chung')}Thông tin chung của khách hàng</div><div class="grid">
+      const general = `<div class="card" data-g="chung"><div class="sec cq" id="sec-chung" style="margin:0;border:0;padding:0"><div class="hd">${sico('chung')}<span class="hd-t">Thông tin chung của khách hàng</span></div><div class="grid">
     ${srcInput(c, 'cif', 'Số CIF', c.cif, dm)}${srcInput(c, 'name', 'Tên khách hàng', c.name, dm)}${isHO(ME) ? srcInput(c, 'sol', 'SOL', c.unit, dm) : ''}
     ${srcInput(c, 'unitname', 'Tên ĐVKD', UNITS[c.unit].name, dm)}${srcInput(c, 'debtGroup', 'Nhóm nợ', c.debtGroup, dm)}${srcInput(c, 'dpd', 'Số ngày quá hạn', c.dpd, dm)}
     ${srcInput(c, 'debt', 'Tổng dư nợ', fmt(c.debt), dm)}${srcInput(c, 'type', 'Loại hình', c.type === 'CN' ? 'Cá nhân' : 'Doanh nghiệp', dm)}
@@ -6265,7 +6290,7 @@
         if (s.src) continue;
         if (s.visible && !s.visible(d, x)) continue;
         if (s.repeat) {
-          form += `<div class="sec cq" id="sec-${s.code}" data-g="tsbd"><div class="hd">${sico(s.code)}${s.title}${editable ? `<span style="flex:1"></span><button class="btn s" data-addts ${d.tsbd.length >= s.max ? 'disabled' : ''}>+ Thêm TSBĐ</button>` : ''}</div>`;
+          form += `<div class="sec cq" id="sec-${s.code}" data-g="tsbd"><div class="hd">${sico(s.code)}<span class="hd-t">${s.title}</span>${editable ? `<span style="flex:1"></span><button class="btn s" data-addts ${d.tsbd.length >= s.max ? 'disabled' : ''} aria-label="Thêm TSBĐ"><span class="al-l">+ Thêm TSBĐ</span><span class="al-s">+ Thêm</span></button>` : ''}</div>`;
           if (!d.tsbd.length) form += `<p class="mut">Chưa có TSBĐ.</p>`;
           d.tsbd.forEach((it, i) => {
             const fields = s.fields.filter(f => !f.visible || f.visible(it)).filter(f => !onlyTodo || errMap[`tsbd.${i}.${f.k}`] || (f.req && !it[f.k]));
@@ -6280,7 +6305,7 @@
         }
         const fields = s.fields.filter(f => !f.visible || f.visible(d, x)).filter(f => !onlyTodo || errMap[f.k] || (f.req && !d[f.k] && !['src', 'computed'].includes(f.t)));
         if (onlyTodo && !fields.length) continue;
-        form += `<div class="sec cq" id="sec-${s.code}" data-g="${s.code === 'dn' ? 'chung' : 'danhgia'}"><div class="hd">${sico(s.code)}${s.title}</div><div class="grid">${fields.map(f => fieldHtml(f, d[f.k], dis, f.k, errMap, warnMap, c)).join('')}</div></div>`;
+        form += `<div class="sec cq" id="sec-${s.code}" data-g="${s.code === 'dn' ? 'chung' : 'danhgia'}"><div class="hd">${sico(s.code)}<span class="hd-t">${s.title}</span></div><div class="grid">${fields.map(f => fieldHtml(f, d[f.k], dis, f.k, errMap, warnMap, c)).join('')}</div></div>`;
       }
       form += actionBar(c) + `</div>`;
       // Tab trên điện thoại: Thông tin chung KH / Tài sản bảo đảm / Đánh giá
